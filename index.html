@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.447.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.448.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,37 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.448.0 — Sustituciones: el sustituto pasa lista (2026-12)
+    ⚠ REQUIERE migraciones/migracion_sustituto_pasa_lista.sql (una vez).
+      Sin ella todo sigue como antes: al sustituto no le sale nada.
+    · La sustitución sigue en el registro del TITULAR (impartida_por);
+      no se crea ninguna clase nueva. Al entrenador del club que cubre le
+      aparece en Asistencia, SOLO ese día, una tarjeta morada «Cubres a
+      Juan» (con punto morado en la fila del mes y marca «Nueva» hasta
+      que la abre), con «✓ Todos presentes · guardar» y «Abrir ›».
+      Al entrar, un aviso si tiene clases nuevas que cubrir.
+    · Pasa lista con la pantalla de siempre, pero sin anular, altas ni
+      recuperaciones (son del titular y del gestor) y sin cambiar de
+      fecha. Se guarda en la asistencia del titular por una función del
+      servidor (sust_pasar_lista) que solo toca presentes, ausentes y
+      justificadas, y apunta lista_por = {uid, nombre, hora}.
+    · Plazo: ese día y los 2 siguientes (SUST_PLAZO_DIAS). Después, solo
+      el gestor la corrige.
+    · TITULAR: si la da un entrenador del club, ve la clase y sus
+      alumnos con «🔒 La da Marta y pasa la lista», pero no puede marcar
+      ni guardar ni anular. No le queda como «pendiente» en el mes.
+      Con un sustituto EXTERNO (sin cuenta) no hay bloqueo: la pasa el
+      titular «en su nombre» y la clase cuenta al externo, como antes.
+      El gestor nunca queda bloqueado.
+    · Servidor: un trigger impide que una copia vieja del titular (sin
+      refrescar) pise la lista del sustituto o quite la sustitución.
+    · GESTOR: cambiar o quitar el sustituto de un día ya solo toca
+      impartida_por (antes re-subía la lista entera desde la foto del
+      panel y podía pisar la que acababa de pasar el sustituto). Si el
+      sustituto ya había pasado la lista, pregunta antes: la asistencia
+      se conserva y cambia a quién cuenta la clase. En «Sustituciones»
+      del mes, cada clase dice «✓ lista de Marta».
 
   v0.447.0 — Asistencia: nombres en blanco (opción A) (2026-11)
     (sin migraciones)
@@ -8299,6 +8330,18 @@
     .asl-bloq { font-size:12px; font-weight:700; color:var(--verde); background:var(--dorado);
       border-radius:999px; padding:3px 10px; }
     .asl-guardar { margin:0.6rem 0 0.8rem; }
+    /* v0.448 — el sustituto pasa lista: tarjetas «Cubres a…», bloqueo del titular */
+    .asl-sust { font-size:12px; font-weight:700; color:#fff; background:#7c3aed; border-radius:999px; padding:3px 10px; }
+    .asl-sust.ext { color:var(--ac-hoy-tx); background:var(--ac-hoy-sv); }
+    .acm.acm-cubre { box-shadow:inset 4px 0 0 #a78bfa; }
+    .acm-cubre .acm-dia { color:#c4b5fd; }
+    .acm-cubre-tit { font-size:12.5px; font-weight:700; color:#c4b5fd; margin:-2px 0 6px; }
+    .acm-tag.nueva { color:#1e1033; background:#c4b5fd; }
+    .acm-lock { font-size:12.5px; font-weight:700; color:#c4b5fd; margin:0 0 6px; }
+    .asist-sust-nota { font-size:13px; line-height:1.45; color:var(--texto); background:#f3edff; border:1px solid #ddd6fe;
+      border-radius:12px; padding:10px 12px; margin:0.4rem 0 0.8rem; }
+    .amf-d.cubre::after { content:''; position:absolute; left:50%; bottom:3px; width:6px; height:6px; margin-left:-3px;
+      border-radius:50%; background:#7c3aed; }
     .amf-nav { display:flex; align-items:center; justify-content:center; gap:14px; margin:0 0 10px; }
     .amf-mes { font-size:15px; font-weight:800; color:var(--texto); }
     .amf-fila { display:flex; gap:7px; overflow-x:auto; padding:2px 2px 8px; margin:0 0 0.6rem;
@@ -12723,7 +12766,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.447.0';
+    var APP_VERSION = '0.448.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13184,6 +13227,7 @@
           justificadas:r.justificadas||[],
           recups:r.recups||[],
           impartidaPor:r.impartida_por||null,
+          listaPor:r.lista_por||null,          // v0.448: quién pasó la lista (si fue el sustituto)
           sinClase:!!r.sin_clase,
           sinClaseRecup:!!r.sin_clase_recup,   // v0.137: la clase anulada se recuperará
           recupClase:!!r.recup_clase,
@@ -13916,6 +13960,7 @@
     }
 
     function leerAsistConfig() {
+      if (_sustModo) return { clases: [_sustModo.clase] };   // v0.448: la clase que cubro
       if (_gEditUid) {
         var g = _gEditDatos();
         return { clases: g.clases.map(function(c){
@@ -13942,6 +13987,7 @@
       if (!soloLocal) _bgUpsert('asistencia_clases', d.clases||[]);
     }
     function leerAsistRegistros() {
+      if (_sustModo) return [_sustModo.reg];   // v0.448: el registro del titular de ese día
       if (_gEditUid) {
         return _gEditDatos().regs.map(function(r){
           return { id:r.id, claseId:r.clase_id, fecha:r.fecha,
@@ -13960,6 +14006,14 @@
     // lista o apuntar una recuperación se re-subían cientos de registros).
     // Pasar [] = no subir nada (p. ej. tras borrar en servidor directamente).
     function escribirAsistRegistros(d, soloLocal, cambiadas) {
+      // v0.448: el sustituto no escribe en su almacenamiento: manda la lista
+      // al registro del titular por la función del servidor (solo asistencia).
+      if (_sustModo) {
+        var _it = _sustModo;
+        var _r = (cambiadas || d || []).filter(function(x){ return x && x.id === _it.reg.id; })[0];
+        if (_r) _sustGuardarSrv(_it, _r);
+        return;
+      }
       if (_gEditUid) {
         if (_gestorData) {
           var otras = (_gestorData.registros || []).filter(function(r){ return r.user_id !== _gEditUid; });
@@ -14984,7 +15038,9 @@
           var clNom = clase
             ? ((clase.diaSemana >= 0 ? _GDIAS[clase.diaSemana] + ' ' : '') + (clase.franja || clase.nombre || '')).trim()
             : '';
-          e.items.push({ fecha: r.fecha, titular: titNom, clase: clNom });
+          // v0.448: quién pasó la lista (el sustituto desde su cuenta, o el titular/gestor)
+          e.items.push({ fecha: r.fecha, titular: titNom, clase: clNom,
+                         lista: (r.lista_por && r.lista_por.nombre) ? r.lista_por.nombre : '' });
         });
         h += '<div class="grupo-titulo" style="margin-top:1.2rem;">Sustituciones · ' +
              MESES_NOMBRES_A[+_gPanelMes.slice(5,7)-1] + '</div>';
@@ -15009,7 +15065,8 @@
                 return '<div class="gsust-item">' +
                   '<span class="gsust-fecha">' + _gEsc(formatFechaCorta(it.fecha)) + '</span>' +
                   '<span class="gsust-clase">' + _gEsc(it.clase || 'Clase') +
-                    (it.titular ? ' · a ' + _gEsc(it.titular) : '') + '</span>' +
+                    (it.titular ? ' · a ' + _gEsc(it.titular) : '') +
+                    (it.lista ? ' · ✓ lista de ' + _gEsc(it.lista) : '') + '</span>' +
                 '</div>';
               }).join('') +
             '</div>' +
@@ -16085,6 +16142,178 @@
       }).catch(function() { if (done) done(); });
     }
 
+    // ══ v0.448 — EL SUSTITUTO PASA LISTA ══════════════════════════════════
+    // La sustitución sigue guardada en el registro del TITULAR
+    // (impartida_por = {uid, nombre}); no se crea ninguna clase nueva. Al
+    // entrenador que cubre se le enseña una tarjeta «Cubres a …» sacada de
+    // ese registro, solo ese día, y desde ella pasa lista. Lee y escribe por
+    // dos funciones del servidor (migracion_sustituto_pasa_lista.sql):
+    //   · sust_mis_clases(desde, hasta) → los registros en los que yo cubro,
+    //     con la franja y el nombre del titular.
+    //   · sust_pasar_lista(...) → escribe SOLO presentes/ausentes/justificadas
+    //     y lista_por, y solo si yo soy el sustituto y la fecha está en plazo
+    //     (ese día y los 2 siguientes).
+    // El titular ve la clase pero no puede marcar (_asistBloqSust). Con un
+    // sustituto EXTERNO (sin cuenta) no hay bloqueo: la lista la pasa el
+    // titular (o el gestor) en su nombre.
+    var _sustCubre = [];            // [{titular, titularNombre, clase:{…local}, reg:{…local}}]
+    var _sustModo = null;           // elemento de _sustCubre abierto en Pasar lista
+    var _sustCubreTs = 0, _sustCubreCargando = false, _sustCubreAvisado = {};
+    var SUST_PLAZO_DIAS = 2;        // días después de la clase en que aún se puede corregir
+    function _sustClave(it) { return it.titular + '|' + it.reg.id; }
+    function _sustVistas() { try { return JSON.parse(localStorage.getItem('padel-sust-vistas') || '{}') || {}; } catch (e) { return {}; } }
+    function _sustMarcarVista(it) {
+      try { var v = _sustVistas(); v[_sustClave(it)] = 1; localStorage.setItem('padel-sust-vistas', JSON.stringify(v)); } catch (e) {}
+    }
+    function _sustItemDesdeSrv(x) {
+      var c = x.clase || {}, r = x.reg || {};
+      var ds = (c.dia_semana === '' || c.dia_semana == null) ? -1 : Number(c.dia_semana);
+      return {
+        titular: x.titular, titularNombre: x.titular_nombre || 'el titular',
+        clase: { id:c.id, nombre:c.nombre || '', diaSemana:ds, franja:c.franja || '', alumnos:c.alumnos || [],
+                 curso:c.curso || '', inicio:c.inicio || '', nivel:c.nivel || '', fin:c.fin || '', finMotivo:c.fin_motivo || '' },
+        reg: { id:r.id, claseId:r.clase_id, fecha:String(r.fecha || '').slice(0,10),
+               presentes:r.presentes || [], ausentes:r.ausentes || [], justificadas:r.justificadas || [],
+               recups:r.recups || [], impartidaPor:r.impartida_por || null,
+               sinClase:!!r.sin_clase, sinClaseRecup:!!r.sin_clase_recup, recupClase:!!r.recup_clase,
+               recupHora:r.recup_hora || '', recupDe:r.recup_de || '', listaPor:r.lista_por || null }
+      };
+    }
+    // Trae (como mucho una vez por minuto) las clases que cubro. Si la
+    // migración no está ejecutada la llamada falla y simplemente no hay nada.
+    function _sustCubreCargar(forzar) {
+      if (!_sb || !_sbUser || _gEditUid || _sustCubreCargando) return;
+      if (!forzar && Date.now() - _sustCubreTs < 60000) return;
+      _sustCubreCargando = true;
+      var hoy = hoyLocal();
+      Promise.resolve(_sb.rpc('sust_mis_clases', { p_desde: addDiasISO(hoy, -120), p_hasta: addDiasISO(hoy, 120) })).then(function(r){
+        _sustCubreCargando = false; _sustCubreTs = Date.now();
+        var antes = JSON.stringify(_sustCubre);
+        _sustCubre = (r && !r.error && r.data) ? r.data.map(_sustItemDesdeSrv) : [];
+        // Aviso de clases nuevas que cubrir (de hoy en adelante, no abiertas aún)
+        var vistas = _sustVistas(), nuevas = _sustCubre.filter(function(it){
+          return it.reg.fecha >= hoy && !vistas[_sustClave(it)] && !_sustCubreAvisado[_sustClave(it)];
+        });
+        nuevas.forEach(function(it){ _sustCubreAvisado[_sustClave(it)] = 1; });
+        if (nuevas.length && typeof planToast === 'function')
+          planToast('🔁 ' + (nuevas.length === 1 ? 'Tienes una clase nueva que cubrir' : 'Tienes ' + nuevas.length + ' clases nuevas que cubrir') + ': mira Asistencia');
+        if (JSON.stringify(_sustCubre) !== antes && !_gEditUid && !_sustModo) {
+          try { if (_pantallaActivaId() === 'pantalla-asistencia') mostrarAsistencia(); } catch (e) {}
+        }
+      }, function(){ _sustCubreCargando = false; _sustCubreTs = Date.now(); });
+    }
+    function _sustCubreEn(f) {
+      if (_gEditUid) return [];
+      return _sustCubre.filter(function(it){ return it.reg.fecha === f; });
+    }
+    function _sustEnPlazo(f) { return !!f && f >= addDiasISO(hoyLocal(), -SUST_PLAZO_DIAS); }
+    // ¿Por qué no se puede marcar esta lista? (null = sí se puede)
+    //   · sustituto: pasado el plazo, solo el gestor la corrige.
+    //   · titular: si la da otro entrenador del club, la lista es suya.
+    //     El gestor (y el modo gestión) nunca quedan bloqueados.
+    function _asistBloqSust(reg) {
+      if (_sustModo) return _sustEnPlazo(_sustModo.reg.fecha) ? null
+        : 'Ya ha pasado el plazo para pasar esta lista (' + SUST_PLAZO_DIAS + ' días). Si hay que corregirla, díselo al gestor.';
+      if (_gEditUid || _esGestor) return null;
+      var imp = reg && reg.impartidaPor, yo = _sbUser && _sbUser.id;
+      if (imp && imp.uid && yo && imp.uid !== yo)
+        return 'Esta clase la da ' + (imp.nombre || 'otro entrenador') + ' ese día y la lista la pasa quien la da. Tú solo puedes verla.';
+      return null;
+    }
+    function _asistAvisoSust() {
+      var s = _asistBloqSust(_asistRegActivo());
+      if (s) alert('🔒 ' + s);
+      return !!s;
+    }
+    // Las clases que cubro ese día, en el mismo formato de camino que las mías
+    function _sustCaminoHTML(fecha, esHoy) {
+      var its = _sustCubreEn(fecha);
+      if (!its.length) return '';
+      var vistas = _sustVistas();
+      var h = '<div class="acm avz-oscuro acm-cubre"><div class="acm-dia">🔁 Cubres ' + (its.length === 1 ? 'una clase' : its.length + ' clases') +
+              ' · ' + _gEsc(formatFechaDiaMes(fecha)) + (esHoy ? ' <span class="acm-hoy">HOY</span>' : '') + '</div><div class="cam acm-cam">';
+      its.slice().sort(function(a, b){ return (a.clase.franja || '').localeCompare(b.clase.franja || ''); }).forEach(function(it){
+        var i = _sustCubre.indexOf(it), clase = it.clase, reg = it.reg;
+        var keys = alumnosActivosKeys(clase, fecha), recs = reg.recups || [];
+        var pasada = _regPasada(reg), sinCl = !!reg.sinClase, bloq = _asistListaBloqueo(clase, fecha), plazo = _sustEnPlazo(fecha);
+        var est, tag;
+        if (sinCl)        { est = 'sin'; tag = '<span class="acm-tag sin">🚫 Sin clase</span>'; }
+        else if (pasada)  { est = 'ok';  tag = '<span class="acm-tag ok">✓ Pasada</span>'; }
+        else if (bloq)    { est = 'fut'; tag = '<span class="acm-tag fut">' + (esHoy ? 'A las ' + _gEsc(_asistHoraInicio(clase.franja)) : 'Próxima') + '</span>'; }
+        else if (esHoy)   { est = 'ya';  tag = '<span class="acm-tag ya">Ahora</span>'; }
+        else              { est = 'pend'; tag = '<span class="acm-tag pend">Sin registrar</span>'; }
+        if (!vistas[_sustClave(it)] && fecha >= hoyLocal()) tag = '<span class="acm-tag nueva">Nueva</span>' + tag;
+        var abrir = 'sustAbrirLista(' + i + ')';
+        h += '<div class="cam-bl acm-bl">' +
+          '<button type="button" class="cam-t acm-t ' + est + '" onclick="' + abrir + '"><i>' + _gEsc(_asistHoraInicio(clase.franja) || '—') + '</i></button>' +
+          '<div class="cam-der"><div class="acm-nom"><span onclick="' + abrir + '">' + _gEsc(clase.franja || '—') +
+            (clase.nivel ? ' <small>' + _gEsc(_nivNombre(clase.nivel)) + '</small>' : '') + '</span>' + tag + '</div>' +
+          '<div class="acm-cubre-tit">Cubres a ' + _gEsc(it.titularNombre) + ' · solo este día</div>';
+        if (pasada) {
+          var tot = (reg.presentes || []).length + (reg.ausentes || []).length;
+          h += '<div class="acm-res" onclick="' + abrir + '">' + (reg.presentes || []).length + ' de ' + tot +
+               (reg.listaPor && reg.listaPor.nombre && reg.listaPor.uid !== (_sbUser && _sbUser.id) ? ' · lista de ' + _gEsc(reg.listaPor.nombre) : '') + '</div>';
+        } else if (!sinCl) {
+          h += '<div class="acm-als">' + keys.map(function(k){ return '<span class="acm-al">' + _gEsc(_alClaveNomAp1(clase, k)) + '</span>'; }).join('') +
+               recs.map(function(k){ return '<span class="acm-al rec">' + _gEsc(_alClaveNomAp1(clase, k)) + ' ↩</span>'; }).join('') +
+               (!keys.length && !recs.length ? '<span class="acm-vacio">Sin alumnos en esta fecha</span>' : '') + '</div>';
+          if (!plazo) h += '<div class="acm-vacio">Plazo cerrado: si hay que pasarla, díselo al gestor.</div>';
+          h += '<div class="acm-acc">' +
+            (!bloq && plazo && (keys.length || recs.length) ? '<button type="button" class="acm-b todos" onclick="sustTodosPresentes(' + i + ')">✓ Todos presentes · guardar</button>' : '') +
+            '<button type="button" class="acm-b abrir" onclick="' + abrir + '">Abrir ›</button></div>';
+        }
+        h += '</div></div>';
+      });
+      return h + '</div></div>';
+    }
+    function sustAbrirLista(i) {
+      var it = _sustCubre[i];
+      if (!it) return;
+      _sustMarcarVista(it);
+      _gEditVolverA = null;
+      _sustModo = it;
+      asistClaseActivaId = it.clase.id;
+      asistFechaActiva   = it.reg.fecha;
+      irA('pantalla-asistencia-lista');
+    }
+    function sustTodosPresentes(i) {
+      var it = _sustCubre[i];
+      if (!it) return;
+      var b = _asistListaBloqueo(it.clase, it.reg.fecha);
+      if (b) { alert('⏳ La clase aún no ha empezado.\nPodrás pasar lista ' + b + '.'); return; }
+      if (!_sustEnPlazo(it.reg.fecha)) { alert('🔒 Ya ha pasado el plazo para pasar esta lista. Díselo al gestor.'); return; }
+      var act = alumnosActivosKeys(it.clase, it.reg.fecha), recs = it.reg.recups || [];
+      var pres = act.concat(recs.filter(function(k){ return act.indexOf(k) < 0; }));
+      _sustMarcarVista(it);
+      _sustGuardarSrv(it, { presentes: pres, ausentes: [], justificadas: [] });
+      mostrarAsistencia();
+    }
+    // Guarda en el servidor y deja la copia en memoria al día al momento
+    // (si el servidor dice que no, se vuelve atrás y se avisa).
+    function _sustGuardarSrv(it, r) {
+      var pres = r.presentes || [], aus = r.ausentes || [], jus = r.justificadas || [];
+      if (!pres.length && !aus.length) return;   // nada que guardar (p. ej. antes de empezar)
+      var prev = it.reg, nuevo = {};
+      for (var k in prev) nuevo[k] = prev[k];
+      nuevo.presentes = pres.slice(); nuevo.ausentes = aus.slice(); nuevo.justificadas = jus.slice();
+      nuevo.listaPor = { uid: _sbUser && _sbUser.id, nombre: '' };
+      it.reg = nuevo;
+      if (!_sb) return;
+      Promise.resolve(_sb.rpc('sust_pasar_lista', {
+        p_titular: it.titular, p_id: prev.id, p_presentes: nuevo.presentes, p_ausentes: nuevo.ausentes, p_justificadas: nuevo.justificadas
+      })).then(function(res){
+        if (res && res.error) {
+          it.reg = prev;
+          alert('⚠️ No se pudo guardar la lista: ' + res.error.message +
+                '\n\nSi el error habla de una función que no existe, falta ejecutar migraciones/migracion_sustituto_pasa_lista.sql en Supabase.');
+          _sustCubreCargar(true);
+          return;
+        }
+        if (typeof planToast === 'function') planToast('✓ Lista guardada en la clase de ' + it.titularNombre);
+        _sustCubreCargar(true);
+      }, function(e){ it.reg = prev; alert('⚠️ No se pudo guardar la lista: ' + (e && e.message || e)); });
+    }
+
     // ── Selector "Impartida por" en la pantalla de pasar lista ──
     // Solo visible cuando se llega desde el panel del gestor
     // (_gEditVolverA). asistImpartida guarda el valor del día y se
@@ -16170,6 +16399,20 @@
       else if (volverA === 'pantalla-gestor-sustituto') renderGestorSustituto();   // v0.110
       else renderGestorDetalle();
     }
+    // v0.448: ¿seguro? cuando el sustituto ya pasó la lista y se le quita
+    // (o se pone a otro). La asistencia no se borra: cambia a quién cuenta.
+    function _gSustConfirmaCambio(regs, imp) {
+      var con = (regs || []).filter(function(r){
+        var lp = r && r.lista_por;
+        return lp && lp.uid && _regPasada({ presentes:r.presentes, ausentes:r.ausentes, sinClase:r.sin_clase }) &&
+               (!imp || imp.uid !== lp.uid);
+      });
+      if (!con.length) return true;
+      var quien = con[0].lista_por.nombre || 'El sustituto';
+      return confirm(quien + ' ya pasó la lista de ' + (con.length === 1 ? 'esta clase' : con.length + ' de estas clases') + '.\n\n' +
+        'Si cambias quién la dio, la asistencia de los alumnos se conserva, pero la clase pasará a contar a ' +
+        (imp ? imp.nombre : 'el titular') + '.\n\n¿Seguro?');
+    }
     function gestorSustSetDia(uid, cid, fecha, val, volverA) {
       if (!_gestorData || !_sb) return;
       if (val === '__add') {
@@ -16183,6 +16426,20 @@
       var regs = _gestorData.registros || [];
       var reg  = regs.filter(function(r){ return r.user_id === uid && r.clase_id === cid && r.fecha === fecha; })[0];
       if (!reg && !imp) { _gSustRerender(volverA); return; }   // nada que anotar
+      // v0.448: si el sustituto ya pasó la lista y se quita o se cambia, se
+      // pregunta. La asistencia se conserva; lo que cambia es a quién cuenta.
+      if (reg && !_gSustConfirmaCambio([reg], imp)) { _gSustRerender(volverA); return; }
+      if (reg) {
+        // v0.448: registro ya existente → se toca SOLO impartida_por. Antes se
+        // re-subía la lista entera desde la foto del panel, y una lista que el
+        // sustituto acababa de pasar se podía pisar con la copia vieja.
+        reg.impartida_por = imp;
+        _sb.from('asistencia_registros').update({ impartida_por: imp }).match({ user_id: uid, id: reg.id }).then(function(r){
+          if (r.error) { alert('⚠️ No se pudo guardar la sustitución: ' + r.error.message); }
+        });
+        _gSustRerender(volverA);
+        return;
+      }
       if (!reg) {
         var maxId = 0;
         regs.forEach(function(r){ if (r.user_id === uid && (r.id || 0) > maxId) maxId = r.id; });
@@ -16226,9 +16483,15 @@
       });
       if (!clasesDia.length) { _gSustRerender(volverA); return; }
       var regs = _gestorData.registros || [];
-      var payload = [];
+      var payload = [], existentes = [];
+      // v0.448: aviso si alguno ya tenía la lista pasada por el sustituto
+      var _yaHay = clasesDia.map(function(c){
+        return regs.filter(function(r){ return r.user_id === uid && r.clase_id === c.id && r.fecha === fecha; })[0];
+      }).filter(Boolean);
+      if (!_gSustConfirmaCambio(_yaHay, imp)) { _gSustRerender(volverA); return; }
       clasesDia.forEach(function(c){
         var reg = regs.filter(function(r){ return r.user_id === uid && r.clase_id === c.id && r.fecha === fecha; })[0];
+        if (reg) { reg.impartida_por = imp; existentes.push(reg); return; }   // v0.448: solo impartida_por
         if (!reg) {
           if (!imp) return;   // sin registro previo y se vuelve al titular → nada que anotar
           var maxId = 0;
@@ -16251,6 +16514,11 @@
           if (r.error) { alert('⚠️ No se pudo guardar la sustitución del día: ' + r.error.message + '\n¿Está ejecutada la migración v0.66 en Supabase?'); }
         });
       }
+      existentes.forEach(function(reg){
+        _sb.from('asistencia_registros').update({ impartida_por: imp }).match({ user_id: uid, id: reg.id }).then(function(r){
+          if (r.error) { alert('⚠️ No se pudo guardar la sustitución del día: ' + r.error.message); }
+        });
+      });
       _gSustRerender(volverA);
     }
     function asistSetImpartida(val) {
@@ -16740,7 +17008,7 @@
         return { id:r.id, claseId:r.clase_id, fecha:r.fecha,
                  presentes:r.presentes || [], ausentes:r.ausentes || [],
                  justificadas:r.justificadas || [], recups:r.recups || [],
-                 impartidaPor:r.impartida_por || null,
+                 impartidaPor:r.impartida_por || null, listaPor:r.lista_por || null,   // v0.448
                  sinClase:!!r.sin_clase, sinClaseRecup:!!r.sin_clase_recup,
                  recupClase:!!r.recup_clase, recupHora:r.recup_hora||'',
                  recupDe:r.recup_de||'' };
@@ -28680,6 +28948,8 @@
     });
 
     function irA(id) {
+      // v0.448: salir de Pasar lista apaga el modo «cubro esta clase»
+      if (_sustModo && id !== 'pantalla-asistencia-lista') _sustModo = null;
       // Salir de las pantallas de asistencia/panel apaga el modo gestión
       if (_gEditUid && GESTION_ASIST_OK.indexOf(id) < 0) { _gEditUid = null; }
       // El gestor solo accede a su panel (y a Asistencia en modo gestión);
@@ -34395,6 +34665,7 @@
       try { var _cb = document.getElementById('asist-cuentas-btn'); if (_cb) _cb.style.display = _cuePermitido() ? '' : 'none'; } catch (e) {}
       if (!_sb || !_sbUser) _asistStampCurso();   // uso solo-local: migración v0.55
       _dscCargarSb();   // v0.79.1: trae los días sin clase del club para pintarlos
+      _sustCubreCargar();   // v0.448: las clases que cubro a otros (se repinta al llegar)
       var cfg    = leerAsistConfig();
       var clases = cfg.clases || [];
       var regs   = leerAsistRegistros();
@@ -34453,17 +34724,21 @@
       function _estadoDia(f) {
         var dow = new Date(+f.slice(0,4), +f.slice(5,7)-1, +f.slice(8,10)).getDay();
         var cls = (diasMap[dow] || []).filter(function(c){ return _claseEnFecha(c, f); });   // v0.210
-        if (!cls.length) return null;
+        var cub = _sustCubreEn(f);   // v0.448: las que cubro también cuentan para el estado del día
+        if (!cls.length && !cub.length) return null;
         var pas = 0, sc = 0, rec = false, sust = false;
         cls.forEach(function(c){
           var reg = regs.filter(function(r){ return r.claseId === c.id && r.fecha === f; })[0];
           if (reg && reg.impartidaPor) sust = true;   // v0.66.1
+          // v0.448: si la lista la pasa otro (me sustituyen), no queda «pendiente» para mí
           if (reg && reg.sinClase) sc++;
-          else if (_regPasada(reg)) pas++;
+          else if (_regPasada(reg) || _asistBloqSust(reg)) pas++;
           else if (reg && (reg.recups||[]).length) rec = true;
         });
+        cub.forEach(function(it){ if (it.reg.sinClase) sc++; else if (_regPasada(it.reg)) pas++; });
+        var tot = cls.length + cub.length;
         var st;
-        if (pas + sc === cls.length) st = (sc === cls.length) ? 'sc' : 'ok';
+        if (pas + sc === tot) st = (sc === tot) ? 'sc' : 'ok';
         else st = (f <= hoy) ? 'pend' : 'fut';
         return { st: st, rec: rec, sust: sust };
       }
@@ -34482,11 +34757,11 @@
       // entrar, la próxima clase; luego, el que toques.
       function _hayClaseEn(f) {
         var dw = new Date(+f.slice(0,4), +f.slice(5,7)-1, +f.slice(8,10)).getDay();
-        return (diasMap[dw] || []).some(function(c){ return _claseEnFecha(c, f); });
+        return (diasMap[dw] || []).some(function(c){ return _claseEnFecha(c, f); }) || _sustCubreEn(f).length > 0;
       }
       function _nClasesEn(f) {
         var dw = new Date(+f.slice(0,4), +f.slice(5,7)-1, +f.slice(8,10)).getDay();
-        return (diasMap[dw] || []).filter(function(c){ return _claseEnFecha(c, f); }).length;
+        return (diasMap[dw] || []).filter(function(c){ return _claseEnFecha(c, f); }).length + _sustCubreEn(f).length;
       }
       var fechasMes = [];
       for (var _dm = 1; _dm <= finMes.getDate(); _dm++) {
@@ -34533,7 +34808,8 @@
                 : n + (n === 1 ? ' clase' : ' clases');
         var dw = new Date(+f.slice(0,4), +f.slice(5,7)-1, +f.slice(8,10)).getDay();
         var _avD = _avDeDia(_gEditUid || (_sbUser && _sbUser.id), f).length ? ' aviso' : '';   // v0.389
-        cal += '<button type="button" class="amf-d ' + st + _avD + (f === asistDiaSel ? ' on' : '') + (f === hoy ? ' hoy' : '') +
+        var _cuD = _sustCubreEn(f).length ? ' cubre' : '';   // v0.448: ese día cubro una clase
+        cal += '<button type="button" class="amf-d ' + st + _avD + _cuD + (f === asistDiaSel ? ' on' : '') + (f === hoy ? ' hoy' : '') +
           '" data-f="' + f + '" onclick="asistDia(\'' + f + '\',false)">' +
           (nDadas ? '<span class="amf-badge">✓ ' + nDadas + '/' + n + '</span>' : '') +
           '<span class="amf-w">' + DIAS3[dw] + '</span>' +
@@ -34557,7 +34833,7 @@
       var diasActivos = ordenDias.filter(function(d){ return !!diasMap[d]; });
 
       var html = '';
-      if (diasActivos.length === 0) {
+      if (diasActivos.length === 0 && !_sustCubreEn(asistDiaSel).length) {
         html = '<div class="vacio"><div class="vacio-icono">🗓️</div><p>Sin clases configuradas todavía.<br>Pulsa "⚙ Clases" arriba para añadir tu primera clase.</p></div>';
       } else {
         [asistDiaSel].forEach(function(fecha) {
@@ -34569,10 +34845,15 @@
           // v0.55: solo las clases del curso al que pertenece esa fecha.
           // v0.210: y solo las que ya existían ese día (fecha de alta).
           var clasesCurso = (diasMap[dia] || []).filter(function(c){ return _claseEnFecha(c, fecha); });
-          if (!clasesCurso.length) return;
           // v0.444: el entrenador ve las franjas como camino (formato Avanzado),
           // con sus alumnos y «Todos presentes · guardar». En modo gestión, como antes.
-          if (!_gEditUid) { html += _asistCaminoDiaHTML(clasesCurso, fecha, regs, diasNom, esHoy, esPas); return; }
+          // v0.448: debajo, las clases que cubre ese día a otro entrenador.
+          if (!_gEditUid) {
+            if (clasesCurso.length) html += _asistCaminoDiaHTML(clasesCurso, fecha, regs, diasNom, esHoy, esPas);
+            html += _sustCaminoHTML(fecha, esHoy);
+            return;
+          }
+          if (!clasesCurso.length) return;
 
           html += '<div class="asist-dia-card' + (esHoy ? ' es-hoy' : '') + '">';
           html += '<div class="asist-dia-header">';
@@ -35072,7 +35353,15 @@
                       MESES_NOMBRES_A[_dA.getMonth()].toLowerCase() + ' de ' + _dA.getFullYear();
       document.getElementById('asist-lista-sub').innerHTML =
         '<span class="asl-fecha">📅 ' + (esRecupSesion ? '↩ Recuperación · ' : '') + _gEsc(_fechaTxt + _horaRec) + '</span>' +
-        (_bloqL ? '<span class="asl-bloq">⏳ Lista desde ' + _gEsc(_bloqL) + '</span>' : '');
+        (_bloqL ? '<span class="asl-bloq">⏳ Lista desde ' + _gEsc(_bloqL) + '</span>' : '') +
+        // v0.448: quién pasa esta lista cuando hay sustituto
+        (_sustModo ? '<span class="asl-sust">🔁 Cubres a ' + _gEsc(_sustModo.titularNombre) + ' · solo este día</span>' : '') +
+        (!_sustModo && _asistBloqSust(regExiste) ? '<span class="asl-sust">🔒 La da ' + _gEsc(regExiste.impartidaPor.nombre || '') + ': tú solo la ves</span>' : '') +
+        (!_sustModo && !_gEditUid && regExiste && regExiste.impartidaPor && !regExiste.impartidaPor.uid
+          ? '<span class="asl-sust ext">🔁 La da ' + _gEsc(regExiste.impartidaPor.nombre || '') + ' (externo): pasa tú la lista en su nombre</span>' : '');
+      // v0.448: sin «Guardar» si la lista no es tuya (o el plazo se cerró)
+      var _gBtn = document.querySelector('#pantalla-asistencia-lista .asl-guardar');
+      if (_gBtn) _gBtn.style.display = _asistBloqSust(regExiste) ? 'none' : '';
       document.getElementById('asist-lista-volver-btn').textContent = _gEditVolverA ? '‹ Volver' : '‹ Asistencia';
       document.getElementById('asist-lista-fecha').value        = asistFechaActiva || hoyLocal();
 
@@ -35132,6 +35421,7 @@
     // Cambiar la fecha desde la propia pantalla de pasar lista
     function asistCambiarFechaLista(val) {
       if (!val) return;
+      if (_sustModo) return;   // v0.448: el sustituto solo tiene ESE día
       asistFechaActiva = val;
       renderizarPasarLista();
     }
@@ -35444,6 +35734,16 @@
       if (!zona) return;
       _dlAlumnosFill();   // autocompletado con la base de alumnos de la academia
       var html = '';
+      // v0.448: cubriendo una clase o con la lista bloqueada no hay más
+      // acciones (anular, recuperaciones, altas… son del titular y del gestor)
+      var _lockZ = _asistBloqSust(_asistRegActivo());
+      if (_sustModo || _lockZ) {
+        var _avZ = document.getElementById('asist-lista-avisos');
+        if (_avZ) _avZ.innerHTML = _avListaHTML(_sustModo ? _sustModo.titular : (_sbUser && _sbUser.id), asistClaseActivaId, asistFechaActiva);
+        zona.innerHTML = '<div class="asist-sust-nota">' + (_lockZ ? '🔒 ' + _gEsc(_lockZ)
+          : '🔁 Estás pasando lista en la clase de <b>' + _gEsc(_sustModo.titularNombre) + '</b>. Se guarda en su asistencia y la clase cuenta para ti. Si hay que anularla o apuntar una recuperación, díselo al gestor.') + '</div>';
+        return;
+      }
       if (!asistRecupPanelOn && !asistAltaPanelOn && !asistSustPanelOn && !asistSinClasePanelOn) {
         // Botón de sustitución (v0.68.1): solo con sesión Supabase (necesita
         // el catálogo de entrenadores). Si ya hay sustituto, se muestra en
@@ -35750,9 +36050,11 @@
         var reg = regs.filter(function(r){ return r.claseId === clase.id && r.fecha === fecha; })[0];
         var keys = alumnosActivosKeys(clase, fecha), recs = (reg && reg.recups) || [];
         var pasada = _regPasada(reg), sinCl = !!(reg && reg.sinClase), bloq = _asistListaBloqueo(clase, fecha);
+        var lockS = _asistBloqSust(reg);   // v0.448: la da otro entrenador del club → la lista es suya
         var est, tag;
         if (sinCl)        { est = 'sin'; tag = '<span class="acm-tag sin">🚫 Sin clase</span>'; }
         else if (pasada)  { est = 'ok';  tag = '<span class="acm-tag ok">✓ Pasada</span>'; }
+        else if (lockS)   { est = 'fut'; tag = '<span class="acm-tag fut">' + (fecha <= hoyLocal() ? 'Lista pendiente' : 'Próxima') + '</span>'; }
         else if (bloq)    { est = 'fut'; tag = '<span class="acm-tag fut">' + (esHoy ? 'A las ' + _gEsc(_asistHoraInicio(clase.franja)) : 'Próxima') + '</span>'; }
         else if (esHoy)   { est = 'ya';  tag = '<span class="acm-tag ya">Ahora</span>'; }
         else              { est = 'pend'; tag = '<span class="acm-tag pend">Sin registrar</span>'; }
@@ -35769,7 +36071,13 @@
           });
           var tot = (reg.presentes || []).length + (reg.ausentes || []).length;
           h += '<div class="acm-res" onclick="' + abrir + '">' + (reg.presentes || []).length + ' de ' + tot +
-               (aus.length ? ' · faltó ' + _gEsc(aus.slice(0, 3).join(', ')) + (aus.length > 3 ? '…' : '') : ' · todos') + '</div>';
+               (aus.length ? ' · faltó ' + _gEsc(aus.slice(0, 3).join(', ')) + (aus.length > 3 ? '…' : '') : ' · todos') +
+               (reg.listaPor && reg.listaPor.nombre ? ' · lista de ' + _gEsc(reg.listaPor.nombre) : '') + '</div>';
+        } else if (!sinCl && lockS) {
+          // v0.448: me sustituyen ese día → veo a quién le toca y no puedo marcar
+          h += '<div class="acm-lock">🔒 La da ' + _gEsc(reg.impartidaPor.nombre || 'otro entrenador') + ' y pasa la lista. Tú solo la ves.</div>' +
+               '<div class="acm-acc"><button type="button" class="acm-b abrir" onclick="' + abrir + '">Ver alumnos ›</button>' +
+               (clase.nivel ? '<button type="button" class="acm-b plan" onclick="asistVerClase(' + clase.id + ',\'' + fecha + '\')">📋</button>' : '') + '</div>';
         } else if (!sinCl) {
           h += '<div class="acm-als">' + keys.map(function(k){ return '<span class="acm-al">' + _gEsc(_alClaveNomAp1(clase, k)) + '</span>'; }).join('') +
                recs.map(function(k){ return '<span class="acm-al rec">' + _gEsc(_alClaveNomAp1(clase, k)) + ' ↩</span>'; }).join('') +
@@ -35832,6 +36140,8 @@
       var regs = leerAsistRegistros(), idx = -1;
       regs.forEach(function(r, i){ if (r.claseId === claseId && r.fecha === fecha) idx = i; });
       var prev = idx >= 0 ? regs[idx] : null, recs = (prev && prev.recups) || [];
+      var _ls = _asistBloqSust(prev);   // v0.448
+      if (_ls) { alert('🔒 ' + _ls); return; }
       var pres = alumnosActivosKeys(clase, fecha).concat(recs.filter(function(k){ return alumnosActivosKeys(clase, fecha).indexOf(k) < 0; }));
       var nuevo = {
         id: prev ? prev.id : (regs.length ? Math.max.apply(null, regs.map(function(r){ return r.id || 0; })) + 1 : 1),
@@ -35860,6 +36170,7 @@
       return (leerAsistConfig().clases || []).filter(function(c){ return c.id === asistClaseActivaId; })[0];
     }
     function _asistAvisoBloqueo() {
+      if (_asistAvisoSust()) return true;   // v0.448: la lista no es mía / plazo cerrado
       var b = _asistListaBloqueo(_asistClaseActiva(), asistFechaActiva);
       if (b) alert('⏳ La clase aún no ha empezado.\nPodrás pasar lista ' + b + '.');
       return !!b;
@@ -35879,6 +36190,7 @@
     }
 
     function asistMarcarTodos(estado) {
+      if (_asistAvisoSust()) return;   // v0.448
       Object.keys(asistEstadoLista).forEach(function(k){ asistEstadoLista[k] = estado; });
       renderToggleAlumnos(null);
     }
@@ -35888,7 +36200,7 @@
     // dos opciones (asistSinClasePanelOn) y cada una llama aquí con
     // recupera=true/false. El gestor ve los pendientes en "Clases por
     // recuperar" (saldo = marcadas para recuperar − recuperaciones dadas).
-    function asistSinClase() { asistToggleSinClasePanel(); }
+    function asistSinClase() { if (_asistAvisoSust()) return; asistToggleSinClasePanel(); }
     function asistSinClaseConfirm(recupera) {
       var fecha = document.getElementById('asist-lista-fecha').value;
       if (!fecha) { alert('Selecciona una fecha'); return; }
@@ -35922,6 +36234,7 @@
       var fecha = document.getElementById('asist-lista-fecha').value;
       if (!fecha) { alert('Selecciona una fecha'); return; }
       if (!asistClaseActivaId) return;
+      if (_asistAvisoSust()) return;   // v0.448: la lista la pasa el sustituto
 
       var presentes = Object.keys(asistEstadoLista).filter(function(k){ return asistEstadoLista[k]; });
       // Ausentes: SOLO el cupo de la clase. Una recuperación sin marcar no
@@ -35936,7 +36249,7 @@
       // previstas): se guarda con la lista vacía, que es «sin pasar».
       var _bloq = _asistListaBloqueo(_asistClaseActiva(), fecha);
       if (_bloq) {
-        if (!asistImpartida && !asistRecups.length) {
+        if (_sustModo || (!asistImpartida && !asistRecups.length)) {   // v0.448: el sustituto no prepara nada
           alert('⏳ La clase aún no ha empezado.\nPodrás pasar lista ' + _bloq + '.');
           return;
         }
