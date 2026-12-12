@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.448.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.449.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,13 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.449.0 — Clases que cubro: tarjeta clara lila (2026-12)
+    (sin migraciones)
+    · Las clases que un entrenador cubre a otro dejan de verse en negro
+      como las suyas: tarjeta lila claro con texto oscuro, botón de hora
+      morado y alumnos en pastillas blancas (opción B de la maqueta).
+      Sus propias clases siguen igual, en negro.
 
   v0.448.0 — Sustituciones: el sustituto pasa lista (2026-12)
     ⚠ REQUIERE migraciones/migracion_sustituto_pasa_lista.sql (una vez).
@@ -8333,9 +8340,26 @@
     /* v0.448 — el sustituto pasa lista: tarjetas «Cubres a…», bloqueo del titular */
     .asl-sust { font-size:12px; font-weight:700; color:#fff; background:#7c3aed; border-radius:999px; padding:3px 10px; }
     .asl-sust.ext { color:var(--ac-hoy-tx); background:var(--ac-hoy-sv); }
-    .acm.acm-cubre { box-shadow:inset 4px 0 0 #a78bfa; }
-    .acm-cubre .acm-dia { color:#c4b5fd; }
-    .acm-cubre-tit { font-size:12.5px; font-weight:700; color:#c4b5fd; margin:-2px 0 6px; }
+    /* v0.449 — opción B de Alex: las clases que cubro, en tarjeta CLARA lila
+       (las suyas siguen en negro), para distinguirlas de un vistazo */
+    .acm.acm-cubre { background:#f3edff; border:1px solid #ddd6fe; }
+    .acm-cubre .acm-dia { color:#6d28d9; }
+    .acm-cubre .acm-cam:before { background:#ddd6fe; }
+    .acm-cubre .acm-nom { color:#2e1065; }
+    .acm-cubre .acm-nom small, .acm-cubre .acm-vacio { color:#6b5b95; }
+    .acm-cubre .acm-al { background:#fff; border-color:#ddd6fe; color:#1e1033; }
+    .acm-cubre .acm-res { color:#15803d; }
+    .acm-cubre .acm-b.abrir { background:#fff; border:1px solid #c4b5fd; color:#5b21b6; }
+    .acm-cubre .cam-t.acm-t.ya { background:#7c3aed; box-shadow:0 5px 0 #4c1d95, 0 0 14px rgba(124,58,237,.45); }
+    .acm-cubre .cam-t.acm-t.pend { background:#6d28d9; box-shadow:0 5px 0 #4c1d95, 0 0 0 2px #f59e0b; }
+    .acm-cubre .cam-t.acm-t.fut, .acm-cubre .cam-t.acm-t.sin { background:#ede9fe; box-shadow:0 5px 0 #c4b5fd; border-color:#c4b5fd; }
+    .acm-cubre .cam-t.acm-t.fut i, .acm-cubre .cam-t.acm-t.sin i { color:#6d28d9; }
+    .acm-cubre .acm-tag.ya { background:#7c3aed; color:#fff; }
+    .acm-cubre .acm-tag.ok { color:#15803d; border-color:#86efac; }
+    .acm-cubre .acm-tag.pend { color:#b45309; border-color:#fcd34d; }
+    .acm-cubre .acm-tag.fut, .acm-cubre .acm-tag.sin { color:#6b5b95; border-color:#c4b5fd; }
+    .acm-cubre .acm-tag.nueva { background:#6d28d9; color:#fff; }
+    .acm-cubre-tit { font-size:12.5px; font-weight:700; color:#6d28d9; margin:-2px 0 6px; }
     .acm-tag.nueva { color:#1e1033; background:#c4b5fd; }
     .acm-lock { font-size:12.5px; font-weight:700; color:#c4b5fd; margin:0 0 6px; }
     .asist-sust-nota { font-size:13px; line-height:1.45; color:var(--texto); background:#f3edff; border:1px solid #ddd6fe;
@@ -12766,7 +12790,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.448.0';
+    var APP_VERSION = '0.449.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
