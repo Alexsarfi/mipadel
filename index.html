@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.450.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.451.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,19 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.451.0 — Blindaje: la clase cubierta nunca se guarda como propia (2026-12)
+    ⚠ Con migraciones/migracion_blindaje_sustituto.sql (una vez).
+    · Segunda barrera en la app: la franja y el registro del titular que
+      ve el sustituto llevan la marca _sust, y al guardar o subir la
+      asistencia (escribirAsistConfig, escribirAsistRegistros, subida
+      completa) se quita todo lo marcado y todo registro cuyo sustituto
+      es la propia cuenta (_asistSoloPropias). Aunque se colara otro
+      camino parecido al de la v0.450, no llegaría a guardarse.
+    · Tercera barrera, en Supabase: un trigger descarta cualquier
+      registro cuyo impartida_por sea su propio dueño (nunca es legítimo)
+      y cualquier franja nueva que copie nombre, día y hora de la franja
+      de otro entrenador al que esa cuenta sustituye.
 
   v0.450.0 — Arreglo: la clase cubierta se copiaba al sustituto (2026-12)
     (sin migraciones; hay una consulta de limpieza aparte)
@@ -12802,7 +12815,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.450.0';
+    var APP_VERSION = '0.451.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13476,8 +13489,8 @@
           ejercicios:           leerEjercicios(),
           clases:               leerClases(),
           partidos:             leerPartidos(),
-          asistencia_clases:    leerAsistConfig().clases || [],
-          asistencia_registros: leerAsistRegistros()
+          asistencia_clases:    _asistSoloPropias(leerAsistConfig().clases || []),   // v0.451
+          asistencia_registros: _asistSoloPropias(leerAsistRegistros())
         }; });
         var ops = [];
         Object.keys(datos).forEach(function(tabla) {
@@ -14020,6 +14033,18 @@
     }
     // v0.450: ejecuta fn con el modo «cubro esta clase» apagado (para leer y
     // escribir la asistencia PROPIA aunque el sustituto esté en Pasar lista).
+    // v0.451: segunda barrera. Quita lo que no puede ser de esta cuenta antes
+    // de guardarlo o subirlo: lo marcado como del titular (_sust) y los
+    // registros cuyo sustituto soy yo mismo (eso solo pasa si se ha colado
+    // la clase de otro). En modo gestión no se filtra por uid.
+    function _asistSoloPropias(filas) {
+      var yo = !_gEditUid && _sbUser && _sbUser.id;
+      return (filas || []).filter(function(x){
+        if (!x || x._sust) return false;
+        if (yo && x.impartidaPor && x.impartidaPor.uid === yo) return false;
+        return true;
+      });
+    }
     function _sinSustModo(fn) {
       var s = _sustModo; _sustModo = null;
       try { return fn(); } finally { _sustModo = s; }
@@ -14028,6 +14053,7 @@
       // v0.450: el sustituto nunca toca la configuración de clases: lo que
       // tuviera delante es la franja del titular, no la suya.
       if (_sustModo) return;
+      d = { clases: _asistSoloPropias(d && d.clases) };   // v0.451
       if (_gEditUid) {
         // Sustituye en memoria las clases del gestionado y sube a Supabase
         if (_gestorData) {
@@ -14069,6 +14095,8 @@
         if (_r) _sustGuardarSrv(_it, _r);
         return;
       }
+      d = _asistSoloPropias(d);                                    // v0.451
+      if (cambiadas) cambiadas = _asistSoloPropias(cambiadas);
       if (_gEditUid) {
         if (_gestorData) {
           var otras = (_gestorData.registros || []).filter(function(r){ return r.user_id !== _gEditUid; });
@@ -16225,13 +16253,14 @@
       var ds = (c.dia_semana === '' || c.dia_semana == null) ? -1 : Number(c.dia_semana);
       return {
         titular: x.titular, titularNombre: x.titular_nombre || 'el titular',
+        // v0.451: _sust = marca de «esto es del titular»: nunca se guarda ni se sube como propio
         clase: { id:c.id, nombre:c.nombre || '', diaSemana:ds, franja:c.franja || '', alumnos:c.alumnos || [],
-                 curso:c.curso || '', inicio:c.inicio || '', nivel:c.nivel || '', fin:c.fin || '', finMotivo:c.fin_motivo || '' },
+                 curso:c.curso || '', inicio:c.inicio || '', nivel:c.nivel || '', fin:c.fin || '', finMotivo:c.fin_motivo || '', _sust:1 },
         reg: { id:r.id, claseId:r.clase_id, fecha:String(r.fecha || '').slice(0,10),
                presentes:r.presentes || [], ausentes:r.ausentes || [], justificadas:r.justificadas || [],
                recups:r.recups || [], impartidaPor:r.impartida_por || null,
                sinClase:!!r.sin_clase, sinClaseRecup:!!r.sin_clase_recup, recupClase:!!r.recup_clase,
-               recupHora:r.recup_hora || '', recupDe:r.recup_de || '', listaPor:r.lista_por || null }
+               recupHora:r.recup_hora || '', recupDe:r.recup_de || '', listaPor:r.lista_por || null, _sust:1 }
       };
     }
     // Trae (como mucho una vez por minuto) las clases que cubro. Si la
