@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.449.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.450.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,18 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.450.0 — Arreglo: la clase cubierta se copiaba al sustituto (2026-12)
+    (sin migraciones; hay una consulta de limpieza aparte)
+    · Fallo de la v0.448: mientras el sustituto estaba en Pasar lista de
+      la clase que cubre, si la app se sincronizaba (p. ej. al volver a
+      ella desde otra app), la sincronización leía la franja y el registro
+      del TITULAR como si fueran del sustituto y los subía a su cuenta.
+      Resultado: al sustituto le aparecía esa franja como suya todas las
+      semanas (visto con una clase de viernes a las 17:00).
+    · Ahora: no hay sincronización automática mientras se cubre una
+      clase; la descarga y la subida leen siempre la asistencia propia
+      (_sinSustModo), y escribirAsistConfig no hace nada en ese modo.
 
   v0.449.0 — Clases que cubro: tarjeta clara lila (2026-12)
     (sin migraciones)
@@ -12790,7 +12802,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.449.0';
+    var APP_VERSION = '0.450.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13269,11 +13281,15 @@
         escribirPartidos(_mergeListas(leerPartidos(), partsServ, 'partidos', !results[3].error), true);
         // v0.182: la asistencia también propaga borrados (antes no, y por eso
         // un móvil resucitaba alumnos y franjas tras un borrado en Supabase).
-        escribirAsistConfig({ clases: _mergeListas(leerAsistConfig().clases||[], asistServ, 'asistencia_clases', !results[4].error) }, true);
-        escribirAsistRegistros(_mergeListas(leerAsistRegistros(), regsServ, 'asistencia_registros', !results[5].error), true);
-        // v0.55: estampar el curso en las clases que aún no lo tengan
-        // (con los datos recién fusionados; la escritura lo sube al servidor)
-        _asistStampCurso();
+        // v0.450: con el modo «cubro esta clase» apagado mientras tanto, para
+        // fusionar SIEMPRE con la asistencia propia y no con la del titular.
+        _sinSustModo(function(){
+          escribirAsistConfig({ clases: _mergeListas(leerAsistConfig().clases||[], asistServ, 'asistencia_clases', !results[4].error) }, true);
+          escribirAsistRegistros(_mergeListas(leerAsistRegistros(), regsServ, 'asistencia_registros', !results[5].error), true);
+          // v0.55: estampar el curso en las clases que aún no lo tengan
+          // (con los datos recién fusionados; la escritura lo sube al servidor)
+          _asistStampCurso();
+        });
 
         // ── Plan: el servidor manda en lo compartido (contenido/biblioteca/
         // hechos). Si aún no hay fila en el servidor pero sí hay plan local
@@ -13427,6 +13443,10 @@
         if (_esGestor) return;
       }
       if (_gEditUid) return;   // no pisar una edición de gestión en curso
+      // v0.450: tampoco mientras el sustituto pasa lista en la clase de otro
+      // (leerAsistConfig/leerAsistRegistros devuelven la clase del TITULAR y
+      // la sincronización la guardaba como si fuera del sustituto).
+      if (_sustModo) return;
       _syncDownload().then(function(){
         // Refrescar solo pantallas de lectura (nunca formularios a medias)
         var id = _pantallaActivaId();
@@ -13449,14 +13469,16 @@
       // Primero los borrados pendientes, luego los upserts
       // (así un id borrado y reutilizado acaba con los datos nuevos)
       return _delFlush().then(function() {
-        var datos = {
+        // v0.450: la asistencia que se sube es SIEMPRE la propia, aunque en
+        // ese momento se esté pasando lista en una clase que se cubre.
+        var datos = _sinSustModo(function(){ return {
           categorias:           leerCategorias(),
           ejercicios:           leerEjercicios(),
           clases:               leerClases(),
           partidos:             leerPartidos(),
           asistencia_clases:    leerAsistConfig().clases || [],
           asistencia_registros: leerAsistRegistros()
-        };
+        }; });
         var ops = [];
         Object.keys(datos).forEach(function(tabla) {
           if (!datos[tabla].length) return;
@@ -13996,7 +14018,16 @@
       }
       var d = _lzGet('padel-asistencia-cfg'); return d ? JSON.parse(d) : {clases:[]};
     }
+    // v0.450: ejecuta fn con el modo «cubro esta clase» apagado (para leer y
+    // escribir la asistencia PROPIA aunque el sustituto esté en Pasar lista).
+    function _sinSustModo(fn) {
+      var s = _sustModo; _sustModo = null;
+      try { return fn(); } finally { _sustModo = s; }
+    }
     function escribirAsistConfig(d, soloLocal) {
+      // v0.450: el sustituto nunca toca la configuración de clases: lo que
+      // tuviera delante es la franja del titular, no la suya.
+      if (_sustModo) return;
       if (_gEditUid) {
         // Sustituye en memoria las clases del gestionado y sube a Supabase
         if (_gestorData) {
