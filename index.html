@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.455.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.458.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,29 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.458.0 — FONDO, ORDENADO POR LO QUE SE TRABAJA (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · Las sesiones de Fondo van agrupadas por contenido, de lo simple a lo
+      táctico, y el recuadro azul dice el contenido en vez de los minutos. Lo
+      secundario va debajo del nombre («+ bandeja»).
+    · La colocación de las nueve la ha validado Alex (CN_TEMAS); la de una
+      sesión nueva se deduce de sus ejercicios. Los grupos vacíos no salen.
+    · Los demás contenidos siguen igual hasta dar Fondo por bueno.
+
+  v0.457.0 — PAREDES Y GLOBO, EN MOVIMIENTO (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · 13 esquemas animados más (FI_ESC): todos los ejercicios de las sesiones
+      de Paredes y de Globo tienen ya el suyo. Con esto, Defensa está completa.
+
+  v0.456.0 — LAS SESIONES DE FONDO, EN MOVIMIENTO (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · Los 34 ejercicios de las nueve sesiones de Fondo tienen su esquema
+      animado paso a paso (32 nuevos, en FI_ESC). Los que tienen vídeo se han
+      dibujado mirando el vídeo.
+    · «Dar la clase»: sin reloj por ahora (FP_RELOJ = false lo guarda para más
+      adelante). Se quedan las series, y la pantalla no se apaga.
+    · Cada paso dura lo que se tarda en leerlo.
 
   v0.455.0 — INICIO Y CONTENIDOS, MÁS LIMPIOS (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
@@ -9160,6 +9183,8 @@
     .cn-ses { width:100%; display:flex; border:0; border-radius:14px; overflow:hidden; background:var(--bg2); color:var(--t); text-align:left; padding:0; margin-bottom:10px; }
     .cn-min { flex:none; width:66px; background:var(--c); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:14px; font-weight:500; } .cn-min b { font:700 34px/1 'Barlow Condensed',sans-serif; }
     .cn-ses .cn-que { padding:11px 13px 12px; } .cn-ses .cn-que > b { display:block; font:700 23px/1.08 'Barlow Condensed',sans-serif; margin:4px 0 5px; } .cn-ses .cn-que > b::first-letter { text-transform:uppercase; } .cn-ses small { display:block; font-size:15px; font-weight:500; line-height:1.25; color:var(--t2); }
+    .cn-tem .cn-min { width:104px; padding:10px 8px; font:700 20px/1.08 'Barlow Condensed',sans-serif; text-align:center; } .cn-ses .cn-que > em { display:block; font-style:normal; font-size:15px; font-weight:600; line-height:1.25; color:var(--az); margin-bottom:3px; }
+    .cn .cn-tit { margin:20px 0 10px; } .cn .contenido > .cn-tit:first-child { margin-top:2px; } .cn-tit span { font-size:20px; color:var(--t2); }
     .cn-sob { display:flex; align-items:center; justify-content:space-between; gap:8px; } .cn-row .cn-sob { justify-content:flex-start; margin-top:6px; } .cn-row em { font-style:normal; font-size:14px; font-weight:600; color:var(--az); }
     .cn-nv { flex:none; border-radius:6px; padding:2px 8px 3px; font:600 14px/1.3 'Barlow',sans-serif; } .n-iniciacion { background:#c9eedd; color:#07543f; } .n-avanzado { background:#cfe2fb; color:#0b3f80; } .n-competicion { background:#10212b; color:#dff24a; }
     .cn-chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -18px 12px; padding:3px 18px; } .cn-chips::-webkit-scrollbar { display:none; }
@@ -9210,7 +9235,7 @@
     /* En pista: grande y con contraste, para leerlo al sol */
     body.fp-on { overflow:hidden; } .fp { position:fixed; inset:0; z-index:10030; display:flex; flex-direction:column; }
     .fp-h { display:flex; align-items:center; gap:12px; padding:calc(8px + env(safe-area-inset-top)) 16px 8px 14px; font-size:15px; font-weight:600; } .fp-seg { flex:1; display:flex; gap:4px; height:10px; } .fp-seg i { background:var(--ln); border-radius:5px; } .fp-seg .h { background:var(--t); } .fp-seg .a { background:var(--az); }
-    .fp-c { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 18px 30px; } .fp-c > div { max-width:1060px; margin:0 auto; } .fp h1 { font-size:clamp(32px,8.6vw,46px); line-height:1.04; } .fp .fi-md { font-size:19px; } .fp .fi-rep { font-size:19px; margin:0 0 12px; }
+    .fp-c { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 18px 30px; } .fp-c > div { max-width:1060px; margin:0 auto; } .fp h1 { font-size:clamp(32px,8.6vw,46px); line-height:1.04; } .fp .fi-md { font-size:19px; } .fp .fi-rep { font:700 27px/1.1 'Barlow Condensed',sans-serif; color:var(--az); margin:4px 0 12px; }
     .fp-reloj { display:flex; align-items:center; gap:12px; margin:8px 0; } .fp-reloj b { flex:1; font:700 min(84px,21vw)/.95 'Barlow Condensed',sans-serif; font-variant-numeric:tabular-nums; } .fp-reloj .fin { color:#c93a1e; } .fp-reloj .cl { width:56px !important; height:56px !important; }
     .fp-dif { display:flex; gap:8px; margin:12px 0; } .fp-dif button { flex:1; min-height:48px; border:0; border-radius:24px; background:var(--bg2); color:var(--t); font-size:16px; font-weight:600; padding:0 4px; } .fp-dif [aria-pressed=true] { background:var(--t); color:#fff; }
     .fp-marc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; } .fp-marc > button:not(.fi-lk) { border:0; border-radius:14px; padding:12px; background:var(--t); color:#fff; font-size:17px; font-weight:600; text-align:center; } .fp-marc button + button:not(.fi-lk) { background:var(--az); } .fp-marc b { display:block; font:700 62px/1 'Barlow Condensed',sans-serif; } .cn .fp-marc .fi-lk { grid-column:1/-1; justify-content:center; }
@@ -13002,7 +13027,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.455.0';
+    var APP_VERSION = '0.458.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -29256,6 +29281,55 @@
     function _cnCab(card, atras, fn, titulo, extra) {
       return '<div class="cn-cab c-' + card + '"><div><button type="button" class="cn-bk" onclick="' + fn + '">' + _CN_ATRAS + _gEsc(atras) + '</button><h1>' + _gEsc(titulo) + '</h1>' + (extra || '') + '</div></div>';
     }
+    // ── Sesiones por lo que se trabaja ──────────────────────────────────
+    // De momento solo Fondo. Para otro contenido, añadir aquí su entrada: g son los
+    // grupos en orden (de lo simple a lo táctico) y s, la colocación que ha validado
+    // Alex, por nombre de sesión: [grupo, lo secundario]. Lo que no esté en s se deduce.
+    var CN_TEMAS = {
+      fondo:{
+        g:[['der', 'Derecha'], ['rev', 'Revés'], ['dr', 'Derecha y revés'], ['pared', 'Pared de fondo'], ['bajada', 'Bajada de pared'], ['bote', 'Bote pronto'], ['punto', 'Construcción del punto']],
+        s:{
+          'Derecha plana — Del carro a la volea de mantenimiento':['der'],
+          'Golpeo en carrera — alternancia DER-REV con cesta':['dr'],
+          'Derecha y revés — Construir desde el fondo contra la red':['dr'],
+          'Calentamiento — Fondo y bandeja con defensa':['dr', 'bandeja'],
+          'Fondo — Cruzado y decisión':['dr', 'pared, volea, bandeja y globo'],
+          'Juego de fondo':['pared', 'globo'],
+          'Fondo — Bote pronto ante víbora sin pared y punto desde red':['bote'],
+          'Construcción — Punto 1v2 competitivo':['punto'],
+          'Defensa paciente bajo presión':['punto']
+        }
+      }
+    };
+    // «(60′ · 2 jugadores)» al final del nombre: los minutos no se enseñan, los jugadores sí
+    function _cnNomSes(t) { var m = t.match(/^(.*?)\s*\(\s*\d+\s*(?:['′’]|min)\s*(?:·\s*([^)]*))?\)\s*$/); return m ? [m[1], m[2] || ''] : [t, '']; }
+    function _cnTema(k, x) {
+      var T = CN_TEMAS[k], n = _chuNorm(_cnNomSes(x.t)[0]), ns = Object.keys(T.s), i = ns.map(_chuNorm).indexOf(n), et = function(g){ return T.g.filter(function(y){ return y[0] === g; })[0][1]; };
+      if (i >= 0) return { g:T.s[ns[i]][0], l:et(T.s[ns[i]][0]), mas:T.s[ns[i]][1] || '', o:i };
+      var m = _ejsById(), c = {}, otros = [];
+      (x.ses.ejercicioIds || []).forEach(function(id){
+        var ej = m[id]; if (!ej) return;
+        var q = _chuNorm(ej.nombre), t = _fiTipo(ej)[1], cs = _cnEjCont(ej), d = /derecha/.test(q), r = /reves/.test(q);
+        var otro = cs.some(function(y){ return ['fondo', 'decisiones', 'roles', 'mental'].indexOf(y) < 0; });
+        var g = /bote pronto/.test(q) ? 'bote' : cs.indexOf('bajada') >= 0 ? 'bajada' : cs.indexOf('pared') >= 0 ? 'pared' : (t === 'tac' || t === 'jue') && !otro ? 'punto' : cs.indexOf('fondo') >= 0 ? (d && !r ? 'der' : r && !d ? 'rev' : 'dr') : '';
+        if (g) c[g] = (c[g] || 0) + 1; else cs.forEach(function(y){ if (CN_CONT[y] && ['decisiones', 'roles', 'mental'].indexOf(y) < 0) otros.push(CN_CONT[y].l.toLowerCase()); });
+      });
+      if (c.der && c.rev) { c.dr = (c.dr || 0) + c.der + c.rev; delete c.der; delete c.rev; }
+      var g = T.g.map(function(y){ return y[0]; }).filter(function(y){ return c[y]; }).sort(function(a, b){ return c[b] - c[a]; })[0] || 'dr';
+      return { g:g, l:et(g), mas:_cnUnicos(otros).join(', ').replace(/, ([^,]*)$/, ' y $1'), o:99 };
+    }
+    function _cnFilaTema(x, k) {
+      var n = _cnNomSes(x.t), p = n[0].split(' — '), sobre = p.length > 1 ? p.shift() : '';
+      if (_chuNorm(sobre) === _chuNorm(x.tema.l) || _chuNorm(sobre) === _chuNorm(CN_CONT[k].l)) sobre = '';   // ya lo dice el recuadro
+      return '<button type="button" class="cn-ses cn-tem c-' + _cnCardDe(k).k + '" onclick="' + x.fn + '"><span class="cn-min">' + _gEsc(x.tema.l) + '</span><span class="cn-que"><span class="cn-sob"><small>' + _gEsc(sobre) + '</small>' + _cnNiv(x.nivel) + '</span><b>' + _gEsc(p.join(' — ')) + '</b>' + (x.tema.mas ? '<em>+ ' + _gEsc(x.tema.mas) + '</em>' : '') + '<small>' + _gEsc([n[1], x.sub].filter(Boolean).join(' · ')) + '</small></span></button>';
+    }
+    function _cnSesTemas(k, l) {
+      l.forEach(function(x){ x.tema = _cnTema(k, x); });
+      return CN_TEMAS[k].g.map(function(g){
+        var d = l.filter(function(x){ return x.tema.g === g[0]; }).sort(function(a, b){ return a.tema.o - b.tema.o; });
+        return d.length ? '<h2 class="cn-tit">' + g[1] + '<span>' + d.length + '</span></h2><div class="cn-2">' + d.map(function(x){ return _cnFilaTema(x, k); }).join('') + '</div>' : '';
+      }).join('');
+    }
     function _cnFila(x) {
       if (x.ses) {
         // «Pared — Salir con dirección»: lo de antes de la raya va pequeño, encima
@@ -29355,7 +29429,7 @@
       var chips = function(fn, val, o, rot){ return '<div class="cn-chips" role="group" aria-label="' + rot + '">' + o.map(function(x){ return '<button type="button" aria-pressed="' + (x[0] === val) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>'; };
       var vacio = function(que){ return '<p class="cn-vac">Todavía no hay ' + que + ' de ' + nombre + '.</p>'; };
       var h = '';
-      if (_cn.sec === 'sesion') h = (se.length ? '<div class="cn-2">' + se.map(_cnFila).join('') + '</div>' : vacio('sesiones'));
+      if (_cn.sec === 'sesion') h = (se.length ? CN_TEMAS[k] ? _cnSesTemas(k, se) : '<div class="cn-2">' + se.map(_cnFila).join('') + '</div>' : vacio('sesiones'));
       if (_cn.sec === 'ejercicio') {
         var js = ej.map(function(x){ return _fiJug(x.ej); }).filter(function(j, i, a){ return j && a.indexOf(j) === i; }).sort(), op = [['', 'Todos']].concat(js.map(function(j){ return [String(j), j + (j === 1 ? ' jugador' : ' jugadores')]; }));
         var sin = function(x){ return !_fiJug(x.ej) && !_fiEsGrupo(x.ej); };
@@ -29520,11 +29594,11 @@
         dur(i) { return Math.max(durBola(this.esc.s[i].b), this.esc.s[i].m ? 900 : 0, 600); }
         ir(i, t = 0) { this.i = i; this.t = this.quieto ? this.dur(i) : t; this.pinta(); this.cb(this); }
         pinta() {
-          const s = this.esc.s[this.i], a = this.ini[this.i], b = this.ini[this.i + 1], pos = {}, d = this.dur(this.i), bd = durBola(s.b), k = Math.min(1, this.t / Math.max(700, Math.min(d, s.lento ? d : bd ? bd * .7 : d))), e = k * k * (3 - 2 * k);
+          const s = this.esc.s[this.i], a = this.ini[this.i], b = this.ini[this.i + 1], pos = {}, d = this.dur(this.i), bd = durBola(s.b), k = Math.min(1, this.t / Math.max(700, Math.min(d, s.lento ? d : bd ? bd * (s.r || .7) : d))), e = k * k * (3 - 2 * k);
           for (const n in a) pos[n] = [a[n][0] + (b[n][0] - a[n][0]) * e, a[n][1] + (b[n][1] - a[n][1]) * e];
           this.g.innerHTML = capas(this.c, pos, s.b ? bola(this.c, s.b, this.t || 1) : '', this.esc.sp);
         }
-        play() { if (this.on) return; this.on = true; let u = 0; const f = h => { if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } if (u) this.t += Math.min(60, h - u); u = h; if (this.t > this.dur(this.i) + 1300) { this.ir((this.i + 1) % this.esc.s.length); } else if (this.t < this.dur(this.i) + 60) this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
+        play() { if (this.on) return; this.on = true; let u = 0; const f = h => { if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } if (u) this.t += Math.min(60, h - u); u = h; if (this.t > Math.max(this.dur(this.i) + 1300, this.esc.s[this.i].t.length * 55)) { this.ir((this.i + 1) % this.esc.s.length); } else if (this.t < this.dur(this.i) + 60) this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
         pausa() { this.on = false; this.cb(this); }
         girar() { this.vista = this.vista === 'arriba' ? 'grada' : 'arriba'; this.montar(); this.pinta(); this.cb(this); }
       }
@@ -29645,6 +29719,270 @@
     };
     /* Las seis portadas y Equipo */
 
+    /* Las nueve sesiones de Fondo (v0.456). (v) = visto en su vídeo; el resto sale de la ficha.
+       r: parte del recorrido de la bola en la que el jugador ya ha llegado (0,7 si no se dice). */
+    Object.assign(FI_ESC, {
+      /* (v) */ 'Derecha y revés de fondo sin pared': { valla: [3.6, 6.4, 18.3, .12], p: { a1: [5, 19.1], E: [5, 14.6] }, s: [
+        { t: 'El jugador espera pegado al cristal, detrás de los tubos. El entrenador, en su misma pista y cerca.' },
+        { t: 'Bola con la mano, a la derecha. El jugador arma corto: si arma largo, la pala da en el cristal.', b: [[5.3, 14.6, 1], [6, 17.3, 0, .5], [6.1, 18.2, .7]], m: { a1: [5.6, 18.9] } },
+        { t: 'Golpea antes de la pared: pasa el cuerpo por encima de los tubos y empuja girando el hombro.', b: [[6.1, 18.2, .7], [7.8, 3, 0, 1.2]] },
+        { t: 'Vuelve detrás de los tubos y llega la siguiente, al revés.', b: [[4.7, 14.6, 1], [4, 17.3, 0, .5], [3.9, 18.2, .7]], m: { a1: [4.4, 18.9] } },
+        { t: 'Igual: preparación corta, sin esperar al rebote.', b: [[3.9, 18.2, .7], [2.2, 3, 0, 1.2]], m: { a1: [5, 19.1] } }] },
+      /* (v) */ 'Derecha y revés con giro de piernas': { p: { a1: [5, 18.3], E: [5, 14.4] }, s: [
+        { t: 'El entrenador, cerca y con el carro. El jugador no se desplaza.' },
+        { t: 'La bola bota cerca del cuerpo. La preparación empieza girando las piernas, no el brazo.', b: [[5.3, 14.4, 1], [5.6, 17.1, 0, .5], [5.7, 18, .7]] },
+        { t: 'Derecha con armado corto y la pala colocada pronto.', b: [[5.7, 18, .7], [7.6, 3, 0, 1.2]] },
+        { t: 'La siguiente, al revés. Otra vez giran primero las piernas.', b: [[4.7, 14.4, 1], [4.4, 17.1, 0, .5], [4.3, 18, .7]] },
+        { t: 'Golpea y se recoloca en el mismo sitio.', b: [[4.3, 18, .7], [2.4, 3, 0, 1.2]] }] },
+      /* (v) */ 'Derecha fondo desplazamiento': { conos: [[3.4, 18.2]], p: { a1: [4.4, 18.2], a2: [2.6, 18.6], E: [5, 15.6] }, s: [
+        { t: 'Se sale desde el cono. El entrenador lanza con la mano desde la línea de saque.' },
+        { t: 'Bola a la derecha: dos o tres pasos laterales y ajusta los pies.', b: [[5.4, 15.6, 1], [7, 17, 0, .6], [7.2, 17.9, .7]], m: { a1: [6.7, 18.1] } },
+        { t: 'Golpea en equilibrio, sin cruzar los pies en el último paso.', b: [[7.2, 17.9, .7], [8, 3, 0, 1.2]] },
+        { t: 'Recupera con split step y entra el siguiente.', m: { a1: [2.6, 18.6], a2: [4.4, 18.2] } },
+        { t: 'Toca, muévete y repite.', b: [[5.4, 15.6, 1], [7, 17, 0, .6], [7.2, 17.9, .7], [8, 3, 0, 1.2]], r: .2, m: { a2: [6.7, 18.1] } }] },
+      'Revés fondo desplazamiento': { p: { a1: [5, 18.2], E: [5, 14.2] }, s: [
+        { t: 'El jugador empieza en el centro.' },
+        { t: 'Bola a la izquierda: pasos cortos y los hombros giran antes del último paso.', b: [[4.6, 14.2, 1], [3, 17, 0, .6], [2.8, 17.9, .7]], m: { a1: [3.3, 18.1] } },
+        { t: 'Revés pasando el peso a la pierna de delante.', b: [[2.8, 17.9, .7], [2, 3, 0, 1.2]] },
+        { t: 'Vuelve al centro antes de la siguiente.', m: { a1: [5, 18.2] } }] },
+      'Bandeja con desplazamiento posterior': { p: { a1: [6.4, 12.3], E: [5, 3] }, s: [
+        { t: 'El jugador empieza en la red.' },
+        { t: 'Un globo le obliga a ir hacia atrás: pasos cortos, de lado, sin cruzar los pies.', b: [[5, 3, 1], [6.9, 15.3, 2.3, 3.6]], m: { a1: [6.5, 15.5] } },
+        { t: 'Bandeja con el cuerpo de lado y en equilibrio.', b: [[6.9, 15.3, 2.3], [2.4, 2.2, 0, .5]] },
+        { t: 'Y vuelve a la red. No se queda mirando.', m: { a1: [6.4, 12.3] } }] },
+      'Bandeja de control por globo corto': { z: [[0, 0, 10, 3.3]], p: { a1: [2.8, 12.4], a2: [7.2, 12.4], E: [5, 3.8] }, s: [
+        { t: 'Los dos en la red. El entrenador lanza globos cortos, que no dan para rematar.' },
+        { t: 'Bandeja cruzada y profunda. Cuenta el control, no la potencia.', b: [[5, 3.8, 1], [3.2, 13.7, 2.3, 3]], m: { a1: [2.8, 13.9] } },
+        { t: 'Vale si cae en el último tercio y no deja una bola cómoda.', b: [[3.2, 13.7, 2.3], [7.6, 2, 0, .5]], m: { a1: [2.8, 12.4] } },
+        { t: 'La siguiente, para el compañero.', b: [[5, 3.8, 1], [7.6, 13.7, 2.3, 3]], m: { a2: [7.2, 13.9] } },
+        { t: 'Varias seguidas sin perder la red.', b: [[7.6, 13.7, 2.3], [2.4, 2, 0, .5]], m: { a2: [7.2, 12.4] } }] },
+      'Calentamiento de derecha y revés desde el fondo con presión de espacio': { p: { a1: [9.3, 15.6], a2: [9.3, 14.2], E: [5, 13.6] }, s: [
+        { t: 'Los alumnos salen desde la reja. El entrenador, en mitad de su misma pista.' },
+        { t: 'Lanza con la mano y el alumno sale rápido.', b: [[5, 13.6, 1.1], [6.3, 17.2, 0, .7], [6.5, 18, .6]], m: { a1: [6.9, 18] } },
+        { t: 'Golpea antes de que la bola llegue a la pared de fondo.', b: [[6.5, 18, .6], [7.8, 3, 0, 1.2]] },
+        { t: 'Vuelve a la reja y sale el siguiente.', m: { a1: [9.3, 14.2], a2: [9.3, 15.6] } }] },
+      'Bandeja con defensa de globo y puesta en juego': { p: { a1: [2.8, 17.8], a2: [7.2, 17.8], E: [6.6, 7.6] }, s: [
+        { t: 'Los alumnos, en el fondo. El entrenador, en la otra pista.' },
+        { t: 'Lanza una bola alta y el alumno la defiende…', b: [[6.6, 7.6, 1.2], [3, 16.4, 0, 2.6], [2.9, 17.6, .9]] },
+        { t: '…con un globo.', b: [[2.9, 17.6, .9], [6.9, 5.6, 2.3, 4]], m: { E: [6.5, 5.5] } },
+        { t: 'El entrenador lo devuelve de bandeja. La bola ya está en juego.', b: [[6.9, 5.6, 2.3], [2.6, 16.6, 0, .5]], m: { E: [6.6, 7.4] } },
+        { t: 'Primero solo en cruzado. Después, a cuatro jugadores.', b: [[2.6, 17.6, .7], [7, 7.6, 1.2, .9]] }] },
+      'Profundidad táctica': { z: [[0, 0, 10, 3]], conos: [[.5, 3], [9.5, 3]], p: { a1: [6.6, 17.8], E: [4.2, 2] }, s: [
+        { t: 'Dos conos marcan los últimos 3 metros del fondo contrario.' },
+        { t: 'Peloteo de fondo, a media potencia.', b: [[4.2, 2.2, .8], [6.9, 16.2, 0, 1.2], [7.1, 17.6, .7]] },
+        { t: 'Cada golpe busca la zona: acaba el gesto y empuja hacia el fondo.', b: [[7.1, 17.6, .7], [4.4, 1.4, 0, 1.4]] },
+        { t: 'Acierto si bota dentro. A los 15 golpes, cambio de lado: al revés.', b: [[4.2, 2.2, .8], [3, 16.2, 0, 1.2], [2.8, 17.6, .7]], m: { a1: [3.3, 17.8] } }] },
+      'Cambio de ritmo': { p: { a1: [6.6, 17.8], E: [4.2, 2] }, s: [
+        { t: 'Peloteo a ritmo medio. El jugador decide el ritmo de cada golpe y lo dice en voz alta.' },
+        { t: '«Lento». Forma completa, al 75 %.', b: [[7.1, 17.6, .7], [4, 2.8, 0, 2.2]] },
+        { t: '«Lento». Que no se quede corta: si no, el rival sube.', b: [[7.1, 17.6, .7], [3.2, 2.8, 0, 2.2]] },
+        { t: '«Rápido». Preparación corta y aceleración.', b: [[7.1, 17.6, .7], [5.6, 2.4, 0, .5]] },
+        { t: '«Rápido». ¿Le ha descolocado el cambio?', b: [[7.1, 17.6, .7], [7.6, 2.4, 0, .5]], m: { E: [6.6, 2] } }] },
+      'Al uno- construcción a nivel 8 (1 vs 2 competitivo)': { p: { a1: [7.2, 18], b1: [2.8, 2.2], b2: [.8, .9] }, s: [
+        { t: 'Uno contra dos. El que está solo siempre recibe, en el lado que elija.' },
+        { t: 'Los dos de enfrente se van alternando. Saca uno…', b: [[2.4, 2.5, .9], [7.4, 15.2, 0, .9], [7.6, 17.7, .7]] },
+        { t: '…y el que está solo construye el punto, sin prisa.', b: [[7.6, 17.7, .7], [2.6, 2.8, 0, 1.4]] },
+        { t: 'Se acaba el punto y cambian los de enfrente.', m: { b1: [.8, .9], b2: [2.8, 2.2] } },
+        { t: 'Saca el otro, siempre desde el mismo lado.', b: [[2.4, 2.5, .9], [7.4, 15.2, 0, .9], [7.6, 17.7, .7]] },
+        { t: 'Hasta 10 puntos.', b: [[7.6, 17.7, .7], [3.4, 2.4, 0, 1.4]] }] },
+      'Bote pronto desde cristal sin pared de fondo': { p: { a1: [9.5, 18.8], a3: [9.5, 17.3], a2: [.5, 18.8], a4: [.5, 17.3], E: [5, 7.8] }, s: [
+        { t: 'Los cuatro empiezan tocando el cristal lateral del fondo.' },
+        { t: 'El entrenador lanza desde el carro como si fuera una víbora. Sale el primero hacia el centro.', b: [[5, 7.8, 2.1], [6, 17.2, 0, .15], [6.1, 17.7, .3]], m: { a1: [6.6, 17.8] } },
+        { t: 'A bote pronto, sin dejar que llegue a la pared.', b: [[6.1, 17.7, .3], [3, 3, 0, 1.1]] },
+        { t: 'Vuelve al cristal y sale el siguiente.', b: [[5, 7.8, 2.1], [4, 17.2, 0, .15], [3.9, 17.7, .3]], m: { a1: [9.5, 18.8], a2: [3.4, 17.8] } },
+        { t: 'Lee pronto la bola y adelanta el impacto.', b: [[3.9, 17.7, .3], [7, 3, 0, 1.1]] }] },
+      'Punto libre desde red con salida de víbora': { p: { a1: [2.8, 12.3], a2: [7.2, 12.3], b1: [2.8, 7.7], b2: [7.2, 7.7], E: [5, 1.4] }, s: [
+        { t: 'Los cuatro, en la red. El entrenador, en el fondo de una de las pistas.' },
+        { t: 'Lanza la bola como quien defiende una víbora o una bandeja.', b: [[5, 1.4, .6], [6.8, 12.1, 1.4, 1.6]] },
+        { t: 'Reaccionan desde la red…', b: [[6.8, 12.1, 1.4], [3.2, 7.5, .9, .1]] },
+        { t: '…y se juega el punto libre.', b: [[3.2, 7.5, .9], [5, 13.6, 0, .4]] }] },
+      'Anular desde el fondo': { p: { a1: [2.8, 17.8], a2: [7.2, 17.8], b1: [2.8, 8], b2: [7.2, 8] }, s: [
+        { t: 'Una pareja ataca en la red. La del fondo tiene que anular ese ataque.' },
+        { t: 'Para ganar tiempo, deja que la bola salga de la pared.', b: [[2.8, 8.2, 1.3], [7, 17.4, 0, .4], [7.3, 20, 1.2], [7.2, 18, .7]], m: { a2: [6.8, 18.2] } },
+        { t: 'Y la devuelve baja y lenta. Sin regalar el error.', b: [[7.2, 18, .7], [5, 7.6, 0, 1]] },
+        { t: 'Para quitar tiempo, golpea a bote pronto.', b: [[7.2, 8.2, 1.3], [3, 16.6, 0, .3], [3, 17.2, .3]], m: { a1: [2.6, 17.3] } },
+        { t: 'Alternar bolas lentas y rápidas rompe el ritmo del rival.', b: [[3, 17.2, .3], [6.8, 8.2, .9, .4]] }] },
+      /* (v) */ 'Competencia defensa paciente vs ataque de calidad': { conos: [[1, 14.4], [3, 14.4], [5, 14.4], [7, 14.4], [9, 14.4]], p: { a1: [2.8, 17.8], a2: [7.2, 17.8], b1: [2.8, 8], b2: [7.2, 8] }, s: [
+        { t: 'Una pareja defiende y la otra ataca. Unas marcas cruzan la pista de los que defienden.' },
+        { t: 'Todas las bolas del ataque, también el saque, botan detrás de las marcas.', b: [[2.8, 8.2, 1.3], [6.8, 16.6, 0, .5], [7, 17.7, .7]] },
+        { t: 'La defensa aguanta detrás del límite: paciencia y profundidad.', b: [[7, 17.7, .7], [6.8, 8.2, 1.5, 1]] },
+        { t: 'Si el ataque juega corto, pierde el punto.', b: [[6.8, 8.2, 1.5], [3.2, 12.6, 0, .2]] },
+        { t: 'La defensa solo puede subir si el rival remata.', b: [[7, 7.6, 2.6], [4.8, 16.8, 0, 0], [4.6, 20, 1.8], [4.4, 15.6, 1.4, .5]], m: { a1: [2.8, 13.4], a2: [7.2, 13.4] } }] },
+      /* (v) */ 'Derecha plana': { p: { a1: [2, 17.8], a2: [3.6, 18.9], a3: [6.6, 17.8], a4: [8.4, 18.9], E: [5, 14.6] }, s: [
+        { t: 'Cuatro a la vez, dos en cada lado. El entrenador, con el carro, en su misma pista.' },
+        { t: 'Fase 1: lanza con la mano. Derecha plana y profunda.', b: [[5.3, 14.6, 1], [7, 16.8, 0, .5], [7.1, 17.6, .8], [8, 2.4, 0, .6]] },
+        { t: 'El que golpea deja el sitio al compañero, y la bola va al otro lado.', b: [[4.7, 14.6, 1], [2.4, 16.8, 0, .5], [2.5, 17.6, .8], [2, 2.4, 0, .6]], m: { a3: [8.4, 18.9], a4: [6.6, 17.8] } },
+        { t: 'Fase 2: el entrenador se va a la red y alimenta con la pala. La bola llega más viva.', b: [[5.3, 11.2, 1.1], [7, 16.4, 0, .5], [7.1, 17.6, .8], [8, 2.4, 0, .6]], m: { E: [5, 11.2], a1: [3.6, 18.9], a2: [2, 17.8] } },
+        { t: 'Sin pausas hasta vaciar el carro. Después se recoge entre todos.', b: [[4.7, 11.2, 1.1], [2.4, 16.4, 0, .5], [2.5, 17.6, .8], [2, 2.4, 0, .6]] }] },
+      /* (v) */ 'Derecha plana + volea de mantenimiento': { p: { a1: [7.2, 17.8], b1: [7.2, 8.2], a2: [2.4, 17.8], b2: [2.4, 8.2] }, s: [
+        { t: 'Uno en el fondo y otro en la red, frente a frente. La otra pareja hace lo mismo al lado.' },
+        { t: 'El del fondo juega derecha plana.', b: [[7.7, 17.6, .8], [7.4, 8.4, 1.3, .3]] },
+        { t: 'El de la red volea para mantener, no para ganar.', b: [[7.4, 8.4, 1.3], [7.6, 16.2, 0, .6], [7.7, 17.6, .8]] },
+        { t: 'Derechas seguidas, con la bola en juego y sin carro.', b: [[7.7, 17.6, .8], [7.4, 8.4, 1.3, .3], [7.6, 16.2, 0, .6], [7.7, 17.6, .8]] }] },
+      /* (v) */ '1J vs 2J juegan en el lado del sacador': { z: [[5, 10, 10, 20]], p: { a1: [6.6, 17.6], a2: [.7, 19.2], b1: [2.6, 2.4], b2: [7.4, 2.4] }, s: [
+        { t: 'Uno contra dos. En la pista del sacador solo vale su mitad. El cuarto espera su turno.' },
+        { t: 'Saca el que está solo y sube a la red.', b: [[7.1, 17.4, .9], [2.6, 4.8, 0, .9]], m: { a1: [7, 12.8] } },
+        { t: 'Los dos de enfrente tienen que devolverla a su mitad.', b: [[2.6, 2.7, .8], [7.4, 12.6, 1.2, .9]] },
+        { t: 'Construye el punto sin que le cierren.', b: [[7.4, 12.6, 1.2], [7.6, 2.6, 0, .4]] },
+        { t: 'Se saca por los dos lados. Partidas a 10 y rota el que está solo.', m: { a1: [.7, 19.2], a2: [6.6, 17.6] } }] },
+      'Pared fondo más contraataque': { z: [[0, 0, 10, 3.3]], p: { a1: [6.4, 18], E: [4, 6] }, s: [
+        { t: 'Alimentación a la pared de fondo.', b: [[4, 6, 1.1], [6.8, 17.4, 0, 1.4], [7, 20, 1.5], [7, 17.8, .9]], m: { a1: [6.5, 18] } },
+        { t: 'Espera la salida. El error es querer atacar antes.' },
+        { t: 'Golpe profundo en vez de defensivo: que bote en el último tercio.', b: [[7, 17.8, .9], [6.6, 2, 0, .7]] },
+        { t: 'Si ha hecho daño, sube a la red.', m: { a1: [6.6, 12.6] } }] },
+      'Pared de fondo con efecto': { p: { a1: [6.4, 18], E: [4, 6] }, s: [
+        { t: 'El entrenador alimenta a la pared con distintos efectos.' },
+        { t: 'Liftada: sale de la pared con más velocidad y más lejos.', b: [[4, 6, 1.1], [6.8, 17.4, 0, 1.4], [7, 20, 1.7], [7, 16.4, 1, .3]], m: { a1: [6.4, 16.6] } },
+        { t: 'Espera a que baje. No la golpees mientras sube.', b: [[7, 16.4, 1], [3, 3, 0, 1.3]] },
+        { t: 'Cortada: sale más lenta y más baja.', b: [[4, 6, 1.1], [6.8, 17.8, 0, 1.1], [7, 20, .8], [7, 18.7, .4, .1]], m: { a1: [6.4, 18.9] } },
+        { t: 'Impacto más atrás y antes de que caiga del todo.', b: [[7, 18.7, .4], [3, 3, 0, 1.6]] }] },
+      'Diana profundidad globo': { z: [[0, 0, 10, 3.05]], conos: [[.5, 3.05], [9.5, 3.05]], p: { a1: [5, 17.8], E: [5, 7] }, s: [
+        { t: 'La diana va de la línea de saque al fondo del rival.' },
+        { t: 'Bola cómoda a la derecha…', b: [[5, 7, 1.1], [6.8, 16.2, 0, 1.2], [7, 17.5, .7]], m: { a1: [6.5, 17.8] } },
+        { t: '…y globo a la diana. Cuenta los aciertos en voz alta.', b: [[7, 17.5, .7], [6.6, 1.6, 0, 5]] },
+        { t: 'La siguiente, al revés.', b: [[5, 7, 1.1], [3.2, 16.2, 0, 1.2], [3, 17.5, .7]], m: { a1: [3.5, 17.8] } },
+        { t: 'Ni corto a media pista ni directo a la pared. Mira la bola, no la zona.', b: [[3, 17.5, .7], [3.4, 1.6, 0, 5]] }] },
+      'Fondo con pared cruzado profundo': { z: [[0, 0, 10, 3.05]], p: { a1: [7, 17.8], a2: [2.6, 17.8], E: [5, 13.6] }, s: [
+        { t: 'Los dos en el fondo, una bola cada uno.' },
+        { t: 'Lanzas al cristal. El jugador espera y la deja pasar.', b: [[5.3, 13.6, 1.3], [7.3, 18.8, 0, .7], [7.5, 20, .9], [7.5, 17.4, .8, .4]], m: { a1: [7, 17.6] } },
+        { t: 'Golpea en la salida: cruzado, pasada la línea de saque.', b: [[7.5, 17.4, .8], [2.2, 1.8, 0, 1.4]] },
+        { t: 'Ahora el compañero, a su diagonal.', b: [[4.7, 13.6, 1.3], [2.8, 18.8, 0, .7], [2.4, 20, .9], [2.2, 17.4, .8, .4]], m: { a2: [2.7, 17.6] } },
+        { t: 'Profundidad antes que velocidad, y los pies mirando a la diagonal.', b: [[2.2, 17.4, .8], [7.8, 1.8, 0, 1.4]] }] },
+      'Volea con desplazamiento continuo': { p: { a1: [5, 12.4], a2: [1, 18.8], E: [5, 4] }, s: [
+        { t: 'Uno en la red. El otro descansa o recoge. Cambio cada 30 segundos.' },
+        { t: 'Bola a la derecha: llega con los pies y bloquea.', b: [[5, 4, 1], [6.8, 12, 1.2, .5], [6.6, 3, 0, .3]], r: .4, m: { a1: [6.3, 12.2] } },
+        { t: 'Vuelve al centro antes de la siguiente.', m: { a1: [5, 12.4] } },
+        { t: 'Bola al revés, sin pausa. Bloqueo colocado, no potencia.', b: [[5, 4, 1], [3.2, 12, 1.2, .5], [3.4, 3, 0, .3]], r: .4, m: { a1: [3.7, 12.2] } },
+        { t: 'Otra vez al centro.', m: { a1: [5, 12.4] } }] },
+      'Bandeja o víbora a la orden': { p: { a1: [2.8, 12.6], a2: [7.2, 12.6], E: [5, 2.6] }, s: [
+        { t: 'Globos altos, uno a cada jugador. Tú decides el golpe con la bola en el aire.' },
+        { t: 'Con la bola subiendo, cantas: «¡Bandeja!».', b: [[5, 2.6, 1], [3.3, 14.8, 2.3, 3.8]], m: { a1: [2.9, 15] } },
+        { t: 'Va al cristal lateral, para asegurar la red.', b: [[3.3, 14.8, 2.3], [8.7, 2.8, 0, .5], [10, 1.5, .6], [9.2, .9, .4]], m: { a1: [2.8, 12.6] } },
+        { t: 'Al otro: «¡Víbora!».', b: [[5, 2.6, 1], [7.7, 14.8, 2.3, 3.8]], m: { a2: [7.3, 15] } },
+        { t: 'Va a la reja, para ganar el punto.', b: [[7.7, 14.8, 2.3], [1.2, 5.4, 0, .2], [0, 4.6, .5], [.8, 3.8, .3]], m: { a2: [7.2, 12.6] } }] },
+      'Salida de pared lateral con globo': { z: [[0, 0, 10, 3.05]], p: { a1: [6.8, 17.6], a2: [2, 18.6], E: [3.4, 7] }, s: [
+        { t: 'Alimentas abierto, para que la bola salga difícil del cristal lateral.', b: [[3.4, 7, 1.2], [8.9, 16.6, 0, .6], [10, 17.6, .7], [9, 18.5, .5]], m: { a1: [8.1, 18.7] } },
+        { t: 'Es una bola de defensa. La acompaña con el cuerpo abierto y sin cruzar las piernas.' },
+        { t: 'Globo alto y profundo, que bote detrás del cuadro de saque.', b: [[9, 18.5, .5], [5.4, 1.6, 0, 5]] },
+        { t: 'Mientras vuela, recupera la posición.', m: { a1: [6.8, 17.6] } }] },
+      'Cruzado de derecha con profundidad': { z: [[5, 10, 10, 20], [0, 0, 5, 10]], p: { a1: [7.2, 17.9], b1: [2.8, 2.1] }, s: [
+        { t: 'Los dos en el fondo, en la diagonal de derecha.' },
+        { t: 'Cruzada y profunda, con margen sobre la red.', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.6], [2.3, 2.3, .7]] },
+        { t: 'Vuelve igual. Nadie abre a paralelo.', b: [[2.3, 2.3, .7], [7.4, 16.6, 0, 1.6], [7.7, 17.7, .7]] },
+        { t: 'Suman los peloteos de más de 10 bolas.', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.6], [2.3, 2.3, .7], [7.4, 16.6, 0, 1.6], [7.7, 17.7, .7]] }] },
+      'Cruzado de revés con profundidad': { z: [[0, 10, 5, 20], [5, 0, 10, 10]], p: { a1: [2.8, 17.9], b1: [7.2, 2.1] }, s: [
+        { t: 'Los dos en el fondo, en la diagonal de revés.' },
+        { t: 'Cruzada y profunda, con margen sobre la red.', b: [[2.3, 17.7, .7], [7.4, 3.4, 0, 1.6], [7.7, 2.3, .7]] },
+        { t: 'Vuelve igual. Nadie abre a paralelo.', b: [[7.7, 2.3, .7], [2.6, 16.6, 0, 1.6], [2.3, 17.7, .7]] },
+        { t: 'Suman los peloteos de más de 10 bolas.', b: [[2.3, 17.7, .7], [7.4, 3.4, 0, 1.6], [7.7, 2.3, .7], [2.6, 16.6, 0, 1.6], [2.3, 17.7, .7]] }] },
+      'Red contra fondo con roles fijos': { z: [[5, 10, 10, 20], [0, 0, 5, 10]], p: { a1: [7.2, 17.8], b1: [2.8, 8] }, s: [
+        { t: 'Media pista en diagonal. Uno en la red y otro en el fondo.' },
+        { t: 'El del fondo pone la bola en juego.', b: [[7.6, 17.6, .8], [3.1, 8.2, 1.3, .9]] },
+        { t: 'El de la red construye con volea, bandeja o víbora. No puede rematar.', b: [[3.1, 8.2, 1.3], [7.4, 16.6, 0, .5], [7.6, 17.7, .6]] },
+        { t: 'El del fondo defiende y mide el globo.', b: [[7.6, 17.7, .6], [3.2, 5.4, 2.3, 4]], m: { b1: [2.8, 5.2] } },
+        { t: 'Nadie cambia de sitio. A los 2 min 30 s, cambio de papel.', b: [[3.2, 5.4, 2.3], [7.8, 17, 0, .5]], m: { b1: [2.8, 8] } }] },
+      'Cruzado hasta la cuarta bola': { z: [[5, 10, 10, 20], [0, 0, 5, 10]], p: { a1: [7.2, 17.9], b1: [2.8, 2.1] }, s: [
+        { t: 'Media pista en diagonal, punto normal al 7.' },
+        { t: 'Las tres primeras bolas de cada uno van cruzadas. Contad en alto: una…', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.4], [2.3, 2.3, .7], [7.4, 16.6, 0, 1.4], [7.7, 17.7, .7]] },
+        { t: '…dos…', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.4], [2.3, 2.3, .7], [7.4, 16.6, 0, 1.4], [7.7, 17.7, .7]] },
+        { t: '…y tres. Si alguien abre antes, punto para el rival.', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.4], [2.3, 2.3, .7], [7.4, 16.6, 0, 1.4], [7.7, 17.7, .7]] },
+        { t: 'Desde la cuarta, libre. Pero espera la bola buena, no una cualquiera.', b: [[7.7, 17.7, .7], [8, 3, 0, .6]] }] },
+      'Rey de la red': { z: [[5, 10, 10, 20], [0, 0, 5, 10]], p: { a1: [7.2, 17.8], b1: [2.8, 8] }, s: [
+        { t: 'Media pista en diagonal. Uno defiende la red y el otro quiere quitársela.' },
+        { t: 'El del fondo encadena y construye. No busca el globo ganador.', b: [[7.6, 17.6, .8], [3.1, 8.2, 1.2, .8]] },
+        { t: 'El de la red sostiene su sitio. Cada punto que gana desde ahí suma 1.', b: [[3.1, 8.2, 1.2], [7.4, 16.6, 0, .4], [7.6, 17.6, .7]] },
+        { t: 'Si gana el del fondo…', b: [[7.6, 17.6, .7], [2, 8.6, 0, .7]] },
+        { t: '…cambian: sube él y baja el otro. Gana el primero que llega a 5.', m: { a1: [7.2, 12.2], b1: [2.8, 2.2] } }] },
+      'Tres vidas': { z: [[5, 10, 10, 20], [0, 0, 5, 10]], p: { a1: [7.2, 17.9], b1: [2.8, 2.1] }, s: [
+        { t: 'Media pista, punto normal. Cada uno empieza con tres vidas.' },
+        { t: 'Se juega en diagonal, sin más condiciones.', b: [[7.7, 17.7, .7], [2.6, 3.4, 0, 1.4], [2.3, 2.3, .7]] },
+        { t: 'Error no forzado: a la red, fuera o no sacarla del cristal. Pierde una vida.', b: [[2.3, 2.3, .7], [5, 9.9, .4, .3], [5, 9.3, 0, 0]] },
+        { t: 'Si el rival gana con un buen golpe, no se pierde vida.', b: [[7.7, 17.7, .7], [4.4, 4.6, 0, .2], [3.9, 2.4, .5]] },
+        { t: 'Quien se queda sin vidas paga la prenda.' }] },
+      'Saque y resto con volea doble': { p: { a1: [6.6, 17.7], b1: [2.6, 1.9] }, s: [
+        { t: 'Pista entera, con saque y resto normales. Se juega al 11.' },
+        { t: 'Saque y arriba, aunque estén cansados.', b: [[7.1, 17.4, .9], [2.6, 4.8, 0, .9], [2.3, 2.3, .8]], m: { a1: [6.2, 12.8] } },
+        { t: 'Llega el resto…', b: [[2.3, 2.3, .8], [6.6, 12.5, 1.2, 1]] },
+        { t: '…y si gana el punto con volea o remate, vale 2.', b: [[6.6, 12.5, 1.2], [8, 3, 0, .2], [8.4, .8, .5]] },
+        { t: 'Ganado desde el fondo vale 1.', m: { a1: [6.6, 17.7] } }] }
+    });
+    /* Paredes y Globo (v0.457). (v) = visto en su vídeo; el resto sale de la ficha. */
+    Object.assign(FI_ESC, {
+      'Salida pared fondo básica': { p: { a1: [6.4, 17], E: [4, 6] }, s: [
+        { t: 'Bola larga, que pega en la pared de fondo. El jugador da un paso atrás y arma pronto.', b: [[4, 6, 1.1], [6.7, 17.4, 0, 1.4], [7, 20, 1.4], [7, 18, .9]], m: { a1: [6.4, 18.1] } },
+        { t: 'Espera a que la bola baje. No se queda pegado a ella.', b: [[7, 18, .9], [7, 17.4, .6, 0]], m: { a1: [6.4, 17.6] } },
+        { t: 'Golpe estable: devolución cómoda y profunda.', b: [[7, 17.4, .6], [4.6, 2, 0, 1.5]] },
+        { t: 'Y vuelve a su sitio para la siguiente.', m: { a1: [6.4, 17] } }] },
+      'Pared lateral con dirección': { p: { a1: [6.8, 17.4], E: [3.4, 7] }, s: [
+        { t: 'La bola va a la pared lateral.', b: [[3.4, 7, 1.2], [8.8, 15.8, 0, .6], [10, 16.8, .9], [8.8, 17.9, .6]], m: { a1: [8.1, 18.1] } },
+        { t: 'El entrenador canta «¡cruzado!»: bola profunda que abre el ángulo.', b: [[8.8, 17.9, .6], [1.8, 2.4, 0, 1.4]] },
+        { t: 'Otra bola a la lateral. Primero ve la salida y después decide.', b: [[3.4, 7, 1.2], [8.8, 15.8, 0, .6], [10, 16.8, .9], [8.8, 17.9, .6]] },
+        { t: '«¡Paralelo!»: bola larga por su lado, con la misma técnica.', b: [[8.8, 17.9, .6], [8.6, 2, 0, 1.3]] },
+        { t: 'Anota cuántas entran en cada dirección.', m: { a1: [6.8, 17.4] } }] },
+      'Globo derecha técnica': { z: [[0, 0, 10, 3.3]], p: { a1: [5.6, 17.8], E: [5, 7] }, s: [
+        { t: 'Jugador en el fondo. Bola cómoda a la derecha.', b: [[5, 7, 1.1], [6.8, 16.2, 0, 1.2], [7, 17.5, .6]], m: { a1: [6.5, 17.8] } },
+        { t: 'Prepara abajo, con la pala abierta: la cara mira al cielo.' },
+        { t: 'De abajo hacia arriba y adelante. Parábola alta, al último tercio.', b: [[7, 17.5, .6], [6.4, 1.8, 0, 5]] },
+        { t: 'Un globo tenso o corto le regala el remate al rival.', m: { a1: [5.6, 17.8] } }] },
+      'Globo revés técnica': { z: [[0, 0, 10, 3.3]], p: { a1: [4.4, 17.8], E: [5, 7] }, s: [
+        { t: 'Jugador en el fondo. Bola al revés.', b: [[5, 7, 1.1], [3.2, 16.2, 0, 1.2], [3, 17.5, .6]], m: { a1: [3.5, 17.8] } },
+        { t: 'Gira los hombros y prepara abajo, con la pala abierta.' },
+        { t: 'El brazo sube hacia el cielo y el cuerpo lo acompaña.', b: [[3, 17.5, .6], [3.6, 1.8, 0, 5]] },
+        { t: 'Brazo suelto. Si sale plana, no es un globo.', m: { a1: [4.4, 17.8] } }] },
+      'Salida de pared derecha al fondo': { z: [[0, 0, 10, 3.05]], p: { a1: [6.8, 17.8], a2: [3, 18.8], E: [4, 6] }, s: [
+        { t: 'Uno trabaja y el otro espera su turno.' },
+        { t: 'Bola a la pared. Lee la salida antes de moverte.', b: [[4, 6, 1.1], [7.2, 17.4, 0, 1.4], [7.6, 20, 1.4], [7.6, 17.6, .7]], m: { a1: [7, 17.9] } },
+        { t: 'Derecha al fondo de la pista.', b: [[7.6, 17.6, .7], [6.6, 1.6, 0, 1.4]] },
+        { t: 'Se cambian el sitio, para que todos trabajen lo mismo.', m: { a1: [3, 18.8], a2: [6.8, 17.8] } },
+        { t: 'Y le toca al siguiente.', b: [[4, 6, 1.1], [7.2, 17.4, 0, 1.4], [7.6, 20, 1.4], [7.6, 17.6, .7], [6.6, 1.6, 0, 1.4]] }] },
+      'Volea hacia la pared lateral': { p: { a1: [5, 12.3], E: [5, 3.4] }, s: [
+        { t: 'El jugador, en la red.' },
+        { t: 'Bola a la derecha…', b: [[5, 3.4, 1], [6.3, 12.1, 1.3, .7]], m: { a1: [5.8, 12.3] } },
+        { t: '…y volea dirigida a la pared lateral.', b: [[6.3, 12.1, 1.3], [9, 3.4, 0, .2], [10, 2.2, .6], [9.4, 1.2, .4]], m: { a1: [5, 12.3] } },
+        { t: 'Bola al revés…', b: [[5, 3.4, 1], [3.7, 12.1, 1.3, .7]], m: { a1: [4.2, 12.3] } },
+        { t: '…y a la otra pared. Trabaja los dos lados: compensa el golpe que domina.', b: [[3.7, 12.1, 1.3], [1, 3.4, 0, .2], [0, 2.2, .6], [.6, 1.2, .4]], m: { a1: [5, 12.3] } }] },
+      'Lanzamiento de bola y globo': { z: [[0, 0, 10, 3.3]], p: { a1: [6.2, 17.8], E: [4.6, 14] }, s: [
+        { t: 'Lanzamiento controlado, para poder golpear bien.', b: [[4.9, 14, 1], [6.6, 16.8, 0, .7], [6.7, 17.6, .6]] },
+        { t: 'Globo preciso: cuenta la calidad del golpe.', b: [[6.7, 17.6, .6], [6.4, 1.8, 0, 5]] },
+        { t: 'Fíjate en la trayectoria: alta y al fondo.' }] },
+      'Calentamiento de globo': { z: [[0, 0, 10, 1.6]], p: { a1: [2.8, 15.4], a2: [7.2, 15.4] }, s: [
+        { t: '1. En espejo y sin pelota, a 4 o 5 metros. Los dos hacen el gesto completo, 30 segundos por lado.' },
+        { t: '2. Uno lanza desde el centro, con la cesta. El otro va al fondo.', m: { a1: [5.6, 18], a2: [5, 13.4] } },
+        { t: 'Bola alta y lenta, y globo muy alto que bota cerca de la pared. 20 de derecha y 20 de revés.', b: [[5.3, 13.4, 1.2], [6, 16.8, 0, 1.4], [6.1, 17.8, .6], [6, .9, 0, 5.5]] },
+        { t: '3. En movimiento: ahora la bola va a un lado…', b: [[5.3, 13.4, 1.2], [8, 16.8, 0, 1.2], [8.2, 17.8, .6], [7.4, .9, 0, 5.5]], r: .2, m: { a1: [7.7, 18] } },
+        { t: '…y ahora al otro. Aunque la carrera sea larga, el gesto no cambia.', b: [[4.7, 13.4, 1.2], [2, 16.8, 0, 1.2], [1.8, 17.8, .6], [2.6, .9, 0, 5.5]], r: .25, m: { a1: [2.3, 18] } }] },
+      'Globo defensivo profundo desde fondo': { z: [[0, 0, 10, 1]], p: { a1: [5, 17.8], b1: [5, 8] }, s: [
+        { t: 'Uno defiende en el fondo y otro ataca desde la red.' },
+        { t: 'Volea o bandeja agresiva, al centro o a los ángulos.', b: [[5.3, 8.2, 1.5], [7.6, 16.4, 0, .3], [7.9, 17.7, .5]], m: { a1: [7.4, 17.9] } },
+        { t: 'Solo vale responder con globo, muy alto y profundo.', b: [[7.9, 17.7, .5], [6, .6, 0, 6]] },
+        { t: 'Si bota a menos de 1 metro de la pared, punto para el que defiende. Corto o bajo, para el de la red.', m: { a1: [5, 17.8] } },
+        { t: '4 minutos seguidos y cambio de papel.', m: { a1: [5, 12.2], b1: [5, 2.2] } }] },
+      'Globo ofensivo tras bajada de pared': { z: [[0, 0, 10, 2]], p: { a1: [6.4, 14.4], b1: [3.4, 2.6] }, s: [
+        { t: 'El primero pone la bola en juego con una bandeja.', b: [[6.8, 14.2, 2.3], [3, 2.8, 0, .5], [2.6, 0, 1.1], [2.8, 2.4, .7]], m: { b1: [3.3, 2.2] } },
+        { t: 'El otro sale de pared y juega paralelo o cruzado.', b: [[2.8, 2.4, .7], [6.4, 15.2, 0, .8], [6.6, 16.6, .7]], m: { a1: [6.1, 16.8], b1: [3.4, 7.4] } },
+        { t: 'Respuesta con globo ofensivo: más tenso y plano que el defensivo.', b: [[6.6, 16.6, .7], [3.2, 1.4, 0, 2.9]] },
+        { t: 'Y sube a la red. Si no sube, pierde la ventaja.', m: { a1: [5.6, 12.4], b1: [3.4, 2] } }] },
+      'Juegos condicionados de globo': { p: { a1: [2.8, 17.8], a2: [7.2, 17.8], b1: [2.8, 8], b2: [7.2, 8] }, s: [
+        { t: 'Cuatro juegos para usar el globo en situación real.' },
+        { t: '1. Globo o muerte: la red ataca sin parar…', b: [[2.8, 8.2, 1.4], [7.2, 16.4, 0, .4], [7.5, 17.6, .6]] },
+        { t: '…y el fondo solo se defiende con globo. A ver cuánto aguanta.', b: [[7.5, 17.6, .6], [6.8, 5.4, 2.2, 4]], m: { b2: [6.4, 5.4] } },
+        { t: '2. Punto doble: si un globo hace retroceder al rival y luego ganas el punto.', b: [[7.5, 17.6, .6], [6.4, 1.8, 0, 5]], m: { b1: [2.8, 3], b2: [6.8, 2.8] } },
+        { t: '3. Globo obligatorio: en defensa clara, cualquier otro golpe pierde el punto.', b: [[2.8, 8.2, 1.4], [3, 16.4, 0, .4], [3.2, 17.6, .6], [3, 5.4, 2.2, 4]], m: { b1: [2.8, 8], b2: [7.2, 8] } },
+        { t: '4. Tie-break a 7: un punto extra por cada globo que no deje atacar al rival.', b: [[3.2, 17.6, .6], [3.4, 1.8, 0, 3]], m: { b1: [2.8, 3] } }] },
+      'Globos bajo presión': { z: [[0, 0, 10, 3.3]], p: { a1: [5, 17.8], E: [5, 6.4] }, s: [
+        { t: 'Alimentación rápida, a la derecha y al revés.' },
+        { t: 'Derecha: poco tiempo para preparar y gesto limpio.', b: [[5, 6.4, 1.2], [7, 16.4, 0, .4], [7.2, 17.6, .5]], m: { a1: [6.7, 17.8] } },
+        { t: 'Globo en cada bola. Profundidad antes que potencia.', b: [[7.2, 17.6, .5], [6.4, 1.8, 0, 5]] },
+        { t: 'Enseguida, al revés.', b: [[5, 6.4, 1.2], [3, 16.4, 0, .4], [2.8, 17.6, .5]], m: { a1: [3.3, 17.8] } },
+        { t: 'Mira la bola, no al rival, y termina el gesto.', b: [[2.8, 17.6, .5], [3.6, 1.8, 0, 5]] }] },
+      /* (v) */ 'Doble pared fondo lateral': { p: { a1: [7.4, 17.4], a2: [2.6, 17.4], E: [5, 11.4] }, s: [
+        { t: 'Un jugador en cada lado. El entrenador empieza en su misma pista, con el carro junto a la red.' },
+        { t: 'La bola hace pared de fondo y lateral. Los pies no paran.', b: [[5.3, 11.4, 1], [8.6, 17.6, 0, 1], [9.2, 20, 1.2], [10, 18.9, .9], [8.7, 17.2, .5]], m: { a1: [8, 17.3] } },
+        { t: 'Paciencia: golpea cuando termina de rebotar. Lo más profundo posible.', b: [[8.7, 17.2, .5], [7.4, 2, 0, 1.6]], m: { a1: [7.4, 17.4] } },
+        { t: 'La siguiente, al otro lado.', b: [[4.7, 11.4, 1], [1.4, 17.6, 0, 1], [.8, 20, 1.2], [0, 18.9, .9], [1.3, 17.2, .5]], m: { a2: [2, 17.3] } },
+        { t: 'Fase 2: el entrenador cruza la red y alimenta por abajo.', b: [[5.3, 7.6, .7], [8.6, 17.4, 0, 1.3], [9.2, 20, 1.2], [10, 18.9, .9], [8.7, 17.2, .5]], m: { E: [5, 7.6], a2: [2.6, 17.4], a1: [8, 17.3] } },
+        { t: 'Fase 3: por arriba, como una víbora o una bandeja. Hay menos tiempo. Si no lo sostiene, vuelve a la fase 2.', b: [[4.7, 7.6, 2.3], [1.4, 17, 0, .1], [.8, 20, .9], [0, 18.9, .7], [1.3, 17.2, .4]], m: { a1: [7.4, 17.4], a2: [2, 17.3] } }] }
+    });
     // ══ LA FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══════════════
     // La ficha ordena lo que ya trae cada nota: dibujo, datos, cómo se hace,
     // dificultad, en qué fijarte y errores. «Dar la clase» lleva la sesión a
@@ -29808,6 +30146,8 @@
     // La clase en marcha se guarda en este dispositivo (padel-pista): si se
     // abre un vídeo, se bloquea el móvil o se cierra la app, se retoma con el
     // reloj en su sitio. Caduca a las 4 horas.
+    // El reloj está guardado, no borrado: con FP_RELOJ en true vuelve tal cual.
+    var FP_RELOJ = false;
     var _fp = null, _fpT = null, _fpAudio = null, _fpLuz = null;
     function _fpLeer() {
       if (_fp) return _fp;
@@ -29836,6 +30176,7 @@
     }
     function _fpPintar(arriba) {
       if (!_fp) return;
+      if (!FP_RELOJ) _fp.on = false;   // una clase que venía con el reloj en marcha
       if (_fp.acaba) { _fpPintarFin(); return; }
       var map = _ejsById();
       _fp.l = _fp.l.filter(function(x){ return map[x.id]; });   // por si se borró una ficha con la clase abierta
@@ -29844,8 +30185,8 @@
       var ov = _fpOv(), ej = map[_fp.l[_fp.i].id], p = _fiPartes(ej), sg = _fp.l[_fp.i + 1], an = _fiEsc(ej), t = _fiTipo(ej)[1], cm = ov.querySelector('.fp-c'), y = cm ? cm.scrollTop : 0;
       var fac = ejFaceta(ej, 'variante_facil'), dif = ejFaceta(ej, 'variante_dificil'), rep = ejFaceta(ej, 'repeticiones'), vids = ejVideos(ej), er = p.saca(/^Errores/i), cl = p.saca(/^Puntos clave/i), de = p.saca(/^Descripci/i), re = p.saca(/^Regla$/i), pu = p.saca(/^Puntuaci/i), cr = p.saca(/^Criterio/i), pi = p.saca(/^En pista$/i);
       var bd = function(k, l){ return '<button type="button" aria-pressed="' + (_fp.dif === k) + '" onclick="fpDif(\'' + k + '\')">' + l + '</button>'; };
-      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpOcultar()" aria-label="Salir de la clase">' + _fiI('x') + '</button><div class="fp-seg" aria-hidden="true">' + _fp.l.map(function(x, i){ return '<i class="' + (i < _fp.i ? 'h' : i === _fp.i ? 'a' : '') + '" style="flex:' + x.m + '"></i>'; }).join('') + '</div><span>' + (_fp.i + 1) + ' de ' + _fp.l.length + '</span></div>' +
-        '<div class="fp-c"><div class="fi-dos"><div><h1>' + _gEsc(ej.nombre) + '</h1><div class="fp-reloj"><b id="fp-t"></b><button type="button" class="fi-r gr" id="fp-b" onclick="fpReloj()"></button><button type="button" class="fi-r cl" onclick="fpMin()" aria-label="Un minuto más">+1′</button></div>' + (rep ? '<p class="fi-rep">' + _gEsc(rep) + '</p>' : '') +
+      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpOcultar()" aria-label="Salir de la clase">' + _fiI('x') + '</button><div class="fp-seg" aria-hidden="true">' + _fp.l.map(function(x, i){ return '<i class="' + (i < _fp.i ? 'h' : i === _fp.i ? 'a' : '') + '" style="flex:' + (FP_RELOJ ? x.m : 1) + '"></i>'; }).join('') + '</div><span>' + (_fp.i + 1) + ' de ' + _fp.l.length + '</span></div>' +
+        '<div class="fp-c"><div class="fi-dos"><div><h1>' + _gEsc(ej.nombre) + '</h1>' + (FP_RELOJ ? '<div class="fp-reloj"><b id="fp-t"></b><button type="button" class="fi-r gr" id="fp-b" onclick="fpReloj()"></button><button type="button" class="fi-r cl" onclick="fpMin()" aria-label="Un minuto más">+1′</button></div>' : '') + (rep ? '<p class="fi-rep">' + _gEsc(rep) + '</p>' : '') +
         '<div class="fi-esc" id="fp-esc">' + (an ? '' : _fiPista.fija(_fiDibujo(ej), 380, 250, { m:10 })) + '</div><div id="fp-ctl"></div></div><div class="fi-md">' +
         (fac || dif ? '<div class="fp-dif" role="group" aria-label="Dificultad">' + (fac ? bd('variante_facil', 'Más fácil') : '') + bd('', 'Normal') + (dif ? bd('variante_dificil', 'Más difícil') : '') + '</div>' + (_fp.dif ? '<div class="fi-caja"><p>' + _gEsc(ejFaceta(ej, _fp.dif)) + '</p></div>' : '') : '') +
         ((t === 'tac' || t === 'jue' || t === 'com') && _fiJug(ej) !== 1 ? '<div class="fp-marc"><button type="button" onclick="fpPunto(\'a\')">Pareja A<b id="fp-a">' + _fp.a + '</b></button><button type="button" onclick="fpPunto(\'b\')">Pareja B<b id="fp-b2">' + _fp.b + '</b></button><button type="button" class="fi-lk" onclick="fpPunto(\'\')">Poner a cero</button></div>' : '') +
@@ -29867,10 +30208,10 @@
       try { [0, .25, .5].forEach(function(t){ var o = _fpAudio.createOscillator(), g = _fpAudio.createGain(); o.frequency.value = 880; g.gain.value = .25; o.connect(g); g.connect(_fpAudio.destination); o.start(_fpAudio.currentTime + t); o.stop(_fpAudio.currentTime + t + .15); }); } catch (e) {}
       try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
     }
-    // La pantalla no se apaga mientras corre el tiempo (donde el móvil lo permite)
+    // La pantalla no se apaga mientras corre el tiempo o, sin reloj, mientras dura la clase (donde el móvil lo permite)
     function _fpPantalla() {
       try {
-        if (_fp && _fp.on && document.getElementById('fp-ov')) { if (!_fpLuz && navigator.wakeLock) { _fpLuz = 1; navigator.wakeLock.request('screen').then(function(l){ if (_fp && _fp.on) { _fpLuz = l; l.addEventListener('release', function(){ _fpLuz = null; }); } else { _fpLuz = null; l.release(); } }, function(){ _fpLuz = null; }); } }
+        if (_fp && (_fp.on || !FP_RELOJ) && document.getElementById('fp-ov')) { if (!_fpLuz && navigator.wakeLock) { _fpLuz = 1; navigator.wakeLock.request('screen').then(function(l){ if (_fp && (_fp.on || !FP_RELOJ)) { _fpLuz = l; l.addEventListener('release', function(){ _fpLuz = null; }); } else { _fpLuz = null; l.release(); } }, function(){ _fpLuz = null; }); } }
         else if (_fpLuz && _fpLuz.release) { _fpLuz.release(); _fpLuz = null; }
       } catch (e) { _fpLuz = null; }
     }
