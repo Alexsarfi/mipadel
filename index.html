@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.458.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.459.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,16 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.459.0 — FONDO, CON JUGADORES QUE JUEGAN (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · Los 34 esquemas de las sesiones de Fondo pasan al estilo nuevo
+      (_fiVivo): arman, golpean y terminan (derecha, revés, volea, bandeja,
+      víbora, remate), dan pasos, giran y frenan antes de golpear.
+    · La bola lleva la velocidad de su golpe y pierde al botar.
+    · FI_VIVAS dice qué escenas lo usan. El resto sigue igual por ahora.
+    · ARREGLO, en todas: con «Reducir movimiento» en el móvil no se movían ni
+      pulsando. Ahora sale un botón grande encima del dibujo y al pulsar van.
 
   v0.458.0 — FONDO, ORDENADO POR LO QUE SE TRABAJA (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
@@ -9214,7 +9224,8 @@
     .pantalla.fi .cab-titulo { order:3; font:700 clamp(34px,9.4vw,46px)/1.03 'Barlow Condensed',sans-serif; letter-spacing:-.3px; text-wrap:balance; } .pantalla.fi .cab-sub { order:2; font:500 16px 'Barlow',sans-serif; color:#fff; opacity:.95; margin:2px 0 3px; }
     #pantalla-detalle-ejercicio.fi .contenido { max-width:1096px; padding:18px 18px calc(190px + env(safe-area-inset-bottom)); }
     #pantalla-detalle-sesion.fi .cab-titulo { order:2; } #pantalla-detalle-sesion.fi .cab-sub { order:3; margin:8px 0 0; max-width:60ch; line-height:1.35; } #pantalla-detalle-sesion.fi .fi-ses { padding:0; margin-bottom:18px; } #pantalla-detalle-sesion.fi .contenido { padding-top:20px; }
-    .fi-esc { background:#0b3a78; border-radius:14px; overflow:hidden; } .fi-esc svg { display:block; width:100%; height:auto; }
+    .fi-tapa { position:absolute; inset:0; width:100%; border:0; background:#0b3a78b8; color:#fff; display:grid; place-content:center; justify-items:center; gap:10px; font:600 19px 'Barlow',sans-serif; cursor:pointer; } .fi-tapa span { width:76px; height:76px; border-radius:50%; background:#dff24a; color:#10212b; display:grid; place-items:center; } .fi-tapa .fi-i { width:38px; height:38px; }
+    .fi-esc { position:relative; background:#0b3a78; border-radius:14px; overflow:hidden; } .fi-esc svg { display:block; width:100%; height:auto; }
     .fi-paso { min-height:3.9em; margin:12px 0 4px; font-size:18px; font-weight:600; line-height:1.3; }
     .fi-ctl { display:flex; align-items:center; gap:6px; margin-bottom:12px; } .cn .fi-r { width:46px; height:46px; flex:none; border:0; border-radius:50%; display:grid; place-items:center; background:var(--t); color:#fff; font:700 17px 'Barlow',sans-serif; padding:0; } .cn .fi-r.cl { background:var(--bg2); color:var(--t); } .cn .fi-r.gr { width:68px; height:68px; background:var(--li); color:var(--t); } .fi-r.gr .fi-i { width:34px; height:34px; }
     .fi-pts { flex:1; display:flex; min-width:0; } .fi-pts button { flex:1; max-width:44px; min-width:0; height:44px; border:0; background:none; display:grid; place-items:center; padding:0; } .fi-pts i { width:12px; height:12px; border-radius:50%; background:#c3ced4; } .fi-pts [aria-current] i { background:var(--az); width:16px; height:16px; }
@@ -13027,7 +13038,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.458.0';
+    var APP_VERSION = '0.459.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -29581,10 +29592,10 @@
       }
       /* Escena animada: pasos con texto, movimientos (m) y recorrido de la bola (b) */
       class Escena {
-        constructor(caja, esc, alCambiar) {
+        constructor(caja, esc, alCambiar, o = {}) {
           this.caja = caja; this.esc = esc; this.cb = alCambiar || (() => {}); this.vista = 'grada'; this.i = 0; this.t = 0; this.on = false;
           this.ini = [{ ...esc.p }]; esc.s.forEach(s => this.ini.push({ ...this.ini[this.ini.length - 1], ...(s.m || {}) }));
-          this.quieto = matchMedia('(prefers-reduced-motion:reduce)').matches; this.montar(); this.ir(0);
+          this.quieto = !!o.quieta; this.montar(); this.ir(0);
           if (!this.quieto) this.play();
         }
         montar() {
@@ -29598,11 +29609,11 @@
           for (const n in a) pos[n] = [a[n][0] + (b[n][0] - a[n][0]) * e, a[n][1] + (b[n][1] - a[n][1]) * e];
           this.g.innerHTML = capas(this.c, pos, s.b ? bola(this.c, s.b, this.t || 1) : '', this.esc.sp);
         }
-        play() { if (this.on) return; this.on = true; let u = 0; const f = h => { if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } if (u) this.t += Math.min(60, h - u); u = h; if (this.t > Math.max(this.dur(this.i) + 1300, this.esc.s[this.i].t.length * 55)) { this.ir((this.i + 1) % this.esc.s.length); } else if (this.t < this.dur(this.i) + 60) this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
+        play() { if (this.on) return; this.on = true; if (this.i === 0 && this.t >= this.dur(0)) this.t = 0; let u = 0; const f = h => { if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } if (u) this.t += Math.min(60, h - u); u = h; if (this.t > Math.max(this.dur(this.i) + 1300, this.esc.s[this.i].t.length * 55)) { this.ir((this.i + 1) % this.esc.s.length); } else if (this.t < this.dur(this.i) + 60) this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
         pausa() { this.on = false; this.cb(this); }
         girar() { this.vista = this.vista === 'arriba' ? 'grada' : 'arriba'; this.montar(); this.pinta(); this.cb(this); }
       }
-      return { fija, Escena, camara, suelo, capas };
+      return { fija, Escena, camara, suelo, capas, red };
     })();
 
     /* Esquemas animados. Cada uno sale de la descripción de su ficha.
@@ -29983,6 +29994,353 @@
         { t: 'Fase 2: el entrenador cruza la red y alimenta por abajo.', b: [[5.3, 7.6, .7], [8.6, 17.4, 0, 1.3], [9.2, 20, 1.2], [10, 18.9, .9], [8.7, 17.2, .5]], m: { E: [5, 7.6], a2: [2.6, 17.4], a1: [8, 17.3] } },
         { t: 'Fase 3: por arriba, como una víbora o una bandeja. Hay menos tiempo. Si no lo sostiene, vuelve a la fase 2.', b: [[4.7, 7.6, 2.3], [1.4, 17, 0, .1], [.8, 20, .9], [0, 18.9, .7], [1.3, 17.2, .4]], m: { a1: [7.4, 17.4], a2: [2, 17.3] } }] }
     });
+    /* ══ ANIMACIÓN VIVA (v0.459) — de momento, solo Fondo ══
+       Figuras articuladas que arman, golpean y terminan, pasos que apoyan
+       en el suelo y bola con la velocidad que le toca. Lee las mismas escenas FI_ESC, con dos añadidos por paso:
+       g: golpes en orden, si no se deducen bien · fin: el último punto no lo golpea nadie.
+       Unidades: metros y segundos reales; se ve a cámara ligeramente lenta (LENTO). */
+    var _fiVivo = (() => {
+      const G = 9.81, LENTO = 1.75, K = 1.2, PALA = .34;
+      const lim = (v, a, b) => Math.max(a, Math.min(b, v)), suave = k => { k = lim(k, 0, 1); return k * k * (3 - 2 * k); };
+      const mez = (a, b, k) => a + (b - a) * k, f1 = n => n.toFixed(1);
+      const uni = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+      const dis = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+      /* ── La bola: el tiempo de cada tramo sale de su arco (h = g·T²/8), así el globo es lento y la plana rápida ── */
+      const arco = (a, b) => b[3] != null ? b[3] : .02 * Math.hypot(dis(a, b), (a[2] || 0) - (b[2] || 0)) + .1;
+      const tramoT = (a, b) => Math.max(Math.sqrt(8 * arco(a, b) / G), Math.hypot(dis(a, b), (a[2] || 0) - (b[2] || 0)) / 28);
+      const enTramo = (a, b, u) => {   // sale rápida y el aire la frena
+        const q = dis(a, b) > 4 ? .45 : .15, s = (1 - Math.exp(-q * u)) / (1 - Math.exp(-q)), h = arco(a, b);
+        return [mez(a[0], b[0], s), mez(a[1], b[1], s), Math.max(0, mez(a[2] || 0, b[2] || 0, u) + 4 * h * u * (1 - u))];
+      };
+      const pared = p => p[0] <= .05 || p[0] >= 9.95 || p[1] <= .05 || p[1] >= 19.95 || (Math.abs(p[1] - 10) < .2 && p[2] < 1);
+      function cola(a, b) {   // lo que hace la bola tras su último bote: pierde velocidad, toca pared y muere
+        const T = tramoT(a, b), h = arco(a, b), out = [], v = [(b[0] - a[0]) / T * .52, (b[1] - a[1]) / T * .52, b[2] ? ((b[2] - (a[2] || 0)) - 4 * h) / T : Math.min(3.4, (4 * h / T + (a[2] || 0) / T) * .68)], p = [b[0], b[1], b[2] || 0]; if (b[2]) { v[0] *= 1.8; v[1] *= 1.8; }
+        for (let t = 0; t < 1.5; t += .02) {
+          out.push([...p]); v[2] -= G * .02; for (let i = 0; i < 3; i++) p[i] += v[i] * .02;
+          if (p[2] < 0) { p[2] = 0; v[2] = -v[2] * .62; v[0] *= .75; v[1] *= .75; }
+          if (p[0] < .08 || p[0] > 9.92) { p[0] = lim(p[0], .08, 9.92); v[0] *= -.55; } if (p[1] < .08 || p[1] > 19.92) { p[1] = lim(p[1], .08, 19.92); v[1] *= -.55; }
+        }
+        return out;
+      }
+
+      function ida(u) {   // el peloteo sigue fuera de cámara: la bola sale devuelta y se va borrando
+        const a = [u[0], u[1], u[2]], b = [10 - u[0], u[1] > 10 ? 3 : 17, 0, 1.2], T = tramoT(a, b), l = []; for (let t = 0; t < .75; t += .02) l.push(enTramo(a, b, t / T)); l.ida = 1; return l;
+      }
+
+      /* ── Los golpes: posturas clave en segundos respecto al impacto ──
+         s: giro de hombros · c: giro de cadera · f: flexión · l: inclinación · p: pierna adelantada (+ izquierda)
+         H: mano de la pala [derecha, delante, altura] · D: hacia dónde apunta la pala · N: cara de la pala · I: mano libre (sin I, sujeta la pala) */
+      const LISTO = { s: 0, c: 0, f: .09, l: .07, p: 0, H: [.13, .4, 1], D: [-.3, .5, .8], N: [.45, .75, -.3], I: null };
+      const GOLPES = {
+        derecha: { lat: .78, del: .4, k: [
+          [-.8, LISTO],
+          [-.46, { s: 1.25, c: .8, f: .13, l: .04, p: .1, H: [.62, -.24, 1.18], D: [.15, -.5, .85], N: [.8, .5, .1], I: [.3, .5, 1.2] }],
+          [-.17, { s: 1, c: .6, f: .2, l: .08, p: .3, H: [.62, -.26, .74], D: [.5, -.85, -.05], N: [.6, .5, .2], I: [.1, .55, 1.12] }],
+          [0, { s: .2, c: .15, f: .2, l: .14, p: .34, H: 0, D: [.86, .48, -.12], N: [-.45, .88, .1], I: [-.36, .2, 1.05] }],
+          [.13, { s: -.25, c: -.1, f: .15, l: .14, p: .34, H: [.34, .72, 1], D: [.3, .9, .3], N: [-.9, .35, .2], I: [-.42, .08, 1.08] }],
+          [.36, { s: -.8, c: -.4, f: .08, l: .08, p: .26, H: [-.26, .3, 1.5], D: [-.7, -.45, .5], N: [.2, .5, .8], I: [-.34, .26, 1.24] }],
+          [.85, LISTO]] },
+        reves: { lat: -.72, del: .46, k: [
+          [-.8, LISTO],
+          [-.46, { s: -1.25, c: -.8, f: .13, l: .05, p: -.1, H: [-.5, -.1, 1.16], D: [-.15, -.55, .82], N: [-.8, .5, .1], I: null }],
+          [-.17, { s: -1.15, c: -.7, f: .2, l: .09, p: -.3, H: [-.52, -.06, .76], D: [-.55, -.82, 0], N: [-.6, .5, .2], I: [-.5, -.16, .86] }],
+          [0, { s: -.7, c: -.45, f: .2, l: .13, p: -.34, H: 0, D: [-.86, .48, -.1], N: [.45, .88, .1], I: [-.5, -.16, .95] }],
+          [.13, { s: -.4, c: -.25, f: .15, l: .12, p: -.34, H: [-.06, .72, 1.02], D: [-.25, .9, .35], N: [.9, .3, .2], I: [-.58, -.2, 1] }],
+          [.36, { s: .15, c: 0, f: .08, l: .07, p: -.26, H: [.52, .42, 1.42], D: [.55, .05, .83], N: [.6, -.7, .1], I: [-.55, -.24, .98] }],
+          [.85, LISTO]] },
+        volea: { lat: .5, del: .62, k: [
+          [-.5, { ...LISTO, H: [.12, .42, 1.12] }],
+          [-.24, { s: .6, c: .35, f: .12, l: .06, p: .08, H: [.46, .2, 1.26], D: [.4, -.05, .92], N: [-.2, .95, .1], I: [-.12, .5, 1.2] }],
+          [0, { s: .2, c: .12, f: .14, l: .14, p: .3, H: 0, D: [.72, .15, .66], N: [-.2, .95, -.1], I: [-.34, .3, 1.12] }],
+          [.16, { s: 0, c: 0, f: .14, l: .15, p: .3, H: [.32, .72, 1.02], D: [.55, .5, .62], N: [-.4, .85, -.2], I: [-.3, .34, 1.1] }],
+          [.55, LISTO]] },
+        voleaReves: { lat: -.46, del: .64, k: [
+          [-.5, { ...LISTO, H: [.08, .42, 1.12] }],
+          [-.24, { s: -.65, c: -.35, f: .12, l: .06, p: -.08, H: [-.26, .22, 1.24], D: [-.4, -.1, .92], N: [.2, .95, .1], I: null }],
+          [0, { s: -.4, c: -.2, f: .14, l: .14, p: -.3, H: 0, D: [-.72, .15, .66], N: [.2, .95, -.1], I: [-.46, .02, 1.1] }],
+          [.16, { s: -.2, c: -.1, f: .14, l: .15, p: -.3, H: [-.12, .72, 1.02], D: [-.55, .5, .62], N: [.4, .85, -.2], I: [-.5, 0, 1.08] }],
+          [.55, LISTO]] },
+        bandeja: { lat: .34, del: .3, k: [
+          [-1, LISTO],
+          [-.55, { s: 1.4, c: 1.05, f: .08, l: -.05, p: .12, H: [.36, -.24, 1.56], D: [-.05, -.5, .85], N: [.8, .4, .2], I: [.18, .42, 1.86] }],
+          [-.16, { s: 1.15, c: .8, f: .06, l: -.02, p: .2, H: [.42, -.2, 1.6], D: [.25, -.8, .5], N: [.5, .6, .6], I: [0, .45, 1.6] }],
+          [0, { s: .5, c: .4, f: .03, l: .08, p: .26, H: 0, D: [.3, .16, .93], N: [-.1, .95, -.2], I: [-.22, .3, 1.15] }],
+          [.16, { s: .05, c: .1, f: .07, l: .14, p: .3, H: [.16, .72, 1.35], D: [.05, .9, .1], N: [-.6, .1, -.8], I: [-.28, .2, 1.1] }],
+          [.42, { s: -.4, c: -.15, f: .1, l: .12, p: .22, H: [-.26, .46, .95], D: [-.55, .4, -.5], N: [.6, .6, 0], I: [-.36, .16, 1.08] }],
+          [.95, LISTO]] },
+        vibora: { lat: .56, del: .3, k: [
+          [-1, LISTO],
+          [-.55, { s: 1.4, c: 1.05, f: .1, l: -.03, p: .12, H: [.42, -.26, 1.48], D: [.05, -.6, .8], N: [.8, .4, .2], I: [.18, .42, 1.8] }],
+          [-.14, { s: 1.2, c: .85, f: .1, l: 0, p: .2, H: [.52, -.24, 1.42], D: [.6, -.7, .35], N: [.5, .5, .7], I: [0, .45, 1.55] }],
+          [0, { s: .6, c: .45, f: .08, l: .08, p: .26, H: 0, D: [.66, .14, .74], N: [-.3, .9, -.2], I: [-.24, .26, 1.12] }],
+          [.13, { s: 0, c: .1, f: .12, l: .14, p: .3, H: [.1, .7, 1.18], D: [-.35, .9, .05], N: [-.8, -.3, -.5], I: [-.3, .1, 1.05] }],
+          [.36, { s: -.6, c: -.2, f: .12, l: .1, p: .22, H: [-.42, .3, 1.02], D: [-.8, -.3, -.2], N: [.2, .5, .8], I: [-.36, .1, 1.05] }],
+          [.95, LISTO]] },
+        remate: { lat: .2, del: .4, k: [
+          [-1, LISTO],
+          [-.55, { s: 1.4, c: 1, f: .12, l: -.08, p: .12, H: [.38, -.26, 1.6], D: [-.05, -.45, .88], N: [.8, .4, .2], I: [.15, .4, 1.95] }],
+          [-.16, { s: 1, c: .7, f: .1, l: -.08, p: .2, H: [.34, -.2, 1.62], D: [.1, -.65, -.6], N: [.6, .6, -.4], I: [0, .45, 1.65] }],
+          [0, { s: .2, c: .2, f: -.02, l: .12, p: .26, H: 0, D: [.1, .22, .97], N: [0, .97, -.24], I: [-.2, .3, 1.15] }],
+          [.13, { s: -.2, c: 0, f: .06, l: .2, p: .3, H: [.05, .8, 1.3], D: [-.1, .75, -.6], N: [0, -.6, -.75], I: [-.28, .15, 1.05] }],
+          [.36, { s: -.7, c: -.3, f: .12, l: .18, p: .2, H: [-.36, .3, .74], D: [-.35, -.4, -.8], N: [.9, .2, -.3], I: [-.34, .16, 1.05] }],
+          [.95, LISTO]] },
+        mano: { sinPala: 1, lat: .22, del: .5, k: [
+          [-.65, { s: 0, c: 0, f: .05, l: .05, p: 0, H: [.26, .3, .95], D: [0, 1, 0], N: [1, 0, 0], I: [-.26, .2, .9] }],
+          [-.25, { s: .35, c: .15, f: .12, l: .1, p: .2, H: [.34, -.22, .72], D: [0, 1, 0], N: [1, 0, 0], I: [-.2, .32, .98] }],
+          [0, { s: -.05, c: 0, f: .08, l: .1, p: .26, H: [.22, .5, 1], D: [0, 1, 0], N: [1, 0, 0], I: [-.3, .1, .92] }],
+          [.2, { s: -.2, c: 0, f: .05, l: .08, p: .22, H: [.14, .52, 1.3], D: [0, 1, 0], N: [1, 0, 0], I: [-.3, .1, .9] }],
+          [.65, { s: 0, c: 0, f: .05, l: .05, p: 0, H: [.26, .3, .95], D: [0, 1, 0], N: [1, 0, 0], I: [-.26, .2, .9] }]] },
+        carro: { k: [
+          [-.65, { ...LISTO, I: [-.2, .45, 1.05] }],
+          [-.24, { s: .6, c: .3, f: .1, l: .06, p: .1, H: [.52, -.12, .86], D: [.6, -.7, .1], N: [.5, .7, .1], I: [-.05, .52, 1.02] }],
+          [0, { s: .1, c: .1, f: .11, l: .1, p: .22, H: [.38, .4, .86], D: [.8, .55, 0], N: [-.4, .9, .15], I: [-.3, .25, 1] }],
+          [.17, { s: -.2, c: 0, f: .09, l: .1, p: .22, H: [.2, .66, 1.12], D: [.2, .85, .45], N: [-.9, .2, .3], I: [-.3, .2, 1] }],
+          [.65, { ...LISTO, I: [-.2, .45, 1.05] }]] }
+      };
+      function postura(g, dt, mano) {   // curva continua entre posturas; en el impacto la pala está donde la bola
+        const q = GOLPES[g].k, n = q.length, P = i => { const e = q[lim(i, 0, n - 1)][1]; return e.H ? e : { ...e, H: mano }; };
+        let i = 0; while (i < n - 2 && dt > q[i + 1][0]) i++;
+        const a = q[i][0], b = q[i + 1][0], u = lim((dt - a) / (b - a), 0, 1), h = b - a, u2 = u * u, u3 = u2 * u;
+        const c = (x0, x1, x2, x3) => {
+          const m1 = i === 0 || (x1 - x0) * (x2 - x1) <= 0 ? 0 : (x2 - x0) / (b - q[i - 1][0]) * h, m2 = i + 2 >= n || (x2 - x1) * (x3 - x2) <= 0 ? 0 : (x3 - x1) / (q[i + 2][0] - a) * h;
+          return (2 * u3 - 3 * u2 + 1) * x1 + (u3 - 2 * u2 + u) * m1 + (3 * u2 - 2 * u3) * x2 + (u3 - u2) * m2;
+        };
+        const e = [P(i - 1), P(i), P(i + 1), P(i + 2)], suj = x => x.I || x.H.map((v, j) => v + uni(x.D)[j] * .13), r = {};
+        'scflp'.split('').forEach(z => r[z] = c(...e.map(x => x[z]))); 'HDN'.split('').forEach(z => r[z] = [0, 1, 2].map(j => c(...e.map(x => x[z][j]))));
+        r.I = [0, 1, 2].map(j => c(...e.map(x => suj(x)[j]))); r.sinPala = GOLPES[g].sinPala; return r;
+      }
+
+      const baja_ = (p, h, t) => { const b = h.b[2] < .62 ? (.62 - h.b[2]) * .55 : 0; if (b) { const w = suave(1.25 - Math.abs(t - h.t) * 2); p.f += b * w; p.l += b * w * .6; } return p; };   // a bola baja, piernas
+
+      /* ── De la escena a una línea de tiempo ── */
+      function montar(esc) {
+        const ini = [{ ...esc.p }]; esc.s.forEach(s => ini.push({ ...ini[ini.length - 1], ...(s.m || {}) }));
+        const F = n => esc.p[n][1] < 10 || (n === 'E' && !esc.eMira) ? [0, 1] : [0, -1], R = n => { const f = F(n); return [-f[1], 0]; };
+        const nom = Object.keys(esc.p), pasos = [], golpes = [], bolas = [], mov = {}; nom.forEach(n => mov[n] = []);
+        let T = 0, ant = null; const igual = (p, q) => p && q && dis(p, q) < .05 && Math.abs((p[2] || 0) - (q[2] || 0)) < .05;
+        esc.s.forEach((s, i) => {
+          const p = { t0: T }, A = ini[i], B = ini[i + 1], hs = [], sb = esc.s[i + 1] && esc.s[i + 1].b; let b = s.b && s.b.slice(), pasa = 0, nadie = 0;
+          if (b) {
+            const z = b.length - 1, u = b[z], w = b[z - 1], lejos = Math.min(...nom.map(n => Math.min(dis(A[n], u), dis(B[n], u)))) > 2.3;
+            pasa = igual(u, sb && sb[0]) && (!u[2] || pared(u)) ? 1 : 0;                                        // el paso corta en un bote: la bola sigue
+            if (!u[2] && !pasa && sb && sb[0][2] && dis(u, sb[0]) < 3.4 && (u[0] - w[0]) * (sb[0][0] - u[0]) + (u[1] - w[1]) * (sb[0][1] - u[1]) > 0) b.push([...sb[0]]);   // la coge quien golpea después
+            else if (u[2] && (s.fin || lejos) && !igual(u, sb && sb[0])) nadie = 1;
+          }
+          let t = T, fin = T;
+          if (b) {
+            const sigue = ant && dis(ant.p, b[0]) < (ant.pasa ? .05 : .7), cerca = (q, l) => nom.map(n => [n, Math.min(...l.map(x => dis(x[n], q)))]).sort((x, y) => x[1] - y[1])[0][0];
+            const q0 = sigue ? ant.n : cerca(b[0], [A, B]), va = q0 && dis(B[q0], b[0]) + .5 < dis(A[q0], b[0]);
+            if (!sigue) t = T + Math.max(.95, va ? dis(A[q0], B[q0]) / 2.4 + .8 : 0);
+            p.t0 = sigue ? ant.t : T; p.sg = sigue; const v = [[...b[0]]], tt = [t]; let k = 0;
+            for (let j = 1; j < b.length; j++) { t += tramoT(b[j - 1], b[j]); v.push([...b[j]]); tt.push(t); }
+            for (let j = 0; j < b.length; j++) {
+              if (!b[j][2] || (j && pared(b[j]))) continue; if ((j === 0 && sigue) || (nadie && j === b.length - 1)) continue;
+              const n = j ? cerca(b[j], [A, B].slice(j === b.length - 1 ? 1 : 0)) : q0, f = F(n), d = (b[j][0] - (dis(B[n], b[j]) < dis(A[n], b[j]) ? B : A)[n][0]) * R(n)[0] >= 0, red = Math.abs(b[j][1] - 10) < 4.2, bota = j ? !b[j - 1][2] || b[j - 1][2] < .05 || pared(b[j - 1]) : 1;
+              let g = (s.g || [])[k++] || (esc.sp ? 'mano' : b[j][2] >= 2.5 && b[j + 1] && b[j + 1][3] === 0 ? 'remate' : b[j][2] >= 1.9 ? 'bandeja' : j === 0 && n === 'E' ? 'carro' : red && (!bota || (j === 0 && b[0][2] > 1.05)) ? (d ? 'volea' : 'voleaReves') : d ? 'derecha' : 'reves');
+              const h = { t: tt[j], n, g, b: v[j], saca: j === 0, f, r: R(n), i }; hs.push(h); golpes.push(h);
+            }
+            const u = b[b.length - 1]; bolas.push({ v, tt, i, sigue, muere: pasa ? null : !u[2] || nadie || pared(u) ? cola(b[b.length - 2], u) : igual(u, sb && sb[0]) || (sb && dis(u, sb[0]) < .7) ? null : ida(u) });
+            ant = pasa ? { p: u, t, pasa } : u[2] && !nadie && !pared(u) && hs.length ? { p: u, n: hs[hs.length - 1].n, t } : null; fin = t;
+          } else ant = null;
+          for (const n in s.m || {}) {
+            const L = dis(A[n], B[n]); if (L < .02) continue; const h = hs.filter(x => x.n === n), h0 = h.find(x => x.saca), hx = h.find(x => !x.saca);
+            let a, z; const vel = lim(1.6 + L * .45, 1.8, 3.8), d = Math.max(.45, L / vel);
+            if (h0 && dis(B[n], h0.b) + .5 < dis(A[n], h0.b)) { a = p.t0 + .05; z = h0.t - .7; }
+            else if (hx) { const ul = golpes.filter(x => x.n === n && x.t < hx.t - .01).pop(), mp = mov[n][mov[n].length - 1]; z = hx.t - .3; a = Math.max(p.sg ? 0 : p.t0 + .1, ul ? ul.t + .3 : 0, mp ? mp.z : 0, z - d * 1.15); }
+            else { a = (h0 ? h0.t + .5 : p.t0 + .15); z = a + d * 1.15; }
+            mov[n].push({ a, z, de: A[n], ha: B[n], cruce: nom.some(m => m !== n && s.m[m] && (dis(s.m[m], A[n]) < .5 || dis(B[n], A[m]) < .5)) }); if (!ant) fin = Math.max(fin, z);
+          }
+          p.lee = s.t.length * .052 / LENTO; p.sigue = b && p.t0 < T - .001 || (b && p.t0 === T && bolas[bolas.length - 1].sigue); p.dura = fin - p.t0; T = ant ? fin : Math.max(fin + (b ? .75 : .3), p.t0 + p.lee + .35); pasos.push(p);
+        });
+        pasos.forEach((p, i) => { const f = pasos[i + 1] ? pasos[i + 1].t0 : T; p.espera = p.sigue ? Math.max(0, p.lee - (f - p.t0)) * LENTO : 0; });
+        /* si el final enlaza con un paso anterior, el peloteo sigue sin corte */
+        let bucle = null; if (ant) { const k = bolas.find(x => !x.sigue && dis(x.v[0], ant.p) < .3 && nom.every(n => dis(ini[x.i][n], ini[ini.length - 1][n]) < .1)); if (k) bucle = k.tt[0]; else T += .5; }
+        /* quien alimenta suelta la bola desde su mano o su pala, no desde un punto fijo */
+        const e = { esc, nom, pasos, golpes, bolas, T, bucle, F, R };
+        const base = (n, t) => { let p = esc.p[n]; for (const m of mov[n]) { if (t >= m.z) p = m.ha; else if (t > m.a) { const k = suave((t - m.a) / (m.z - m.a)), L = dis(m.de, m.ha), c = m.cruce ? Math.sin(Math.PI * k) * .42 : 0; p = [mez(m.de[0], m.ha[0], k) - (m.ha[1] - m.de[1]) / L * c, mez(m.de[1], m.ha[1], k) + (m.ha[0] - m.de[0]) / L * c]; break; } else break; } return p; };
+        golpes.forEach(h => {
+          const p = base(h.n, h.t), G_ = GOLPES[h.g];
+          if (h.saca && (h.g === 'mano' || h.g === 'carro')) {
+            const c = G_.k.find(x => x[0] === 0)[1], D = uni(c.D), q = c.H.map((v, j) => v + (h.g === 'carro' ? D[j] * PALA : 0)); h.d = [0, 0];
+            h.b[0] = p[0] + K * (h.r[0] * q[0] + h.f[0] * q[1]); h.b[1] = p[1] + K * (h.r[1] * q[0] + h.f[1] * q[1]); h.b[2] = K * q[2];
+          } else h.d = [h.b[0] - K * (h.r[0] * G_.lat + h.f[0] * G_.del) - p[0], h.b[1] - K * (h.r[1] * G_.lat + h.f[1] * G_.del) - p[1]];
+          const D = uni(G_.k.find(x => x[0] === 0)[1].D), pos = [p[0] + h.d[0], p[1] + h.d[1]], w = [h.b[0] - pos[0], h.b[1] - pos[1]];
+          h.mano = [(w[0] * h.r[0] + w[1] * h.r[1]) / K - D[0] * PALA, (w[0] * h.f[0] + w[1] * h.f[1]) / K - D[1] * PALA, h.b[2] / K - D[2] * PALA];
+        });
+        /* recorrido de cada jugador, con el ajuste fino hacia la bola, y la fase de sus pasos */
+        const PASO = .02, N = Math.ceil(T / PASO) + 2; e.pista = {};
+        nom.forEach(n => {
+          const g = golpes.filter(h => h.n === n), xs = [];
+          for (let i = 0; i < N; i++) {
+            const t = i * PASO, p = base(n, t); let x = p[0], y = p[1];
+            g.forEach(h => { const w = suave((t - h.t + .7) / .56) * (1 - suave((t - h.t - .22) / .7)); x += h.d[0] * w; y += h.d[1] * w; });
+            xs.push({ x: lim(x, .3, 9.7), y: Math.min(y, 19.6) });
+          }
+          let fa = 0; xs.forEach((p, i) => { const a = xs[Math.max(0, i - 2)], b = xs[Math.min(N - 1, i + 2)], dt = (Math.min(N - 1, i + 2) - Math.max(0, i - 2)) * PASO; p.vx = (b.x - a.x) / dt; p.vy = (b.y - a.y) / dt; p.v = Math.hypot(p.vx, p.vy); p.L = .3 + .2 * p.v; fa += p.v * PASO / (2 * p.L); p.fa = fa; });
+          e.pista[n] = xs;
+        });
+        e.en = (n, t) => { const xs = e.pista[n], q = lim(t / PASO, 0, xs.length - 1.001), i = Math.floor(q), k = q - i, a = xs[i], b = xs[i + 1], r = {}; for (const z in a) r[z] = mez(a[z], b[z], k); return r; };
+        e.PASO = PASO; return e;
+      }
+
+      /* ── Dónde está la bola ── */
+      function bolaEn(e, t) {
+        let b = null; for (const x of e.bolas) if (t >= x.tt[0] - (x.sigue ? 0 : 1.2)) b = x; if (!b) return null;
+        const T0 = b.tt[0];
+        if (t < T0) {   // en la mano, o el bote propio antes de sacar
+          const h = e.golpes.find(g => g.saca && g.i === b.i); return { mano: h, dt: t - T0, b };
+        }
+        for (let j = 1; j < b.v.length; j++) if (t < b.tt[j]) return { p: enTramo(b.v[j - 1], b.v[j], (t - b.tt[j - 1]) / (b.tt[j] - b.tt[j - 1])), b, o: 1 };
+        const z = t - b.tt[b.tt.length - 1]; if (b.muere) { const q = Math.floor(z / .02); if (q < b.muere.length) return { p: b.muere[q], b, o: 1 - suave(b.muere.ida ? (z - .2) / .5 : (z - .75) / .7), z }; return null; }
+        return z < .25 ? { p: b.v[b.v.length - 1], b, o: 1 - z / .25 } : null;
+      }
+
+      /* ── Dibujar ── */
+      function figura(c, e, n, t, dx, mira) {
+        const q = e.en(n, t), f = e.F(n), r = e.R(n), g = e.golpes.filter(h => h.n === n);
+        let h = null, mejor = 9; g.forEach(x => { const k = GOLPES[x.g].k, d = t - x.t; if (d > k[0][0] && d < k[k.length - 1][0] && Math.abs(d) < mejor) { mejor = Math.abs(d); h = x; } });
+        const esMano = n === 'E' && (() => { const l = g.filter(x => x.t > t - .8)[0] || g[g.length - 1]; return l && l.g === 'mano'; })();
+        const po = h ? baja_(postura(h.g, t - h.t, h.mano), h, t) : postura(esMano ? 'mano' : 'derecha', 9, [0, 0, 1]), sin = e.esc.sp || (h ? po.sinPala : esMano);
+        let act = 0; if (h) { const k = GOLPES[h.g].k; act = suave((t - h.t - k[0][0]) / .22) * (1 - suave((t - h.t - k[k.length - 1][0] + .3) / .3)); }
+        /* mira la bola; si corre, gira el cuerpo hacia donde va */
+        const loc = (x, y) => [x * r[0] + y * r[1], x * f[0] + y * f[1]], V = loc(q.vx, q.vy), an = mira ? (m => Math.atan2(m[0], Math.max(.6, m[1])))(loc(mira[0] - q.x, mira[1] - q.y)) : 0;
+        let giro = lim(an, -1, 1) * .5; const corre = suave((q.v - 1.1) / 1.6), haciaV = Math.atan2(V[0], V[1]); giro = mez(giro, lim(haciaV, -1.15, 1.15) * (V[1] < -.6 ? .75 : .85), corre); giro *= 1 - act;
+        /* saltito de reacción cuando golpea el otro */
+        let salto = 0; e.golpes.forEach(x => { if (x.n !== n && !act) { const d = t - x.t - .02; if (d > -.12 && d < .2) salto = Math.max(salto, Math.sin(Math.PI * (d + .12) / .32) * .07); } });
+        const vivo = Math.sin(t * 5 + q.x * 3) * .012 * (1 - act), baja = po.f + .05 * corre + vivo + Math.abs(Math.sin(q.fa * 2 * Math.PI)) * .03 * corre;
+        const cg = Math.cos(giro), sg = Math.sin(giro), W = p => { const a = p[0] * cg + p[1] * sg, b = -p[0] * sg + p[1] * cg; return [q.x + dx + K * (r[0] * a + f[0] * b), q.y + K * (r[1] * a + f[1] * b), K * p[2] + salto]; };
+        const rot = (x, y, a) => [x * Math.cos(a) + y * Math.sin(a), -x * Math.sin(a) + y * Math.cos(a)];
+        const cad = .9 - baja, hom = 1.4 - baja * 1.05, adel = po.l + .06 * corre;
+        const H = l => { const a = rot(l * .115, 0, po.c); return [a[0], a[1], cad]; }, S = l => { const a = rot(l * .205, 0, po.s); return [a[0], a[1] + adel, hom]; };
+        /* pies: apoyan y se quedan quietos mientras el cuerpo pasa por encima */
+        const Vl = [V[0] * cg - V[1] * sg, V[0] * sg + V[1] * cg], vu = q.v > .05 ? [Vl[0] / q.v, Vl[1] / q.v] : [0, 0], anda = suave(q.v / .5);
+        const pie = l => {
+          const a = rot(l * (.19 + .05 * (1 - corre)), 0, po.c * .7), pa = -l * po.p, u = (((q.fa + (l > 0 ? 0 : .5)) % 1) + 1) % 1, D = .56, A = q.L * D / K; let o, z = 0;
+          if (u < D) o = A * (1 - 2 * u / D); else { const k = (u - D) / (1 - D); o = A * (2 * suave(k) - 1); z = Math.sin(Math.PI * k) * (.08 + .05 * q.v); }
+          return [a[0] * (1 - .35 * corre) + vu[0] * o * anda, a[1] + pa + vu[1] * o * anda, z * anda];
+        };
+        const articula = (A, B, l1, l2, polo) => { const v = B.map((x, i) => x - A[i]), d = Math.hypot(...v), m = lim((l1 * l1 - l2 * l2 + d * d) / (2 * d), 0, l1), alto = Math.sqrt(Math.max(0, l1 * l1 - m * m)), u = v.map(x => x / d), k = polo[0] * u[0] + polo[1] * u[1] + polo[2] * u[2], o = uni(polo.map((x, i) => x - u[i] * k)); return A.map((x, i) => x + u[i] * (d > l1 + l2 ? d / 2 : m) + o[i] * alto); };
+        const mio = n[0] === 'a', ent = n === 'E', cam = mio ? '#ffffff' : ent ? '#dff24a' : '#10212b', som = mio ? '#cfdce6' : ent ? '#b9cc2e' : '#26404e', pan = mio || ent ? '#10212b' : '#5b7482', piel = '#e9b892', piel2 = '#d39f78', zap = mio || ent ? '#f4f7f8' : '#dfe8ec';
+        const out = [], arr = c.arriba, X = p => c.p(p[0], p[1], p[2]), esc_ = p => (arr ? c.s() : c.s(p[1], p[2])) * K, hondo = p => arr ? p[2] : p[1] + p[2] * .001;
+        const hueso = (A, B, w, col, m = 0) => { A = W(A); B = W(B); const a = X(A), b = X(B); out.push([(hondo(A) + hondo(B)) / 2 + m, `<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="${col}" stroke-width="${f1(w * esc_(A))}" stroke-linecap="round"/>`]); };
+        [1, -1].forEach(l => {
+          const a = H(l), p = pie(l), t_ = [p[0], p[1] - .02, p[2] + .09], ro = articula(a, t_, .43, .42, [rot(0, 1, po.c)[0] + l * .25, 1, 0]), md = a.map((x, i) => mez(x, ro[i], .78));
+          hueso(a, md, .2, pan); hueso(md, ro, .125, piel, -.001); hueso(ro, t_, .11, l > 0 ? piel : piel2, -.002); const pu = rot(0, .15, po.c * .7 + l * .15); hueso([p[0], p[1] - .03, p[2] + .045], [p[0] + pu[0], p[1] + pu[1], p[2] + .04], .1, zap, -.003);
+        });
+        const quad = [S(-1), S(1), H(1), H(-1)].map(W), pq = quad.map(X), am = esc_(quad[0]); out.push([quad.reduce((s, p) => s + hondo(p), 0) / 4, `<path d="M${pq.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}z" fill="${cam}" stroke="${cam}" stroke-width="${f1(.15 * am)}" stroke-linejoin="round"/>`]);
+        const mm = po.H, D = uni(po.D), brazo = (l, m) => { const s = S(l), co = articula(s, m, .3, .29, [l * .55, -.35, -.75]); const md = s.map((x, i) => mez(x, co[i], .6)); hueso(s, md, .145, som, .002); hueso(md, co, .095, l > 0 ? piel : piel2, .001); hueso(co, m, .085, l > 0 ? piel : piel2, .003); };
+        const Iz = sin && !h ? [-.26, .2, .92 - baja] : po.I; brazo(1, mm); brazo(-1, Iz);
+        if (!sin) {
+          let N_ = po.N; const k = N_[0] * D[0] + N_[1] * D[1] + N_[2] * D[2]; N_ = uni(N_.map((v, i) => v - D[i] * k)); const L = [D[1] * N_[2] - D[2] * N_[1], D[2] * N_[0] - D[0] * N_[2], D[0] * N_[1] - D[1] * N_[0]];
+          const at = (u, v) => mm.map((x, i) => x + D[i] * u + L[i] * v); hueso(at(-.05, 0), at(.17, 0), .05, '#10212b', .004);
+          const pts = []; for (let i = 0; i < 18; i++) { const a = i / 18 * 2 * Math.PI, co = Math.cos(a); pts.push(X(W(at(PALA + co * .165 - (co < -.3 ? .015 : 0), Math.sin(a) * (.135 - (co < 0 ? .02 * -co : 0)))))); }
+          const ce = W(at(PALA, 0)); out.push([hondo(ce) + .004, `<path d="M${pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}z" fill="#ff8a1f" stroke="#10212b" stroke-width="${f1(Math.max(.8, .028 * esc_(ce)))}" stroke-linejoin="round"/>`]);
+        }
+        const cab = [rot(0, .03, po.s * .5)[0], adel * 1.25 + .02, hom + .235], gm = lim(an - giro, -.8, .8) * .8 , ca = rot(0, 1, gm), Cw = W(cab), Hw = W([cab[0] - ca[0] * .045, cab[1] - ca[1] * .045, cab[2] + .035]), a = X(Cw), b = X(Hw), rc = .125 * esc_(Cw);
+        hueso([0, adel, hom], cab, .1, piel2, -.001); out.push([hondo(Cw) + .01, `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(rc)}" fill="${piel}"/>`], [hondo(Hw) + .0101 + (arr ? .02 : 0), `<circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${f1(rc * 1.02)}" fill="${ent ? '#33434c' : mio ? '#3a2a20' : '#1b2a33'}"/>`]);
+        if (!arr && f[1] > 0) { const v = X(W([cab[0] + ca[0] * .05, cab[1] + ca[1] * .1, cab[2] - .035])); out.push([99, `<ellipse cx="${f1(v[0])}" cy="${f1(v[1])}" rx="${f1(rc * .82)}" ry="${f1(rc * .74)}" fill="${piel}"/>`]); }
+        const so = c.p(q.x + dx, q.y), ss = arr ? c.s() : c.s(q.y);
+        const eti = ent && !e.esc.sinE ? (p => `<text x="${f1(p[0])}" y="${f1(p[1])}" text-anchor="middle" font-size="${f1(arr ? 13 : ss * .62)}" font-weight="700" fill="#dff24a">E</text>`)(arr ? [so[0], so[1] - 13] : X(W([0, 0, 1.92]))) : '';
+        const aMano = l => W(l > 0 ? mm : Iz);
+        return { y: q.y, svg: `<g fill="none"><ellipse cx="${f1(so[0])}" cy="${f1(so[1])}" rx="${f1(ss * .5)}" ry="${f1(ss * (arr ? .5 : .17))}" fill="#062a5c" opacity=".38"/>${out.sort((x, y) => x[0] - y[0]).map(x => x[1]).join('')}${eti}</g>`, aMano };
+      }
+      function dibBola(c, e, t, dx, figs) {
+        const b = bolaEn(e, t); if (!b) return []; let p = b.p; const pol = l => l.map(q => { const a = c.p(q[0] + dx, q[1], q[2]); return f1(a[0]) + ' ' + f1(a[1]); }).join(' '), out = [];
+        if (b.mano) { const h = b.mano, fg = figs[h.n]; if (!fg) return [];
+          if (h.g === 'mano') p = fg.aMano(1); else { const m = fg.aMano(-1), k = b.dt; if (k < -.5) p = m; else { const u = (k + .5) / .5, z = h.b[2] > 1.7 || /^volea/.test(h.g) ? mez(m[2], h.b[2], 1 - (1 - u) ** 2) : u < .5 ? m[2] * (1 - (u * 2) ** 2) : h.b[2] * (1 - (1 - (u - .5) * 2) ** 2); p = [mez(m[0], h.b[0] + dx, u), mez(m[1], h.b[1], u), Math.max(.04, z)]; } } p = [p[0] - dx, p[1], p[2]];
+        } else {
+          const x = b.b, fin = x.tt[x.tt.length - 1], rec = [], est = []; let j = 0;
+          const en = s => { const q = bolaEn({ bolas: [x], golpes: [] }, s); return q && q.p; };
+          for (let s = x.tt[0]; s < Math.min(t, fin); s += .035) rec.push(en(s)); rec.push(t < fin ? p : x.v[x.v.length - 1]);
+          out.push([50, `<polyline points="${pol(rec)}" fill="none" stroke="#dff24a" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round" opacity="${f1(.75 * b.o)}"/>`]);
+          const pts = []; for (let i = 0; i <= 6; i++) { const s = t - i * .022; if (s >= x.tt[0]) pts.push(en(s)); }
+          for (let i = 1; i < pts.length; i++) if (pts[i]) est.push(`<polyline points="${pol([pts[i - 1], pts[i]])}" stroke="#dff24a" stroke-width="${f1(4.6 - i * .6)}" stroke-linecap="round" opacity="${(.75 * (1 - i / 7) * b.o).toFixed(2)}"/>`);
+          out.push([p[1] - .01, `<g fill="none">${est.join('')}</g>`]);
+          x.v.forEach((q, i) => { const d = t - x.tt[i]; if (q[2] || d < 0) return; const a = c.p(q[0] + dx, q[1]), s = (c.arriba ? 7 : c.s(q[1]) * .32) * (1 + .5 * Math.max(0, 1 - d / .18)); out.push([-1, `<ellipse cx="${f1(a[0])}" cy="${f1(a[1])}" rx="${f1(s)}" ry="${f1(c.arriba ? s : s * .42)}" fill="none" stroke="#dff24a" stroke-width="1.6" opacity="${f1(b.o)}"/>`]); });
+        }
+        const a = c.p(p[0] + dx, p[1], p[2]), so = c.p(p[0] + dx, p[1]), r = c.arriba ? 4 + p[2] * .8 : Math.max(2.8, c.s(p[1], p[2]) * .125), o = b.o == null ? 1 : b.o;
+        out.push([-.5, `<ellipse cx="${f1(so[0])}" cy="${f1(so[1])}" rx="${f1(r)}" ry="${f1(r * .45)}" fill="#062a5c" opacity="${f1(.45 * o)}"/>`], [p[1] + (b.mano ? .5 : 0), `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r)}" fill="#dff24a" stroke="#10212b" stroke-width=".8" opacity="${o.toFixed(2)}"/>`]);
+        return out;
+      }
+      function cuadro(c, e, abs) {
+        const vuelta = u => u < e.T ? Math.max(0, u) : e.bucle != null ? e.bucle + (u - e.bucle) % (e.T - e.bucle) : u % e.T;
+        const grupo = (t, dx, solo) => {
+          const b = bolaEn(e, t); let m = b && (b.p || (b.mano && b.mano.b)); if (!m) { const h = e.golpes.find(x => x.t > t); m = h ? h.b : null; }
+          const figs = {}, l = []; solo.forEach(n => { figs[n] = figura(c, e, n, t, dx, m); l.push([figs[n].y, figs[n].svg]); }); return l.concat(dibBola(c, e, t, dx, figs));
+        };
+        const eco = e.esc.eco, t = vuelta(abs); let l = grupo(t, 0, e.nom.filter(n => !eco || !Object.values(eco.de).includes(n)));
+        if (eco) l = l.concat(grupo(vuelta(Math.max(0, abs - eco.dt)), eco.dx, Object.keys(eco.de)));
+        l.push([10, _fiPista.red(c)]); return { t, svg: l.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') };
+      }
+
+      /* Misma interfaz que la escena de la app: ir, play, pausa, girar */
+      class Escena {
+        constructor(caja, esc, alCambiar, o = {}) {
+          this.caja = caja; this.esc = esc; this.e = montar(esc); this.cb = alCambiar || (() => {}); this.vista = 'grada'; this.o = o; this.i = 0; this.t = 0; this.on = false; this.pausado = 0; this.leido = {}; this.hasta = null; this.marco(); this.pinta();
+          if (o.quieta) this.cb(this); else this.play();
+        }
+        marco() {
+          const W = 380, H = this.vista === 'arriba' ? 470 : 330; this.c = _fiPista.camara(this.vista, W, H, 12);
+          this.caja.innerHTML = `<svg viewBox="${this.o.recorte || `0 0 ${W} ${H}`}" role="img" aria-label="${this.o.titulo || 'Esquema animado del ejercicio'}">${_fiPista.suelo(this.c, this.esc)}<g></g></svg>`; this.g = this.caja.querySelector('svg>g:last-child');
+        }
+        pinta() {
+          const q = cuadro(this.c, this.e, this.t); this.g.innerHTML = q.svg; let i = 0; this.e.pasos.forEach((p, k) => { if (q.t >= p.t0 - .001) i = k; });
+          this.g.style.opacity = this.e.bucle != null ? 1 : Math.min(1, Math.min(q.t, this.e.T - q.t) / .15 + (this.t < .2 ? 1 : 0)); if (i !== this.i) { this.i = i; const p = this.e.pasos[i]; if (this.on && p.espera && !(this.e.bucle != null && this.leido[i])) { this.pausado = p.espera; this.leido[i] = 1; } this.cb(this); }
+        }
+        ir(i) { this.t = this.e.pasos[i].t0 + .002; this.i = i; this.pausado = 0; this.pinta(); this.cb(this); }
+        /* un solo paso: se ve entero y se para */
+        paso(i) { this.on = false; const v = this.v = (this.v || 0) + 1, P = this.e.pasos; this.ir(i); this.hasta = P[i + 1] ? P[i + 1].t0 - .004 : this.e.T - .01; requestAnimationFrame(() => { if (v === this.v) this.play(this.hasta); }); }
+        play(hasta) { if (this.on) return; this.on = true; this.hasta = hasta || null; const v = this.v = (this.v || 0) + 1; let u = 0; const f = h => { if (v !== this.v) return; if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } let d = u ? Math.min(60, h - u) / 1000 : 0; u = h; if (this.pausado > 0) { this.pausado -= d; d *= .08; } this.t += d / LENTO; if (this.hasta && this.t >= this.hasta) { this.t = this.hasta; this.pinta(); this.pausa(); return; } this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
+        pausa() { this.on = false; this.cb(this); }
+        girar() { this.vista = this.vista === 'arriba' ? 'grada' : 'arriba'; this.marco(); this.pinta(); this.cb(this); }
+      }
+      return { Escena, montar, cuadro, LENTO };
+    })();
+
+    /* Las escenas que ya usan el estilo nuevo: las 34 de las nueve sesiones de Fondo, con sus retoques por paso */
+    var FI_VIVAS = {
+      'Derecha y revés de fondo sin pared': { 1: { g: ['mano'] }, 3: { g: ['mano'] } },
+      'Derecha y revés con giro de piernas': 0,
+      'Derecha fondo desplazamiento': { 1: { g: ['mano'] }, 4: { g: ['mano'] } },
+      'Revés fondo desplazamiento': 0,
+      'Bandeja con desplazamiento posterior': 0,
+      'Bandeja de control por globo corto': 0,
+      'Calentamiento de derecha y revés desde el fondo con presión de espacio': { 1: { g: ['mano'] } },
+      'Bandeja con defensa de globo y puesta en juego': 0,
+      'Profundidad táctica': 0,
+      'Cambio de ritmo': { 1: { b: [[4.2, 2, .8], [6.9, 16.2, 0, 1.2], [7.1, 17.6, .7], [4, 2.8, 0, 2.2]] }, 2: { b: [[3.9, 1.6, .8], [6.9, 16.2, 0, 1.2], [7.1, 17.6, .7], [3.2, 2.8, 0, 2.2]] }, 3: { b: [[3.1, 1.6, .8], [6.9, 16.2, 0, 1.2], [7.1, 17.6, .7], [5.6, 2.4, 0, .62]], m: { E: [5.3, 1.7] } }, 4: { b: [[5.7, 1.4, .8], [6.9, 16.2, 0, 1.2], [7.1, 17.6, .7], [7.6, 2.4, 0, .62]], m: { E: [6.4, 1.9] } } },
+      'Al uno- construcción a nivel 8 (1 vs 2 competitivo)': 0,
+      'Bote pronto desde cristal sin pared de fondo': 0,
+      'Punto libre desde red con salida de víbora': { 2: { b: [[6.8, 12.1, 1.4], [3.2, 7.5, .9, .35]] }, 3: { b: [[3.2, 7.5, .9], [5, 13.6, 0, .55]] } },
+      'Anular desde el fondo': 0,
+      'Competencia defensa paciente vs ataque de calidad': { 4: { m: { a1: [3.9, 15.9], a2: [6.9, 13.8] } } },
+      'Derecha plana': { 1: { g: ['mano'] }, 2: { g: ['mano'] } },
+      'Derecha plana + volea de mantenimiento': { eco: { de: { a1: 'a2', b1: 'b2' }, dx: -4.8, dt: 1.1 } },
+      '1J vs 2J juegan en el lado del sacador': 0,
+      'Pared fondo más contraataque': { 0: { b: [[4, 6, 1.1], [6.8, 17.4, 0, 1.4]] }, 1: { b: [[6.8, 17.4, 0], [7, 20, 1.5], [7, 17.8, .9]] } },
+      'Pared de fondo con efecto': 0,
+      'Diana profundidad globo': 0,
+      'Fondo con pared cruzado profundo': 0,
+      'Volea con desplazamiento continuo': 0,
+      'Bandeja o víbora a la orden': { 4: { g: ['vibora'] } },
+      'Salida de pared lateral con globo': { 0: { b: [[3.4, 7, 1.2], [8.9, 16.6, 0, .6]] }, 1: { b: [[8.9, 16.6, 0], [10, 17.6, .7], [9, 18.5, .5]] }, 2: { m: { a1: [6.8, 17.6] } } },
+      'Cruzado de derecha con profundidad': 0,
+      'Cruzado de revés con profundidad': 0,
+      'Red contra fondo con roles fijos': 0,
+      'Cruzado hasta la cuarta bola': 0,
+      'Rey de la red': { 3: { b: [[7.6, 17.6, .7], [2, 8.6, 0, 1.7]] } },
+      'Tres vidas': { 3: { fin: 1, b: [[7.7, 17.7, .7], [4.4, 4.6, 0, .85], [3.9, 2.4, .5]] } },
+      'Saque y resto con volea doble': 0,
+      'Volea a derecha y revés alternativamente': { 1: { b: [[5.3, 8.4, 1.3], [7.2, 16, 0, .8], [7.6, 17.6, .7]] }, 3: { b: [[5.3, 8.4, 1.3], [2.8, 16, 0, .8], [2.5, 17.6, .7]] } },
+      'Volea a fondo, una bola a cada': 0
+    };
+    var _fiVivaC = {};
+    function _fiViva(k) {
+      if (!FI_ESC[k] || FI_VIVAS[k] == null) return null; if (_fiVivaC[k]) return _fiVivaC[k];
+      var o = FI_VIVAS[k] || {}, e = Object.assign({}, FI_ESC[k], o.eco ? { eco: o.eco } : {}); e.s = e.s.map(function(x, i){ return o[i] ? Object.assign({}, x, o[i]) : x; });
+      return (_fiVivaC[k] = e);
+    }
     // ══ LA FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══════════════
     // La ficha ordena lo que ya trae cada nota: dibujo, datos, cómo se hace,
     // dificultad, en qué fijarte y errores. «Dar la clase» lleva la sesión a
@@ -30110,17 +30468,21 @@
     function _fiMontar(caja, ctl, esc) {
       if (_fiA) _fiA.on = false; _fiA = null;
       caja = document.getElementById(caja); ctl = document.getElementById(ctl); if (!caja || !ctl || !esc) return;
-      var firma = '';
-      _fiA = new _fiPista.Escena(caja, esc, function(s){
+      // Con «Reducir movimiento» en el móvil no arranca sola: se pide con un botón encima del dibujo
+      var firma = '', vv = _fiViva(Object.keys(FI_ESC).filter(function(k){ return FI_ESC[k] === esc; })[0]), espera = !_fiToca && matchMedia('(prefers-reduced-motion:reduce)').matches;
+      _fiA = new (vv ? _fiVivo : _fiPista).Escena(caja, vv || esc, function(s){
         var f = s.i + '|' + s.on + '|' + s.vista; if (f === firma) return; firma = f;
         ctl.innerHTML = '<p class="fi-paso">' + _gEsc(esc.s[s.i].t) + '</p><div class="fi-ctl"><button type="button" class="fi-r" onclick="fiPlay()" aria-label="' + (s.on ? 'Parar' : 'Reproducir') + '">' + _fiI(s.on ? 'pausa' : 'play') + '</button><div class="fi-pts">' +
           esc.s.map(function(x, i){ return '<button type="button" onclick="fiPaso(' + i + ')" aria-label="Paso ' + (i + 1) + '"' + (i === s.i ? ' aria-current="step"' : '') + '><i></i></button>'; }).join('') + '</div><button type="button" class="fi-lk" onclick="fiGirar()">' + _fiI('giro') + (s.vista === 'arriba' ? 'Desde la grada' : 'Desde arriba') + '</button></div>';
-      });
+      }, { quieta: espera });
+      if (espera) caja.insertAdjacentHTML('beforeend', '<button type="button" class="fi-tapa" onclick="fiPlay()"><span>' + _fiI('play') + '</span>Pulsa para verlo en movimiento</button>');
     }
-    function fiPlay() { if (_fiA) { if (_fiA.on) _fiA.pausa(); else _fiA.play(); } }
-    function fiGirar() { if (_fiA) _fiA.girar(); }
+    var _fiToca = false;
+    function _fiDestapa() { _fiToca = true; if (_fiA) _fiA.quieto = false; var t = document.querySelectorAll('.fi-tapa'); for (var i = 0; i < t.length; i++) t[i].remove(); }
+    function fiPlay() { _fiDestapa(); if (_fiA) { if (_fiA.on) _fiA.pausa(); else _fiA.play(); } }
+    function fiGirar() { if (!_fiA) return; var t = _fiA.caja.querySelector('.fi-tapa'); _fiA.girar(); if (t) _fiA.caja.appendChild(t); }
     function fiPaso(i) {
-      var s = _fiA, u = 0; if (!s) return; s.on = false; s.ir(i, 1);
+      var s = _fiA, u = 0; if (!s) return; _fiDestapa(); if (s.paso) { s.paso(i); return; } s.on = false; s.ir(i, 1);
       var f = function(h){ if (s !== _fiA || s.on || s.i !== i) return; if (u) s.t += Math.min(60, h - u); u = h; s.pinta(); if (s.t < s.dur(i)) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     }
