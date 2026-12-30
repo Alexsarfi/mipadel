@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.453.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.454.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,23 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.454.0 — LA FICHA Y «DAR LA CLASE» (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · Ficha del ejercicio ordenada para usarla en pista: dibujo, minutos y
+      jugadores, cómo se hace, más fácil / más difícil, en qué fijarse y
+      errores. Lo demás de la nota, el código y la valoración van plegados.
+    · Esquemas animados (FI_ESC) por nombre de ejercicio, desde la grada o
+      desde arriba. Si se cambia el nombre en Obsidian, se pierde el suyo.
+    · «Dar la clase» en la sesión y «Llevar a pista» en la ficha: reloj,
+      dificultad, marcador, errores y siguiente ejercicio. La clase en marcha
+      vive en este dispositivo (padel-pista, 4 h) y se retoma desde Inicio.
+      Lo que se apunta al terminar entra como mejora de cada ejercicio.
+    · Contenidos: la tarjeta abre directamente el contenido, con los otros
+      dos al lado. Pestañas Sesiones, Ejercicios, Vídeos y Claves; los
+      ejercicios, agrupados por tipo y con filtro de jugadores.
+      Se retira la pantalla intermedia (pantalla-tarjeta).
+    · Al volver a la lista se queda donde estabas. La barra inferior NO cambia.
 
   v0.453.0 — CONTENIDOS: Inicio se abre por lo que quieres trabajar (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas no cambia.
@@ -9086,10 +9103,14 @@
     .cn-q input::-webkit-search-cancel-button { display:none; }
     .cn-q button { width:44px; height:44px; border:0; background:none; color:var(--t2); font-size:18px; }
     .cn-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .cn-card { position:relative; height:164px; border:0; border-radius:12px; padding:14px; overflow:hidden; color:#fff; background:var(--c); text-align:left; display:flex; flex-direction:column; justify-content:flex-end; }
-    .cn-card svg { position:absolute; height:76px; right:12px; top:12px; }
+    .cn-card { position:relative; height:192px; border:0; border-radius:14px; padding:0 14px 13px; overflow:hidden; color:#fff; background:var(--c); text-align:left; display:flex; flex-direction:column; justify-content:flex-end; }
+    .cn-card svg { position:absolute; left:0; top:-6px; width:100%; height:146px; }
+    .cn-card::after { content:""; position:absolute; left:0; right:0; bottom:0; height:88px; background:linear-gradient(#0000,var(--c) 38%); }
+    .cn-card b, .cn-card small { position:relative; z-index:1; }
     .cn-card b { font:700 min(23px,5.4vw)/1.05 'Barlow Condensed',sans-serif; letter-spacing:-.2px; white-space:nowrap; }
-    .cn-card small { font-size:14px; font-weight:500; line-height:1.2; margin-top:4px; }
+    .cn-card small { font-size:14px; font-weight:500; line-height:1.2; margin-top:3px; }
+    .cn-viva { width:100%; display:flex; align-items:center; gap:12px; border:0; border-radius:14px; background:var(--t); color:#fff; padding:12px 14px; margin-bottom:12px; text-align:left; }
+    .cn-viva .fi-i { color:var(--li); } .cn-viva b { display:block; font:700 22px/1.05 'Barlow Condensed',sans-serif; } .cn-viva small { font-size:15px; }
     .cn-card:active, .cn-eq:active, .cn-row:active, .cn-vid:active { filter:brightness(.94); }
     .cn-eq { width:100%; min-height:60px; margin-top:12px; border:0; border-radius:12px; background:var(--li); color:var(--t); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; text-align:left; }
     .cn-eq b { display:block; font:700 23px/1 'Barlow Condensed',sans-serif; }
@@ -9099,6 +9120,7 @@
     .cn-link { min-height:44px; border:0; background:none; color:var(--az); font-size:16px; font-weight:600; padding:6px 0; text-align:left; }
     /* Cabeceras de color */
     .cn-cab { background:var(--c); color:#fff; padding:calc(18px + env(safe-area-inset-top)) 0 18px; }
+    .cn-cab { position:relative; overflow:hidden; } .cn-cab > div { position:relative; z-index:1; }
     .cn-cab > div { max-width:860px; margin:0 auto; padding:0 18px; }
     .cn-cab h1 { font-size:clamp(42px,12.5vw,52px); line-height:.98; letter-spacing:-.3px; }
     .cn-cab p { font-size:18px; font-weight:500; margin-top:4px; }
@@ -9114,30 +9136,79 @@
     .cn .cn-c > h2:first-child { margin-top:4px; }
     .cn h2 button { border:0; background:var(--bg2); color:var(--t); border-radius:8px; min-height:44px; padding:0 14px; font:600 16px 'Barlow',sans-serif; }
     .cn-key { display:block; width:100%; text-align:left; border:0; background:#eef4fc; color:var(--t); border-radius:10px; padding:13px 14px; margin-bottom:8px; font-size:17px; font-weight:600; line-height:1.2; }
-    .cn-vids { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; margin:0 -18px; padding:0 18px 4px; scrollbar-width:none; }
-    .cn-vids::-webkit-scrollbar { display:none; }
-    .cn-vid { flex:0 0 168px; min-height:98px; scroll-snap-align:start; scroll-margin-left:18px; border:0; border-radius:10px; background:var(--t); color:#fff; padding:12px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
-    .cn-vid svg { width:22px; height:22px; color:var(--li); }
-    .cn-vid b { font-size:15.5px; font-weight:600; line-height:1.15; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-    .cn-row { width:100%; display:flex; align-items:center; gap:12px; min-height:64px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:7px 0; }
-    .cn-row > svg { height:50px; flex:none; }
-    .cn-row span { min-width:0; }
-    .cn-row b { display:block; font-size:17px; font-weight:600; line-height:1.18; }
-    .cn-row small { display:block; font-size:14.5px; color:var(--t2); margin-top:2px; line-height:1.25; }
+    .cn-vids { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+    .cn-vid { min-height:112px; border:0; border-radius:12px; background:var(--t); color:#fff; padding:12px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+    .cn-vid svg { width:24px; height:24px; color:var(--li); }
+    .cn-vid b { font-size:16px; font-weight:600; line-height:1.18; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .cn-row { width:100%; display:flex; align-items:center; gap:13px; min-height:64px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:9px 0; }
+    .cn-row span:last-child { min-width:0; }
+    .cn-row b, .cn-ses b { display:block; font-size:17px; font-weight:600; line-height:1.22; }
+    .cn-row small, .cn-ses small { display:block; font-size:15px; color:var(--t2); margin-top:3px; line-height:1.3; font-weight:500; }
+    .cn-row em { font-style:normal; font-size:14px; font-weight:600; color:var(--az); }
+    .cn-ses { display:block; width:100%; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:14px 0; }
+    .cn-ses b { font-size:18px; margin-bottom:9px; } .cn-ses small { margin-top:7px; }
+    .cn-tabs { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--ln); padding-top:env(safe-area-inset-top); }
+    .cn-tabs > div { max-width:860px; margin:0 auto; padding:0 18px; display:flex; justify-content:space-between; gap:4px; }
+    .cn-tabs button { min-height:54px; border:0; border-bottom:4px solid #0000; background:none; color:var(--t2); font-size:16px; font-weight:600; padding:4px 0 0; white-space:nowrap; }
+    .cn-tabs em { font-style:normal; font-size:14px; font-weight:500; margin-left:4px; } .cn-tabs [aria-selected=true] { color:var(--t); border-color:var(--az); }
+    .cn-chips, .cn-herm { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -18px 12px; padding:3px 18px; } .cn-chips::-webkit-scrollbar, .cn-herm::-webkit-scrollbar { display:none; }
+    .cn-chips button { flex:none; min-height:44px; padding:0 15px; border:0; border-radius:22px; background:var(--bg2); color:var(--t); font-size:16px; font-weight:600; } .cn-chips [aria-pressed=true] { background:var(--t); color:#fff; }
+    .cn-herm { margin:12px -18px 0; } .cn-herm button { flex:none; min-height:44px; border:0; border-radius:10px; background:var(--c2); color:#fff; font-size:16px; font-weight:600; padding:0 16px; } .cn-herm [aria-current] { background:var(--li); color:var(--t); }
+    .cn-dib { position:absolute; right:-34px; top:calc(4px + env(safe-area-inset-top)); width:250px; } .cn-dib svg { display:block; width:100%; }
+    .cn-gr { width:100%; display:flex; align-items:center; gap:11px; min-height:62px; border:0; background:none; color:var(--t); text-align:left; padding:0; } .cn-gr > i { width:12px; height:34px; border-radius:4px; background:var(--k); flex:none; } .cn-gr > span { flex:1; min-width:0; }
+    .cn-gr b { display:block; font:700 23px/1.1 'Barlow Condensed',sans-serif; } .cn-gr small { font-size:14px; font-weight:500; color:var(--t2); } .cn-gr em { font:700 22px 'Barlow Condensed',sans-serif; }
+    .cn-add { width:100%; margin-bottom:12px; }
     .cn-vac { font-size:16px; line-height:1.4; color:var(--t2); padding:4px 0; }
-    .cn-ind { display:flex; align-items:center; gap:10px; min-height:44px; font-size:16px; font-weight:600; cursor:pointer; margin-bottom:6px; }
-    .cn-ind input { width:22px; height:22px; accent-color:var(--az); }
-    .cn-big { width:100%; display:flex; align-items:center; gap:16px; min-height:96px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:12px 0; }
-    .cn-big > svg { height:72px; flex:none; }
-    .cn-big b { display:block; font:700 30px/1 'Barlow Condensed',sans-serif; }
-    .cn-big small { display:block; font-size:16px; color:var(--t2); margin-top:5px; line-height:1.3; }
     .cn-game { width:100%; display:block; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:15px 0; }
     .cn-game .cn-ps { float:right; margin-left:10px; }
     .cn-game b { display:block; font:700 28px/1 'Barlow Condensed',sans-serif; }
     .cn-game p { font-size:16.5px; line-height:1.3; margin:6px 0; }
     .cn-game small { font-size:15px; font-weight:600; color:var(--az); }
     .cn-reglas { padding-left:20px; margin:0; } .cn-reglas li { margin-bottom:8px; line-height:1.45; }
-    @media (min-width:700px) { .cn-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } #pantalla-inicio.cn #cn-h1 { margin-top:8px; } .cn-card b { font-size:25px; } .cn-vid { flex-basis:200px; } }
+    @media (min-width:700px) { .cn-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } #pantalla-inicio.cn #cn-h1 { margin-top:8px; } .cn-card { height:220px; } .cn-card svg { height:176px; } .cn-card b { font-size:25px; } .cn-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; } .cn-tabs > div { justify-content:flex-start; gap:30px; } .cn-dib { right:max(18px,calc(50vw - 430px)); top:-8px; width:300px; } }
+    /* ══ FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══ */
+    .t-cal{--k:#f0a020}.t-sim{--k:#2f86ee}.t-com{--k:#0d9a86}.t-tac{--k:#7a5bd0}.t-jue{--k:#e0502f}.t-equ{--k:#10212b}.t-otr{--k:#8a9aa3}
+    .fi-i { width:24px; height:24px; flex:none; display:block; }
+    .fi-mini { flex:none; width:40px; height:69px; border-radius:5px; overflow:hidden; background:#2f86ee; display:block; } .fi-mini svg { width:100%; height:100%; display:block; }
+    .fi-tira { display:flex; gap:2px; height:10px; border-radius:5px; overflow:hidden; } .fi-tira i { background:var(--k); min-width:3px; }
+    .cn .fi-bt { width:100%; min-height:50px; border:0; border-radius:12px; padding:8px 14px; background:var(--bg2); color:var(--t); font:600 17px/1.15 'Barlow',sans-serif; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; text-align:center; } .cn .fi-bt.li { background:var(--li); } .fi-bt:disabled { opacity:.4; }
+    .cn .fi-lk { min-height:44px; border:0; background:none; color:var(--az); font:600 15px 'Barlow',sans-serif; display:flex; align-items:center; gap:6px; padding:0; } .fi-lk .fi-i { width:20px; }
+    .fi-nt { font-size:15px; line-height:1.35; color:var(--t2); margin:8px 0 12px; }
+    .pantalla.fi .cabecera { background:var(--c); border:0; box-shadow:none; padding:calc(14px + env(safe-area-inset-top)) max(18px,calc(50vw - 530px)) 18px; display:flex; flex-direction:column; align-items:flex-start; }
+    .pantalla.fi .cabecera::before, .pantalla.fi .cabecera::after { display:none; }
+    .pantalla.fi .btn-volver { float:none; background:none; padding:0; margin:0; min-height:44px; color:#fff; font:600 17px 'Barlow',sans-serif; }
+    .pantalla.fi .cab-titulo { order:3; font:700 clamp(34px,9.4vw,46px)/1.03 'Barlow Condensed',sans-serif; letter-spacing:-.3px; text-wrap:balance; } .pantalla.fi .cab-sub { order:2; font:500 16px 'Barlow',sans-serif; color:#fff; opacity:.95; margin:2px 0 3px; }
+    #pantalla-detalle-ejercicio.fi .contenido { max-width:1096px; padding:18px 18px calc(190px + env(safe-area-inset-bottom)); }
+    #pantalla-detalle-sesion.fi .cab-titulo { order:2; } #pantalla-detalle-sesion.fi .cab-sub { order:3; margin:8px 0 0; max-width:60ch; line-height:1.35; } #pantalla-detalle-sesion.fi .fi-ses { padding:0; margin-bottom:18px; } #pantalla-detalle-sesion.fi .contenido { padding-top:20px; }
+    .fi-esc { background:#0b3a78; border-radius:14px; overflow:hidden; } .fi-esc svg { display:block; width:100%; height:auto; }
+    .fi-paso { min-height:3.9em; margin:12px 0 4px; font-size:18px; font-weight:600; line-height:1.3; }
+    .fi-ctl { display:flex; align-items:center; gap:6px; margin-bottom:12px; } .cn .fi-r { width:46px; height:46px; flex:none; border:0; border-radius:50%; display:grid; place-items:center; background:var(--t); color:#fff; font:700 17px 'Barlow',sans-serif; padding:0; } .cn .fi-r.cl { background:var(--bg2); color:var(--t); } .cn .fi-r.gr { width:68px; height:68px; background:var(--li); color:var(--t); } .fi-r.gr .fi-i { width:34px; height:34px; }
+    .fi-pts { flex:1; display:flex; min-width:0; } .fi-pts button { flex:1; max-width:44px; min-width:0; height:44px; border:0; background:none; display:grid; place-items:center; padding:0; } .fi-pts i { width:12px; height:12px; border-radius:50%; background:#c3ced4; } .fi-pts [aria-current] i { background:var(--az); width:16px; height:16px; }
+    .fi-datos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:solid var(--ln); border-width:1px 0; padding:10px 0; margin-top:6px; } .fi-datos b { display:block; font:700 32px/1 'Barlow Condensed',sans-serif; } .fi-datos span { font-size:15px; color:var(--t2); }
+    .fi-rep { margin:12px 0 0; font-size:17px; font-weight:600; line-height:1.35; }
+    .fi-md { font-size:17px; font-weight:500; line-height:1.45; } .cn .fi-md h2 { font-size:26px; margin:26px 0 10px; display:block; min-height:0; } .fi-md > h2:first-child { margin-top:6px; }
+    .fi-md h4 { font-size:17px; font-weight:700; margin:16px 0 8px; } .fi-md p { margin:0 0 10px; max-width:66ch; } .fi-md b { font-weight:700; } .fi-md a { color:var(--az); }
+    .fi-md ol, .fi-md ul { margin:0 0 12px; padding:0; list-style:none; } .fi-md li { position:relative; padding-left:34px; margin-bottom:11px; max-width:66ch; }
+    .fi-md ol > li::before { content:attr(data-n); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--az); color:#fff; font-size:14px; font-weight:700; display:grid; place-items:center; line-height:1; } .fi-md ul > li::before { content:""; position:absolute; left:8px; top:.55em; width:8px; height:8px; border-radius:50%; background:var(--az); } .fi-md .mal + ul > li::before { background:#c93a1e; }
+    .fi-caja, .fi-nota { background:#eaf3ff; border-radius:12px; padding:13px 15px; margin:12px 0; } .fi-caja > :last-child, .fi-nota > :last-child { margin-bottom:0; } .fi-caja small, .fi-nota small { font-size:15px; font-weight:600; color:var(--t2); } .fi-nota { background:var(--bg2); }
+    .fi-dif { display:grid; gap:10px; } .fi-dif > div { background:#e6f5ee; border-radius:12px; padding:13px 15px; } .fi-dif > .d { background:#fdece6; } .fi-dif p { margin:3px 0 0; }
+    .fi-mas { border-bottom:1px solid var(--ln); } .fi-mas summary { min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600; font-size:18px; line-height:1.25; cursor:pointer; list-style:none; } .fi-mas summary::-webkit-details-marker { display:none; } .fi-mas summary::after { content:"+"; font-size:28px; color:var(--az); } .fi-mas[open] summary::after { content:"–"; } .fi-mas > div { padding-bottom:12px; } .fi-viejo { display:grid; gap:14px; }
+    .cn .fi-fila { width:100%; min-height:54px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); font:600 17px/1.25 'Barlow',sans-serif; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; }
+    .fi-tb { overflow-x:auto; } .fi-tb table { border-collapse:collapse; font-size:15px; } .fi-tb td { border-bottom:1px solid var(--ln); padding:8px 12px 8px 0; vertical-align:top; min-width:90px; }
+    .fi-pie { position:fixed; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:30; background:#fff; border-top:1px solid var(--ln); padding:10px 18px 18px; } .fi-pie > div { display:flex; gap:10px; max-width:1060px; margin:0 auto; } .fi-pie .fi-bt { margin:0; flex:1; }
+    .fi-ses { border-radius:16px; padding:16px; margin-bottom:6px; } .fi-ses .fi-tira { height:16px; } .fi-crono { display:flex; align-items:flex-end; gap:12px; margin-bottom:12px; } .fi-crono b { font:700 54px/.86 'Barlow Condensed',sans-serif; } .fi-crono span { font-size:15px; line-height:1.3; color:var(--t2); }
+    .fi-ley { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:5px 14px; font-size:15px; } .fi-ley li { display:flex; align-items:center; gap:6px; } .fi-ley i { width:12px; height:12px; border-radius:3px; background:var(--k); } .fi-llevar { font-size:16px; margin:12px 0 0; }
+    /* En pista: grande y con contraste, para leerlo al sol */
+    body.fp-on { overflow:hidden; } .fp { position:fixed; inset:0; z-index:10030; display:flex; flex-direction:column; }
+    .fp-h { display:flex; align-items:center; gap:12px; padding:calc(8px + env(safe-area-inset-top)) 16px 8px 14px; font-size:15px; font-weight:600; } .fp-seg { flex:1; display:flex; gap:4px; height:10px; } .fp-seg i { background:var(--ln); border-radius:5px; } .fp-seg .h { background:var(--t); } .fp-seg .a { background:var(--az); }
+    .fp-c { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 18px 30px; } .fp-c > div { max-width:1060px; margin:0 auto; } .fp h1 { font-size:clamp(32px,8.6vw,46px); line-height:1.04; } .fp .fi-md { font-size:19px; } .fp .fi-rep { font-size:19px; margin:0 0 12px; }
+    .fp-reloj { display:flex; align-items:center; gap:12px; margin:8px 0; } .fp-reloj b { flex:1; font:700 min(84px,21vw)/.95 'Barlow Condensed',sans-serif; font-variant-numeric:tabular-nums; } .fp-reloj .fin { color:#c93a1e; } .fp-reloj .cl { width:56px !important; height:56px !important; }
+    .fp-dif { display:flex; gap:8px; margin:12px 0; } .fp-dif button { flex:1; min-height:48px; border:0; border-radius:24px; background:var(--bg2); color:var(--t); font-size:16px; font-weight:600; padding:0 4px; } .fp-dif [aria-pressed=true] { background:var(--t); color:#fff; }
+    .fp-marc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; } .fp-marc > button:not(.fi-lk) { border:0; border-radius:14px; padding:12px; background:var(--t); color:#fff; font-size:17px; font-weight:600; text-align:center; } .fp-marc button + button:not(.fi-lk) { background:var(--az); } .fp-marc b { display:block; font:700 62px/1 'Barlow Condensed',sans-serif; } .cn .fp-marc .fi-lk { grid-column:1/-1; justify-content:center; }
+    .fp textarea { width:100%; border:0; border-radius:12px; background:var(--bg2); color:var(--t); font:500 17px/1.4 'Barlow',sans-serif; padding:12px 14px; resize:vertical; } .fp-fin label { display:block; font-size:17px; font-weight:600; line-height:1.25; margin:16px 0 6px; } .fp-fin { max-width:640px !important; }
+    .fp-p { border-top:1px solid var(--ln); padding:10px 18px calc(12px + env(safe-area-inset-bottom)); } .fp-p > div { display:flex; gap:10px; max-width:1060px; margin:0 auto; } .fp-p .fi-bt { margin:0; width:auto; min-height:62px; } .cn .fp-p .li { flex:1; justify-content:space-between; text-align:left; } .fp-p span { min-width:0; } .fp-p small { display:block; font-size:14px; font-weight:500; margin-top:2px; }
+    @media (min-width:900px) { .fi-dos { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:40px; align-items:start; } .fi-dos > div:first-child { position:sticky; top:18px; } .fp .fi-dos > div:first-child { top:0; } .fi-dif { grid-template-columns:1fr 1fr; } .fi-pie > div { justify-content:flex-end; } .fi-pie .fi-bt { flex:0 1 240px; } .fi-ses .fi-bt { width:260px; } }
+    @media (max-width:374px) { .cn-tabs em { display:none; } }
     .vid-add { width:100%; margin:0 0 10px; }
     /* v0.434 — Vídeos al estilo de Avanzado */
     .cabecera > .vid-cab-add { float:right; clear:right; position:relative; z-index:5; margin:0 -6px 6px 12px; padding:5px 12px;
@@ -11777,7 +11848,6 @@
   </div>
 
   <!-- ══ CONTENIDOS (solo nivel 3) ═══════════════ -->
-  <div id="pantalla-tarjeta" class="pantalla cn"></div>
   <div id="pantalla-contenido" class="pantalla cn"></div>
   <div id="pantalla-equipo" class="pantalla cn"></div>
 
@@ -12922,7 +12992,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.453.0';
+    var APP_VERSION = '0.454.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13544,8 +13614,7 @@
       'pantalla-categorias':     function(){ mostrarCategorias(); },
       'pantalla-ejercicios':     function(){ mostrarEjercicios(); },
       'pantalla-actas':          function(){ mostrarActas(); },
-      'pantalla-tarjeta':        function(){ mostrarTarjeta(); },   // v0.453
-      'pantalla-contenido':      function(){ mostrarContenido(); },
+      'pantalla-contenido':      function(){ mostrarContenido(); },   // v0.453
       'pantalla-equipo':         function(){ mostrarEquipo(); }
     };
     function _pantallaActivaId() {
@@ -28673,7 +28742,7 @@
 
     // ── Barra de navegación inferior (rediseño) ──
     var NAV_GROUPS = {
-      inicio:     ['pantalla-inicio','pantalla-tarjeta','pantalla-contenido','pantalla-equipo'],
+      inicio:     ['pantalla-inicio','pantalla-contenido','pantalla-equipo'],
       asistencia: ['pantalla-asistencia','pantalla-asistencia-config','pantalla-asistencia-nueva-clase',
                    'pantalla-asistencia-lista','pantalla-asistencia-resumen','pantalla-asistencia-alumno'],
       plan:       ['pantalla-planificacion','pantalla-plan-sesiones','pantalla-nueva-sesion'],
@@ -29043,8 +29112,8 @@
 
     var _navOrdenActual = null;
     // ══ CONTENIDOS — la app se abre por lo que quieres trabajar (nivel 3) ══
-    // Seis tarjetas fijas → contenido → siempre Claves, Vídeos, Ejercicios y
-    // Sesiones, con el nivel como filtro. No guarda ni mueve nada: coloca lo
+    // Seis tarjetas fijas → contenido (y sus hermanos en la misma cabecera) →
+    // siempre Sesiones, Ejercicios, Vídeos y Claves, con el nivel como filtro. No guarda ni mueve nada: coloca lo
     // que ya hay leyendo el golpe y la situación de cada ficha, así que lo
     // nuevo que llegue de Obsidian se coloca solo.
     var CN_CARDS = [
@@ -29065,7 +29134,8 @@
       decisiones:{ l:'Decisiones', gt:[], v:'tactica' }, roles:{ l:'Roles', gt:[], v:'tactica' }, mental:{ l:'Mental', gt:[], v:'tactica' }
     };
     var CN_CORTE = 8;
-    var _cn = { card:'dominar', cont:'bandeja', nivel:'avanzado', ind:false, q:'', mas:{}, eq:{ jug:'', pis:'', niv:'' } };
+    var CN_PORT = { por3:'remate', por4:'remate', decisiones:'juego', roles:'juego', mental:'nada' };   // dibujo de la cabecera
+    var _cn = { card:'dominar', cont:'bandeja', nivel:'', sec:'', jug:'', ab:{}, y:0, q:'', mas:{}, eq:{ jug:'', pis:'', niv:'' } };
     var _cnCache = null, _cnVidUid = null;
     function _cnOn() { return _vidPermitido(); }
     function _cnCardDe(cont) { return CN_CARDS.filter(function(c){ return c.c.indexOf(cont) >= 0; })[0]; }
@@ -29153,7 +29223,7 @@
       leerEjercicios().slice().sort(_ejOrdenGolpe).forEach(function(ej){
         var p = ejFaceta(ej, 'parte'), f = String(ejFaceta(ej, 'formato') || '').toLowerCase().trim(), nv = _cnNivelEj(ej), t = String(ejFaceta(ej, 'tipo') || ej.tipoEj || '');
         add({ tipo:'ejercicio', t:ej.nombre || 'Ejercicio', sub:j([p === 'carro' ? 'Carro' : p === 'area' ? 'Área' : '', CN_JUG[f]]) || t, claves:[t, ejFaceta(ej, 'situacion'), ejFaceta(ej, 'intencion'), niv(nv), CN_JUG[f]].join(' '),
-              texto:(ej.descripcion || '') + ' ' + (ej.contenido || ''), c:_cnEjCont(ej), nivel:nv, ind:/^1\+[am]$/.test(f), vid:_ejConVideo(ej), fn:'recEjAbrir(' + Number(ej.id) + ')' });
+              texto:(ej.descripcion || '') + ' ' + (ej.contenido || ''), c:_cnEjCont(ej), nivel:nv, ej:ej, vid:_ejConVideo(ej), fn:'cnEj(' + Number(ej.id) + ')' });
       });
       var mapEj = _ejsById();
       leerClases().forEach(function(c){
@@ -29162,41 +29232,27 @@
         // Individual es una etiqueta: el nivel lo dicen sus ejercicios
         if (ind) nv = nivelDeSesion({ ejercicioIds:c.ejercicioIds }, mapEj);
         add({ tipo:'sesion', t:nom, sub:j([ind ? 'Individual' : '', n + (n === 1 ? ' ejercicio' : ' ejercicios')]), claves:[ind ? 'individual' : '', niv(nv), c.golpes, c.bloque].join(' '),
-              texto:c.objetivo, c:eq ? ['equipo'] : _cnSesCont(c, nom), nivel:eq ? '' : nv, ind:ind, fn:'verSesion(' + Number(c.id) + ',\'planif\')' });
+              texto:c.objetivo, c:eq ? ['equipo'] : _cnSesCont(c, nom), nivel:eq ? '' : nv, ses:c, fn:'cnSes(' + Number(c.id) + ')' });
       });
       return (_cnCache = out);
     }
 
     // ── Dibujos ─────────────────────────────────────────────────────────
-    var _CN_LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg>';
-    var _CN_ATRAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var _CN_LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>';
+    var _CN_ATRAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
     var _CN_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
-    function _cnPista(k) {
-      var z = function(y, h, w){ return '<rect x="7" y="' + y + '" width="' + (w || 86) + '" height="' + h + '" fill="#0b3f86" opacity=".6"/>'; };
-      var p = function(x, y, rival){ return '<circle cx="' + x + '" cy="' + y + '" r="6.500" fill="' + (rival ? '#10212b' : '#fff') + '" stroke="#10212b" stroke-width="1.600"/>'; };
-      // flecha con la punta dibujada (sin ids repetidos en la página)
-      var f = function(x1, y1, x2, y2){
-        var a = Math.atan2(y2 - y1, x2 - x1), q = function(d){ return (x2 + 9 * Math.cos(a + d)).toFixed(1) + ' ' + (y2 + 9 * Math.sin(a + d)).toFixed(1); };
-        return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="#dff24a" stroke-width="3"/><path d="M' + q(0) + 'L' + q(2.2) + 'L' + q(-2.2) + 'z" fill="#dff24a"/>';
-      };
-      var red = '<path d="M2 70H98" stroke="#fff" stroke-width="4"/>';
-      var d = {
-        defensa: z(108, 25) + red + p(28, 121) + p(72, 121) + f(66, 111, 36, 28),
-        ganar: z(74, 58) + red + p(28, 120) + p(72, 120) + f(28, 110, 28, 94) + f(72, 110, 72, 94),
-        dominar: z(73, 24) + red + p(28, 84) + p(72, 84) + f(70, 75, 37, 26),
-        definir: z(7, 60) + red + p(24, 24, 1) + p(74, 30, 1) + p(38, 86) + f(40, 77, 49, 22),
-        saque: z(33, 35, 42) + red + p(74, 115) + p(28, 86) + f(70, 106, 36, 54),
-        estrategia: red + '<path d="M38 92H62" stroke="#dff24a" stroke-width="3" stroke-dasharray="5 4"/>' + p(30, 92) + p(70, 92) + p(30, 40, 1) + p(70, 24, 1)
-      }[k] || red;
-      return '<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="4" y="4" width="92" height="132" rx="3" fill="#2f86ee" stroke="#bfe0ff" stroke-width="3"/><g stroke="#fff" stroke-width="1.600"><path d="M6 32H94M6 108H94M50 32V108"/></g>' + d + '</svg>';
-    }
     function _cnPistas(n) { return '<span class="cn-ps" aria-hidden="true">' + new Array(n + 1).join('<i></i>') + '</span>'; }
-    function _cnCab(card, atras, fn, titulo, extra) {
-      return '<div class="cn-cab c-' + card + '"><div><button type="button" class="cn-bk" onclick="' + fn + '">' + _CN_ATRAS + _gEsc(atras) + '</button><h1>' + _gEsc(titulo) + '</h1>' + (extra || '') + '</div></div>';
+    function _cnCab(card, atras, fn, titulo, extra, dib, sobre) {
+      return '<div class="cn-cab c-' + card + '">' + (dib ? '<span class="cn-dib">' + dib + '</span>' : '') + '<div><button type="button" class="cn-bk" onclick="' + fn + '">' + _CN_ATRAS + _gEsc(atras) + '</button>' + (sobre ? '<p>' + _gEsc(sobre) + '</p>' : '') + '<h1>' + _gEsc(titulo) + '</h1>' + (extra || '') + '</div></div>';
     }
     function _cnFila(x) {
-      var k = x.c.filter(function(c){ return CN_CONT[c]; })[0], card = _cn._cardFila || (k ? _cnCardDe(k).k : 'equipo');
-      return '<button type="button" class="cn-row" onclick="' + x.fn + '">' + _cnPista(card) + '<span><b>' + _gEsc(x.t) + '</b><small>' + _gEsc(x.sub) + (x.vid ? ' · con vídeo' : '') + '</small></span></button>';
+      if (x.ses) {
+        var m = _ejsById(), l = (x.ses.ejercicioIds || []).map(function(i){ return m[i]; }).filter(Boolean), t = l.reduce(function(s, e){ return s + (_sesMin(e) || 10); }, 0), n = _vidMeta(VID_NIVELES, x.nivel);
+        return '<button type="button" class="cn-ses" onclick="' + x.fn + '"><b>' + _gEsc(x.t) + '</b>' + _fiTira(l) + '<small>' + [t + ' min', x.sub, n ? n.l : ''].filter(Boolean).map(_gEsc).join(' · ') + '</small></button>';
+      }
+      var ej = x.ej, sub = ej ? [_sesMin(ej) ? _sesMin(ej) + ' min' : '', _fiJugTxt(ej), _fiNivel(ej)].filter(Boolean).join(' · ') : x.sub;
+      var mas = ej ? [_fiEsc(ej) ? 'Esquema animado' : '', x.vid ? 'Vídeo' : ''].filter(Boolean).join(' y ').replace(' y V', ' y v') : '';
+      return '<button type="button" class="cn-row" onclick="' + x.fn + '">' + (ej ? _fiMini(_fiDibujo(ej)) : '') + '<span><b>' + _gEsc(x.t) + '</b><small>' + _gEsc(sub) + '</small>' + (mas ? '<em>' + mas + '</em>' : '') + '</span></button>';
     }
     function _cnLista(clave, l) {
       var todos = _cn.mas[clave] || l.length <= CN_CORTE + 2;
@@ -29226,14 +29282,15 @@
       var q = _cn.q.trim(), h = '';
       document.getElementById('cn-borrar').hidden = !q;
       if (!q) {
-        h = '<div class="cn-cards">' + CN_CARDS.map(function(c){
-          return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnTarjeta(\'' + c.k + '\')">' + _cnPista(c.k) + '<b>' + c.l + '</b><small>' + c.d + '</small></button>';
+        var viva = _fpLeer();
+        h = (viva ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(viva.nom) + '</small></span></button>' : '') + '<div class="cn-cards">' + CN_CARDS.map(function(c){
+          return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnAbrir(\'' + c.c[0] + '\')">' + _fiPista.fija(FI_PORT[c.k], 230, 190, { m:2 }) + '<b>' + c.l + '</b><small>' + c.d + '</small></button>';
         }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button>';
         var sueltos = _cnItems().filter(function(x){ return !x.c.length; });
         if (sueltos.length) h += '<button type="button" class="cn-link" onclick="cnSueltos()">Sin colocar: ' + sueltos.length + '</button>';
       } else {
         var r = _cnBuscar(q);
-        h = r.length ? [['clave', 'Claves técnicas'], ['video', 'Vídeos'], ['ejercicio', 'Ejercicios'], ['sesion', 'Sesiones']].map(function(t){
+        h = r.length ? [['sesion', 'Sesiones'], ['ejercicio', 'Ejercicios'], ['video', 'Vídeos'], ['clave', 'Claves técnicas']].map(function(t){
           var l = r.filter(function(x){ return x.tipo === t[0]; });
           return l.length ? '<h2>' + t[1] + '</h2>' + (t[0] === 'video' ? _cnVids(l) : _cnLista('q-' + t[0], l)) : '';
         }).join('') : '<p class="cn-vac">No hay nada con «' + _gEsc(q) + '». Prueba con menos palabras.</p>';
@@ -29263,45 +29320,50 @@
     }
     function cnSueltos() {
       var l = _cnItems().filter(function(x){ return !x.c.length; });
-      _vidOv(_vpModalHTML('Sin colocar', '', '<div class="vp-texto vp-texto-largo cn" onclick="if(event.target.closest(\'.cn-row\'))vidCerrar()"><p class="cn-vac">No nombran ningún golpe, así que no salen en las seis tarjetas. El buscador sí los encuentra.</p>' + l.map(_cnFila).join('') + '</div>'));
+      _vidOv(_vpModalHTML('Sin colocar', '', '<div class="vp-texto vp-texto-largo cn" onclick="if(event.target.closest(\'.cn-row,.cn-ses\'))vidCerrar()"><p class="cn-vac">No nombran ningún golpe, así que no salen en las seis tarjetas. El buscador sí los encuentra.</p>' + l.map(_cnFila).join('') + '</div>'));
     }
 
-    // ── Tarjeta y contenido ─────────────────────────────────────────────
-    function cnTarjeta(k) { _cn.card = k; irA('pantalla-tarjeta'); }
-    function cnAbrir(k) { _cn.cont = k; _cn.card = _cnCardDe(k).k; _cn.mas = {}; irA('pantalla-contenido'); }
-    function cnNivel(k) { _cn.nivel = _cn.nivel === k ? '' : k; _cn.mas = {}; mostrarContenido(); }
-    function cnIndividual(v) { _cn.ind = v; _cn.mas = {}; mostrarContenido(); }
-    function _cnCuenta(n, uno, varios) { return n ? n + ' ' + (n === 1 ? uno : varios) : ''; }
-    function mostrarTarjeta() {
-      _cnCache = null;
-      var c = CN_CARDS.filter(function(x){ return x.k === _cn.card; })[0], items = _cnItems();
-      document.getElementById('pantalla-tarjeta').innerHTML = _cnCab(c.k, 'Inicio', 'irA(\'pantalla-inicio\')', c.l) + '<div class="contenido">' + c.c.map(function(k){
-        var n = function(t){ return items.filter(function(x){ return x.tipo === t && x.c.indexOf(k) >= 0; }).length; };
-        var s = [_cnCuenta(n('ejercicio'), 'ejercicio', 'ejercicios'), _cnCuenta(n('sesion'), 'sesión', 'sesiones'), _cnCuenta(n('video') + items.filter(function(x){ return x.vid && x.c.indexOf(k) >= 0; }).length, 'vídeo', 'vídeos')].filter(Boolean).join(' · ');
-        return '<button type="button" class="cn-big" onclick="cnAbrir(\'' + k + '\')">' + _cnPista(c.k) + '<span><b>' + CN_CONT[k].l + '</b><small>' + (s || 'Todavía vacío') + '</small></span></button>';
-      }).join('') + '</div>';
-    }
+    // ── Contenido ───────────────────────────────────────────────────────
+    function cnAbrir(k) { _cn.cont = k; _cn.card = _cnCardDe(k).k; _cn.sec = ''; _cn.jug = ''; _cn.ab = {}; _cn.mas = {}; if (_pantallaActiva() === 'pantalla-contenido') mostrarContenido(); else irA('pantalla-contenido'); }
+    function cnNivel(k) { _cn.nivel = k; mostrarContenido(); }
+    function cnSec(k) { _cn.sec = k; mostrarContenido(); var t = document.querySelector('#pantalla-contenido .cn-tabs'); if (t && window.scrollY > t.offsetTop) window.scrollTo(0, t.offsetTop); }
+    function cnJug(k) { _cn.jug = k; _cn.ab = {}; mostrarContenido(); }
+    function cnGrupo(k, v) { _cn.ab[k] = v; mostrarContenido(); }
+    // Ir y volver al mismo punto de la lista
+    function cnEj(id) { _cn.y = window.scrollY; verEjercicio(id, _cnOrigen()); }
+    function cnSes(id) { _cn.y = window.scrollY; verSesion(id, 'planif'); }
     function mostrarContenido() {
       _cnCache = null;
-      var k = _cn.cont, m = CN_CONT[k], card = _cnCardDe(k), nivL = _cn.nivel ? _vidMeta(VID_NIVELES, _cn.nivel).l : '';
+      var k = _cn.cont, m = CN_CONT[k], card = _cnCardDe(k), nombre = m.l.toLowerCase(), y = window.scrollY;
       var todos = _cnItems().filter(function(x){ return x.c.indexOf(k) >= 0; });
-      var de = function(t){ return todos.filter(function(x){ return x.tipo === t && (!_cn.nivel || !x.nivel || x.nivel === _cn.nivel) && (!_cn.ind || x.ind || t === 'clave' || t === 'video'); }); };
-      var vacio = function(t, nombre){
-        var n = todos.filter(function(x){ return x.tipo === t; }).length;
-        return '<p class="cn-vac">' + (n ? 'Nada con este filtro. Hay ' + n + ' en total.' : 'Todavía no hay ' + nombre + ' de ' + m.l.toLowerCase() + '.') + '</p>' + (n ? '<button type="button" class="cn-link" onclick="cnTodo()">Quitar filtros</button>' : '');
-      };
-      var lv = '<div class="cn-lv" role="group" aria-label="Nivel">' + VID_NIVELES.map(function(n){ return '<button type="button" class="' + (_cn.nivel === n.k ? 'on' : '') + '" aria-pressed="' + (_cn.nivel === n.k) + '" onclick="cnNivel(\'' + n.k + '\')">' + n.l + '</button>'; }).join('') + '</div>';
-      var cl = de('clave'), ej = de('ejercicio'), vi = de('video').concat(ej.filter(function(x){ return x.vid; })), se = de('sesion');
-      _cn._cardFila = card.k;
-      var h = _cnCab(card.k, card.l, 'cnTarjeta(\'' + card.k + '\')', m.l, lv) + '<div class="contenido"><div class="cn-c">' +
-        '<h2>Claves técnicas</h2>' + (cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('clave', 'claves')) +
-        '<h2>Vídeos<button type="button" onclick="cnVideoNuevo()">Añadir</button></h2>' + (vi.length ? _cnVids(vi) : vacio('video', 'vídeos')) +
-        '<h2>Ejercicios</h2><label class="cn-ind"><input type="checkbox" onchange="cnIndividual(this.checked)"' + (_cn.ind ? ' checked' : '') + '>Solo para un alumno</label>' + (ej.length ? _cnLista('ej', ej) : vacio('ejercicio', 'ejercicios')) +
-        '<h2>Sesiones</h2>' + (se.length ? _cnLista('se', se) : vacio('sesion', 'sesiones')) + '</div></div>';
-      _cn._cardFila = null;
-      document.getElementById('pantalla-contenido').innerHTML = h;
+      var de = function(t, sinNivel){ return todos.filter(function(x){ return x.tipo === t && (sinNivel || !_cn.nivel || !x.nivel || x.nivel === _cn.nivel); }); };
+      var se = de('sesion'), ej = de('ejercicio'), vi = de('video', 1).concat(de('ejercicio', 1).filter(function(x){ return x.vid; })), cl = de('clave', 1);
+      if (!_cn.sec) _cn.sec = de('sesion', 1).length || !de('ejercicio', 1).length ? 'sesion' : 'ejercicio';
+      var chips = function(fn, val, o, rot){ return '<div class="cn-chips" role="group" aria-label="' + rot + '">' + o.map(function(x){ return '<button type="button" aria-pressed="' + (x[0] === val) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>'; };
+      var vacio = function(t, que){ var n = de(t, 1).length; return '<p class="cn-vac">' + (n ? 'Nada de este nivel. Hay ' + n + ' en otros.' : 'Todavía no hay ' + que + ' de ' + nombre + '.') + '</p>' + (n ? '<button type="button" class="cn-link" onclick="cnNivel(\'\')">Ver todos los niveles</button>' : ''); };
+      var niveles = chips('cnNivel', _cn.nivel, [['', 'Todos']].concat(VID_NIVELES.map(function(n){ return [n.k, n.l]; })), 'Nivel'), h = '';
+      if (_cn.sec === 'sesion') h = niveles + (se.length ? '<div class="cn-2">' + se.map(_cnFila).join('') + '</div>' : vacio('sesion', 'sesiones'));
+      if (_cn.sec === 'ejercicio') {
+        var js = ej.map(function(x){ return _fiJug(x.ej); }).filter(function(j, i, a){ return j && a.indexOf(j) === i; }).sort(), op = [['', 'Todos']].concat(js.map(function(j){ return [String(j), j + (j === 1 ? ' jugador' : ' jugadores')]; }));
+        var sin = function(x){ return !_fiJug(x.ej) && !_fiEsGrupo(x.ej); };
+        if (ej.some(function(x){ return _fiEsGrupo(x.ej); })) op.push(['g', 'Grupo']);
+        if (ej.some(function(x){ return x.vid; })) op.push(['v', 'Con vídeo']);
+        if (js.length && ej.some(sin)) op.push(['0', 'Sin indicar']);
+        if (!op.some(function(o){ return o[0] === _cn.jug; })) _cn.jug = '';
+        var f = _cn.jug, l = ej.filter(function(x){ return !f || (f === 'v' ? x.vid : f === 'g' ? _fiEsGrupo(x.ej) : f === '0' ? sin(x) : String(_fiJug(x.ej)) === f); });
+        var gr = FI_TIPOS.map(function(t){ return [t, l.filter(function(x){ return _fiTipo(x.ej)[1] === t[1]; })]; }).filter(function(g){ return g[1].length; });
+        h = niveles + (ej.length ? (op.length > 2 ? chips('cnJug', f, op, 'Jugadores') : '') + gr.map(function(g, i){
+          var t = g[0], ab = _cn.ab[t[1]] === undefined ? (i === 0 || l.length <= 10) : _cn.ab[t[1]];
+          return '<button type="button" class="cn-gr t-' + t[1] + '" aria-expanded="' + ab + '" onclick="cnGrupo(\'' + t[1] + '\',' + !ab + ')"><i></i><span><b>' + (t[0] || 'Otros') + '</b><small>' + t[2] + '</small></span><em>' + g[1].length + '</em>' + _fiI(ab ? 'sube' : 'baja') + '</button>' + (ab ? '<div class="cn-2">' + g[1].map(_cnFila).join('') + '</div>' : '');
+        }).join('') : vacio('ejercicio', 'ejercicios'));
+      }
+      if (_cn.sec === 'video') h = '<button type="button" class="fi-bt cn-add" onclick="cnVideoNuevo()">' + _fiI('mas') + 'Añadir un vídeo de ' + nombre + '</button>' + (vi.length ? _cnVids(vi) : vacio('video', 'vídeos'));
+      if (_cn.sec === 'clave') h = cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('clave', 'claves');
+      var tabs = [['sesion', 'Sesiones', se], ['ejercicio', 'Ejercicios', ej], ['video', 'Vídeos', vi], ['clave', 'Claves', cl]].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_cn.sec === t[0]) + '" onclick="cnSec(\'' + t[0] + '\')">' + t[1] + '<em>' + t[2].length + '</em></button>'; }).join('');
+      var herm = '<div class="cn-herm">' + card.c.map(function(c){ return '<button type="button"' + (c === k ? ' aria-current="page"' : '') + ' onclick="cnAbrir(\'' + c + '\')">' + CN_CONT[c].l + '</button>'; }).join('') + '</div>';
+      document.getElementById('pantalla-contenido').innerHTML = _cnCab(card.k, 'Inicio', 'irA(\'pantalla-inicio\')', m.l, herm, _fiPista.fija(FI_GOLPE[CN_PORT[k] || k] || FI_PORT[card.k], 300, 210, { m:2 }), card.l) + '<div class="cn-tabs" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
+      if (_pantallaActiva() === 'pantalla-contenido') window.scrollTo(0, y);
     }
-    function cnTodo() { _cn.nivel = ''; _cn.ind = false; mostrarContenido(); }
     function cnVideoNuevo() { vidNuevo(); _vidForm.golpe = CN_CONT[_cn.cont].v; if (_cn.nivel) _vidForm.nivel = _cn.nivel; _vidPintarForm(); }
 
     // ── Equipo ──────────────────────────────────────────────────────────
@@ -29345,12 +29407,511 @@
     }
 
     // ── Volver y repintar ───────────────────────────────────────────────
-    var CN_PANT = { 'pantalla-tarjeta':mostrarTarjeta, 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo };
+    var CN_PANT = { 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo };
     function _cnEs(id) { return !!CN_PANT[id] || (id === 'pantalla-inicio' && _cnOn()); }
     function _cnPintar(id) { if (CN_PANT[id]) CN_PANT[id](); else actualizarInicio(); }
     function _cnOrigen() { var id = _pantallaActiva(); return _cnEs(id) ? id : 'planif'; }
     function _cnRefrescar() { var id = _pantallaActiva(); if (_cnEs(id)) _cnPintar(id); }
-    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : id === 'pantalla-tarjeta' ? _cnCardDe(_cn.cont).l : 'Inicio'; }
+    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : 'Inicio'; }
+
+    // ══ LA PISTA DIBUJADA (v0.454) ══════════════════════════════════
+    /* Pista de pádel dibujada a medida real (10 × 20 m). x: 0-10, y: 0-20 (abajo, nuestro lado), z: altura.
+       La misma escena se ve «desde la grada» (perspectiva) o «desde arriba». */
+    var _fiPista = (() => {
+      const f1 = n => n.toFixed(1);
+      function camara(vista, W, H, m = 10) {
+        if (vista === 'arriba') {
+          const s = Math.min((W - 2 * m) / 10, (H - 2 * m) / 20), ox = (W - 10 * s) / 2, oy = (H - 20 * s) / 2;
+          return { arriba: 1, p: (x, y) => [ox + x * s, oy + y * s], s: () => s };
+        }
+        const C = [5, 36, 17], T = [5, 9, 0], L = Math.hypot(T[1] - C[1], T[2] - C[2]);
+        const fy = (T[1] - C[1]) / L, fz = (T[2] - C[2]) / L;
+        const q = (x, y, z) => { const d = (y - C[1]) * fy + (z - C[2]) * fz; return [(x - 5) / d, -((y - C[1]) * fz - (z - C[2]) * fy) / d, d]; };
+        const e = [[0, 0, 3.6], [10, 0, 3.6], [0, 20, 0], [10, 20, 0], [0, 20, 1], [10, 20, 1]].map(a => q(...a));
+        const x0 = Math.min(...e.map(a => a[0])), x1 = Math.max(...e.map(a => a[0])), y0 = Math.min(...e.map(a => a[1])), y1 = Math.max(...e.map(a => a[1]));
+        const k = Math.min((W - 2 * m) / (x1 - x0), (H - 2 * m) / (y1 - y0)), ox = (W - k * (x1 - x0)) / 2 - k * x0, oy = (H - k * (y1 - y0)) / 2 - k * y0;
+        return { p: (x, y, z = 0) => { const a = q(x, y, z); return [ox + k * a[0], oy + k * a[1]]; }, s: (y, z = 0) => k / q(5, y, z)[2] };
+      }
+      const pol = (c, pts) => pts.map(p => { const a = c.p(...p); return f1(a[0]) + ' ' + f1(a[1]); }).join(' ');
+      function suelo(c, esc = {}, o = {}) {
+        const P = (pts, a) => `<polygon points="${pol(c, pts)}" ${a}/>`, L = (a, b, s) => `<polyline points="${pol(c, [a, b])}" ${s}/>`;
+        const w = o.fino ? 1 : 1.6, bl = `stroke="#fff" stroke-width="${w}" fill="none" stroke-linecap="round"`;
+        let h = P([[0, 0], [10, 0], [10, 20], [0, 20]], `fill="${o.suelo || '#2f86ee'}"`);
+        (esc.z || []).forEach(z => h += P([[z[0], z[1]], [z[2], z[1]], [z[2], z[3]], [z[0], z[3]]], 'fill="#0b3f86" opacity=".5"'));
+        h += L([0, 3.05], [10, 3.05], bl) + L([0, 16.95], [10, 16.95], bl) + L([5, 2.85], [5, 17.15], bl);
+        if (c.arriba) {
+          h += P([[0, 0], [10, 0], [10, 20], [0, 20]], 'fill="none" stroke="#bfe0ff" stroke-width="3"');
+          h += L([-.25, 10], [10.25, 10], 'stroke="#fff" stroke-width="3.5"');
+        } else {
+          const v = 'fill="#cfe8ff" fill-opacity=".2" stroke="#e6f3ff" stroke-width=".9" stroke-opacity=".75"', r = 'fill="#cfe8ff" fill-opacity=".07" stroke="#e6f3ff" stroke-width=".7" stroke-opacity=".5"';
+          for (let i = 0; i < 5; i++) h += P([[i * 2, 0, 0], [i * 2 + 2, 0, 0], [i * 2 + 2, 0, 3], [i * 2, 0, 3]], v);
+          [0, 10].forEach(x => { h += P([[x, 0, 0], [x, 2, 0], [x, 2, 3], [x, 0, 3]], v) + P([[x, 2, 0], [x, 4, 0], [x, 4, 2], [x, 2, 2]], v) + P([[x, 4, 0], [x, 9, 0], [x, 9, 2], [x, 4, 2]], r) + P([[x, 11, 0], [x, 16, 0], [x, 16, 2], [x, 11, 2]], r) + P([[x, 16, 0], [x, 18, 0], [x, 18, 2], [x, 16, 2]], v); });
+        }
+        (esc.conos || []).forEach(k => { const a = c.p(k[0], k[1]), s = c.s(k[1]); h += c.arriba ? `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="4" fill="#ff8a1f" stroke="#10212b" stroke-width="1"/>` : `<path d="M${f1(a[0] - s * .24)} ${f1(a[1])}L${f1(a[0])} ${f1(a[1] - s * .62)}L${f1(a[0] + s * .24)} ${f1(a[1])}z" fill="#ff8a1f"/>`; });
+        if (esc.valla) { const [x1, x2, y, z] = esc.valla; h += L([x1, y, z], [x2, y, z], 'stroke="#ff8a1f" stroke-width="3" stroke-linecap="round"') + (c.arriba ? '' : L([x1, y, 0], [x1, y, z], 'stroke="#ff8a1f" stroke-width="2"') + L([x2, y, 0], [x2, y, z], 'stroke="#ff8a1f" stroke-width="2"')); }
+        return h;
+      }
+      const red = c => c.arriba ? '' : `<polygon points="${pol(c, [[0, 10, 0], [10, 10, 0], [10, 10, .92], [5, 10, .88], [0, 10, .92]])}" fill="#10212b" fill-opacity=".42"/><polyline points="${pol(c, [[0, 10, .92], [5, 10, .88], [10, 10, .92]])}" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+      function jugador(c, k, x, y, sp) {
+        const mio = k[0] === 'a', ent = k === 'E', F = mio ? '#fff' : ent ? '#dff24a' : '#10212b', B = mio || ent ? '#10212b' : '#fff', a = c.p(x, y);
+        if (c.arriba) return `<g><circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="8" fill="${F}" stroke="${B}" stroke-width="1.6"/>${ent ? `<text x="${f1(a[0])}" y="${f1(a[1] + 4)}" text-anchor="middle" font-size="11" font-weight="700" fill="#10212b">E</text>` : ''}</g>`;
+        const s = c.s(y) * 1.18, X = v => f1(a[0] + v * s), Y = v => f1(a[1] - v * s), r = v => f1(v * s);
+        return `<g><ellipse cx="${X(.12)}" cy="${Y(0)}" rx="${r(.46)}" ry="${r(.16)}" fill="#062a5c" opacity=".4"/>` +
+          `<path d="M${X(-.13)} ${Y(.04)}L${X(-.1)} ${Y(.75)}M${X(.15)} ${Y(.04)}L${X(.1)} ${Y(.75)}" stroke="${mio || ent ? '#10212b' : '#5b7482'}" stroke-width="${r(.17)}" stroke-linecap="round"/>` +
+          `<path d="M${X(.2)} ${Y(1.2)}L${X(.46)} ${Y(1.02)}" stroke="${F}" stroke-width="${r(.13)}" stroke-linecap="round"/>${sp ? '' : `<ellipse cx="${X(.62)}" cy="${Y(1.22)}" rx="${r(.14)}" ry="${r(.19)}" fill="${ent ? '#fff' : '#ff8a1f'}"/>`}` +
+          `<path d="M${X(-.24)} ${Y(.7)}Q${X(-.3)} ${Y(1.42)} ${X(0)} ${Y(1.44)}Q${X(.3)} ${Y(1.42)} ${X(.24)} ${Y(.7)}z" fill="${F}"/>` +
+          `<circle cx="${X(0)}" cy="${Y(1.62)}" r="${r(.19)}" fill="#e9b892"/><path d="M${X(-.2)} ${Y(1.66)}A${r(.2)} ${r(.2)} 0 0 1 ${X(.2)} ${Y(1.66)}z" fill="#10212b"/>` +
+          (ent ? `<text x="${X(0)}" y="${Y(2.05)}" text-anchor="middle" font-size="${r(.62)}" font-weight="700" fill="#dff24a">E</text>` : '') + '</g>';
+      }
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], (a[2] || 0) - (b[2] || 0));
+      const enTramo = (a, b, t) => { const h = b[3] != null ? b[3] : .02 * dist(a, b) + .1; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * t + 4 * h * t * (1 - t)]; };
+      const durTramo = (a, b) => Math.max(260, dist(a, b) * (b[3] > 2 ? 125 : 82));
+      const estela = (c, pts, hasta) => {   // puntos dibujados del recorrido hasta un tiempo (ms)
+        let out = [], botes = [], t = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const d = durTramo(pts[i - 1], pts[i]), fr = Math.min(1, (hasta - t) / d); if (fr <= 0) break;
+          const n = Math.max(2, Math.ceil(12 * fr)); for (let j = i === 1 ? 0 : 1; j <= n; j++) out.push(enTramo(pts[i - 1], pts[i], fr * j / n));
+          if (fr === 1 && !pts[i][2]) botes.push(pts[i]); t += d;
+        }
+        return { out, botes };
+      };
+      const durBola = pts => pts ? pts.slice(1).reduce((s, p, i) => s + durTramo(pts[i], p), 0) : 0;
+      function bola(c, pts, hasta, sinBola) {
+        const { out, botes } = estela(c, pts, hasta); if (!out.length) return '';
+        const u = out[out.length - 1], a = c.p(...u), so = c.p(u[0], u[1]), r = c.arriba ? 4.5 : Math.max(3, c.s(u[1], u[2]) * .19);
+        return botes.map(b => { const q = c.p(b[0], b[1]), s = c.arriba ? 7 : c.s(b[1]) * .34; return `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${f1(s)}" ry="${f1(c.arriba ? s : s * .42)}" fill="none" stroke="#dff24a" stroke-width="1.6"/>`; }).join('') +
+          `<polyline points="${pol(c, out)}" fill="none" stroke="#dff24a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>` +
+          (sinBola ? '' : `<ellipse cx="${f1(so[0])}" cy="${f1(so[1])}" rx="${f1(r)}" ry="${f1(r * .45)}" fill="#062a5c" opacity=".45"/><circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r)}" fill="#dff24a" stroke="#10212b" stroke-width=".8"/>`);
+      }
+      function capas(c, pos, b, sp) {   // los del fondo primero; la red tapa a quien está detrás
+        const ks = Object.keys(pos).sort((p, q) => pos[p][1] - pos[q][1]), J = l => l.map(k => jugador(c, k, ...pos[k], sp)).join('');
+        return J(ks.filter(k => pos[k][1] < 10)) + red(c) + J(ks.filter(k => pos[k][1] >= 10)) + b;
+      }
+      /* Dibujo fijo */
+      function fija(esc, W, H, o = {}) {
+        const c = camara(o.vista, W, H, o.m);
+        return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${suelo(c, esc, o)}${capas(c, esc.p || {}, esc.b ? bola(c, esc.b, 1e9, o.sinBola) : '', esc.sp)}</svg>`;
+      }
+      /* Escena animada: pasos con texto, movimientos (m) y recorrido de la bola (b) */
+      class Escena {
+        constructor(caja, esc, alCambiar) {
+          this.caja = caja; this.esc = esc; this.cb = alCambiar || (() => {}); this.vista = 'grada'; this.i = 0; this.t = 0; this.on = false;
+          this.ini = [{ ...esc.p }]; esc.s.forEach(s => this.ini.push({ ...this.ini[this.ini.length - 1], ...(s.m || {}) }));
+          this.quieto = matchMedia('(prefers-reduced-motion:reduce)').matches; this.montar(); this.ir(0);
+          if (!this.quieto) this.play();
+        }
+        montar() {
+          const W = 380, H = this.vista === 'arriba' ? 470 : 330; this.c = camara(this.vista, W, H, 12);
+          this.caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Esquema animado del ejercicio">${suelo(this.c, this.esc)}<g></g></svg>`; this.g = this.caja.querySelector('svg>g:last-child');
+        }
+        dur(i) { return Math.max(durBola(this.esc.s[i].b), this.esc.s[i].m ? 900 : 0, 600); }
+        ir(i, t = 0) { this.i = i; this.t = this.quieto ? this.dur(i) : t; this.pinta(); this.cb(this); }
+        pinta() {
+          const s = this.esc.s[this.i], a = this.ini[this.i], b = this.ini[this.i + 1], pos = {}, d = this.dur(this.i), bd = durBola(s.b), k = Math.min(1, this.t / Math.max(700, Math.min(d, s.lento ? d : bd ? bd * .7 : d))), e = k * k * (3 - 2 * k);
+          for (const n in a) pos[n] = [a[n][0] + (b[n][0] - a[n][0]) * e, a[n][1] + (b[n][1] - a[n][1]) * e];
+          this.g.innerHTML = capas(this.c, pos, s.b ? bola(this.c, s.b, this.t || 1) : '', this.esc.sp);
+        }
+        play() { if (this.on) return; this.on = true; let u = 0; const f = h => { if (!this.on || !this.caja.offsetWidth) { this.on = false; return; } if (u) this.t += Math.min(60, h - u); u = h; if (this.t > this.dur(this.i) + 1300) { this.ir((this.i + 1) % this.esc.s.length); } else if (this.t < this.dur(this.i) + 60) this.pinta(); requestAnimationFrame(f); }; requestAnimationFrame(f); this.cb(this); }
+        pausa() { this.on = false; this.cb(this); }
+        girar() { this.vista = this.vista === 'arriba' ? 'grada' : 'arriba'; this.montar(); this.pinta(); this.cb(this); }
+      }
+      return { fija, Escena, camara, suelo, capas };
+    })();
+
+    /* Esquemas animados. Cada uno sale de la descripción de su ficha.
+       a1, a2: quienes trabajan · b1, b2: los de enfrente · E: entrenador
+       z: zonas marcadas [x1,y1,x2,y2] · b: recorrido de la bola [x, y, altura, arco]; altura 0 = bote */
+    var FI_ESC = {
+      'Calentamiento de rugby': { sp: 1, z: [[0, 10, 10, 20]], p: { a1: [2.2, 12.6], a2: [7.6, 13.2], b1: [3.2, 17.6], b2: [7.4, 17.4] }, s: [
+        { t: 'Los cuatro dentro de media pista, sin palas y con una bola en la mano.' },
+        { t: 'Pases rápidos. Quien tiene la bola no puede moverse.', b: [[2.2, 12.6, 1.2], [7.6, 13.2, 1.3, .7]], m: { b1: [5, 15] } },
+        { t: 'Los demás se desmarcan y la piden con la voz.', b: [[7.6, 13.2, 1.3], [2.4, 16.6, 1.3, .9]], m: { a1: [2.4, 16.6], b2: [7.6, 16.6] } },
+        { t: 'Diez pases sin que la bola toque el suelo valen 1 punto.', b: [[2.4, 16.6, 1.3], [8.2, 17.6, 1.3, .9]], m: { a2: [8.2, 17.6] } }] },
+      'Pared de fondo por parejas con cono y sombra': { conos: [[2.7, 19.4], [7.3, 19.4]], p: { a1: [3.2, 19], a2: [7.8, 19], E: [5, 2] }, s: [
+        { t: 'Los dos esperan junto a su cono, a medio metro del fondo.' },
+        { t: 'Al lanzar el entrenador, uno sale con pasos laterales a por la bola que vuelve de la pared.', b: [[5, 2, 1], [2.8, 17, 0, 1.6], [2.6, 20, 1.5], [2.8, 17.7, .7]], m: { a1: [2.4, 17.9], a2: [7, 17.9] } },
+        { t: 'Golpea cuando la bola baja. El compañero hace la sombra: el mismo gesto, sin bola.', b: [[2.8, 17.7, .7], [7.6, 3, 0, 1.2]] },
+        { t: 'Los dos vuelven al cono.', m: { a1: [3.2, 19], a2: [7.8, 19] } },
+        { t: 'Ahora le toca al otro.', b: [[5, 2, 1], [7.3, 17, 0, 1.6], [7.4, 20, 1.5], [7.4, 17.7, .7]], m: { a1: [2.4, 17.9], a2: [7, 17.9] } }] },
+      'Bajada de pared con marcado del punto de impacto': { conos: [[5, 14.6]], p: { a1: [6.2, 18.8], b1: [5, 8], E: [1, 12.8] }, s: [
+        { t: 'El entrenador mete la bola alta contra la pared para que salga con bote alto.', b: [[1, 12.8, 1.2], [6, 18.2, 0, 1.2], [6.6, 20, 2.1], [6.6, 17.2, 1.6, .3]], m: { a1: [6.2, 17.5] } },
+        { t: 'Fase 1. Velocidad media: marca el punto de impacto y busca el fondo.', b: [[6.6, 17.2, 1.6], [6.6, 2.2, 0, .5]] },
+        { t: 'Fase 2. Alta velocidad a la diagonal. No se penaliza el error.', b: [[6.6, 17.2, 1.6], [1.6, 3.2, 0, .2]] },
+        { t: 'Fase 3. A los pies del rival que está en el centro.', b: [[6.6, 17.2, 1.6], [5.1, 7.6, 0, .25]] }] },
+      'Salida de pared leyendo el hueco': { conos: [[7.1, 19.4]], p: { a1: [6.8, 19], a2: [2.6, 18.4], b1: [3, 8], b2: [7, 8], E: [.7, 12.4] }, s: [
+        { t: 'Dos en la red y dos en el fondo. El entrenador la mete larga, a la pared.', b: [[.7, 12.4, 1.2], [6.6, 17.8, 0, 1.1], [7.2, 20, 1.4], [7, 17.8, .8]], m: { a1: [6.6, 18] } },
+        { t: 'Justo antes del golpeo, la red se coloca. Si cierra el centro…', m: { b1: [4.1, 8], b2: [5.7, 8] } },
+        { t: '…la salida va larga y cruzada.', b: [[7, 17.8, .8], [1.4, 1.9, 0, 1.4]] },
+        { t: 'Vuelve al cono y llega otra bola. Esta vez la red se abre…', b: [[.7, 12.4, 1.2], [6.6, 17.8, 0, 1.1], [7.2, 20, 1.4], [7, 17.8, .8]], m: { b1: [1.8, 8], b2: [8.2, 8] } },
+        { t: '…y la bajada va por el centro. Se puntúa la lectura, no el golpe.', b: [[7, 17.8, .8], [5, 6.4, 0, .4]] }] },
+      'Todo por el centro (bajada de pared)': { z: [[3.9, 0, 6.1, 20]], p: { a1: [2.8, 18.2], a2: [7.2, 18.2], b1: [2.9, 8], b2: [7.1, 8], E: [9.3, 5.5] }, s: [
+        { t: 'El entrenador manda la bola a cualquier punto del fondo.', b: [[9.3, 5.5, 1.2], [2.6, 17.6, 0, 1.5], [2.2, 20, 1.5], [2.7, 17.7, 1]], m: { a1: [2.4, 17.9] } },
+        { t: 'La bajada de pared tiene que ir por el centro.', b: [[2.7, 17.7, 1], [5, 7.2, 0, .3]] },
+        { t: 'A partir de ahí, punto normal. Se juega un TIE a 10.', b: [[5, 7.2, .3], [7.6, 16.6, 0, 1]], m: { b1: [4, 8], a1: [2.8, 17.6] } }] },
+      'Volea tensa bajo la minivalla (carro)': { valla: [3.4, 6.6, 8.4, 1.5], z: [[2.5, 0, 7.5, 3.05]], p: { a1: [4.7, 12.2], E: [8.2, 2.4] }, s: [
+        { t: 'Una minivalla al otro lado de la red, a 1 o 2 metros de ella.' },
+        { t: 'El entrenador alimenta desde el fondo contrario.', b: [[8.2, 2.4, 1], [5.2, 12, 1.3, .8]] },
+        { t: 'La volea pasa por debajo de la valla y cae profunda, en la zona.', b: [[5.2, 12, 1.25], [5, 8.4, 1.1, .02], [4.8, 2.3, 0, .1]] }] },
+      'Volea agresiva desde la red y punto 2v2': { p: { a1: [2.8, 12.3], a2: [7.2, 12.3], b1: [2.6, 2.6], b2: [7.4, 2.6], E: [5, 1.2] }, s: [
+        { t: 'Una pareja en la red y la otra en el fondo contrario.' },
+        { t: 'El entrenador lanza una bola fácil a la pareja de la red, un jugador cada vez.', b: [[5, 1.2, 1], [3.2, 12.1, 1.4, 1.2]] },
+        { t: 'Primera volea a los pies o profunda al cristal. Ahí empieza el punto.', b: [[3.2, 12.1, 1.4], [7.2, 3, 0, .1], [7.4, 1.2, .7]] },
+        { t: 'La siguiente bola fácil es para el compañero.', b: [[5, 1.2, 1], [7.6, 12.1, 1.4, 1.2]] }] },
+      'Volea en la línea de saque y llegar parado a la red': { p: { a1: [3, 17], a2: [8.4, 18.8], E: [3.6, 3] }, s: [
+        { t: 'Se empieza en la línea de saque.' },
+        { t: 'El entrenador lanza una bola media.', b: [[3.6, 3, 1], [3.5, 16.6, 1.1, 1]] },
+        { t: 'Volea paralela y profunda, y arriba.', b: [[3.5, 16.6, 1.1], [2.8, 1.8, 0, .7]], m: { a1: [3, 12.4] } },
+        { t: 'Split step: pies quietos y pala arriba antes de la segunda bola.', b: [[3.6, 3, 1], [3.5, 12.2, 1.4, .6]] },
+        { t: 'La volea de red demuestra que llegó parado.', b: [[3.5, 12.2, 1.4], [6.4, 3.4, 0, .1]] }] },
+      'Volea paralela desde la línea de saque, subida y punto': { p: { a1: [2.8, 17], a2: [7.2, 17], b1: [2.6, 2.6], b2: [7.4, 2.6], E: [5, 1.2] }, s: [
+        { t: 'La pareja que trabaja empieza en la línea de saque. La otra, en el fondo.' },
+        { t: 'El entrenador lanza una bola profunda.', b: [[5, 1.2, 1], [3.3, 16.7, 1, 1.4]] },
+        { t: 'Volea paralela y suben los dos.', b: [[3.3, 16.7, 1], [2.4, 2, 0, .9]], m: { a1: [2.9, 12.4], a2: [7.1, 12.4] } },
+        { t: 'Se juega el punto. Globo prohibido hasta el tercer golpe.', b: [[2.6, 2.4, .7], [6.8, 12.2, 1.3, .7]] },
+        { t: 'Si ganan la red y la conservan hasta el final, punto doble.', b: [[6.8, 12.2, 1.3], [7.4, 3.2, 0, .1]] }] },
+      'Bloqueo de volea a víbora y punto cruzado': { z: [[5, 0, 10, 10], [0, 10, 5, 20]], p: { a1: [2.8, 12.3], a2: [7.2, 12.3], b1: [2.6, 2.6], b2: [7.4, 2.6], E: [5, 4.6] }, s: [
+        { t: 'El entrenador, desde el lado de la pareja del fondo.' },
+        { t: 'Lanza una bola tipo víbora, rápida y cortada, alternando el jugador.', b: [[5, 4.6, 1.9], [3.2, 12.1, 1.1, .1]] },
+        { t: 'Bloqueo corto y cruzado: profundo a la esquina o a los pies.', b: [[3.2, 12.1, 1.1], [7.8, 2.4, 0, .4]] },
+        { t: 'Se juega en diagonal hasta el tercer golpe. Después, punto libre.', b: [[7.8, 2.2, .7], [3, 12.1, 1.2, .8]] }] },
+      'Globo, víbora y bloqueo de volea en diagonal': { z: [[5, 0, 10, 10], [0, 10, 5, 20]], p: { a1: [2.8, 12.3], a2: [7.2, 12.3], b1: [2.6, 2.6], b2: [7.4, 2.6], E: [5, 18.4] }, s: [
+        { t: 'La misma colocación, con el entrenador en el lado de la pareja de la red.' },
+        { t: 'Lanza un globo. El jugador se perfila pronto y va hacia atrás.', b: [[5, 18.4, 1], [2.9, 14.4, 2.3, 3.4]], m: { a1: [2.5, 14.7] } },
+        { t: 'Víbora cruzada: bota cerca de la pared lateral y sale hacia el fondo.', b: [[2.9, 14.4, 2.3], [8.8, 3, 0, .2], [10, 1.9, .5], [8.9, 1, .5]] },
+        { t: 'Recupera la red al momento y bloquea la devolución con volea.', b: [[8.6, 1.6, .6], [3, 12.1, 1.2, 1]], m: { a1: [2.7, 12.3] } },
+        { t: 'Diagonal hasta el tercer golpe. Luego, libre.', b: [[3, 12.1, 1.2], [7.6, 2.4, 0, .4]] }] },
+      'De la pared de fondo a la víbora y el bloqueo (punto real)': { z: [[5, 0, 10, 10], [0, 10, 5, 20]], p: { a1: [2.8, 12.3], a2: [7.2, 12.3], b1: [2.6, 2.6], b2: [7.4, 2], E: [5, 17.6] }, s: [
+        { t: 'El entrenador lanza a la pared de fondo de la otra pareja.', b: [[5, 17.6, 1], [7.4, 2, 0, 1.5], [7.8, 0, 1.4], [7.6, 2.2, .7]], m: { b2: [7.3, 2.2] } },
+        { t: 'El del fondo deja salir la bola y saca un globo cruzado.', b: [[7.6, 2.2, .7], [2.9, 14.4, 2.3, 4]], m: { a1: [2.5, 14.7] } },
+        { t: 'Respuesta con víbora cruzada.', b: [[2.9, 14.4, 2.3], [8.8, 3, 0, .2], [10, 1.9, .5], [8.9, 1, .5]] },
+        { t: 'Bloqueo de volea sobre la devolución. Cruzado hasta el tercer golpe.', b: [[8.6, 1.6, .6], [3, 12.1, 1.2, 1], [7.6, 2.4, 0, .4]], m: { a1: [2.7, 12.3] } }] },
+      'Volea a derecha y revés alternativamente': { p: { a1: [5, 17.8], b1: [5, 8.2] }, s: [
+        { t: 'Uno en la red volea. Quien trabaja es el del fondo.' },
+        { t: 'Una volea a la derecha…', b: [[5.3, 8.4, 1.3], [7.2, 16, 0, .4], [7.6, 17.6, .7]], m: { a1: [7, 17.9] } },
+        { t: '…la devuelve…', b: [[7.6, 17.6, .7], [5.3, 8.4, 1.3, .8]] },
+        { t: '…y la siguiente, al revés. Sin saber cuándo se acaba.', b: [[5.3, 8.4, 1.3], [2.8, 16, 0, .4], [2.5, 17.6, .7]], m: { a1: [3.1, 17.9] } },
+        { t: 'Devuelve y sigue.', b: [[2.5, 17.6, .7], [5.3, 8.4, 1.3, .8]], m: { a1: [5, 17.8] } }] },
+      'Volea a fondo, una bola a cada': { p: { a1: [2.8, 17.8], a2: [7.2, 17.8], b1: [5, 8.2] }, s: [
+        { t: 'Uno en la red y dos en el fondo.' },
+        { t: 'La volea va a uno…', b: [[5.3, 8.4, 1.3], [3.2, 16, 0, .4], [3.3, 17.6, .7]] },
+        { t: '…que devuelve y recoloca…', b: [[3.3, 17.6, .7], [5.3, 8.4, 1.3, .8]], m: { a1: [2.8, 18.4] } },
+        { t: '…mientras golpea el otro. Nadie repite bola.', b: [[5.3, 8.4, 1.3], [7.4, 16, 0, .4], [7.7, 17.6, .7]], m: { a1: [2.8, 17.8] } },
+        { t: 'Y otra vez.', b: [[7.7, 17.6, .7], [5.3, 8.4, 1.3, .8]], m: { a2: [7.2, 18.4] } }] },
+      'Globo cruzado ante víbora a doble pared': { z: [[0, 0, 5, 3.05]], p: { a1: [7.2, 17.6], E: [7.2, 7.4] }, s: [
+        { t: 'El entrenador, en paralelo al jugador, lanza tipo víbora a media intensidad.', b: [[7.2, 7.4, 2.2], [9, 16.4, 0, .2], [10, 18, .8], [9.1, 20, .9], [8.2, 18.2, .5]], m: { a1: [7.7, 18.2] } },
+        { t: 'Espera a que complete la doble pared: lateral y fondo.' },
+        { t: 'Globo cruzado. Altura y profundidad antes que potencia.', b: [[8.2, 18.2, .5], [2, 1.8, 0, 5]] },
+        { t: 'Vuelta a la posición base tras cada globo.', m: { a1: [7.2, 17.6] } }] },
+      'Volea Bloqueo de víbora al centro con secuencia revés-derecha': { z: [[3.8, 0, 6.2, 10]], p: { a1: [5, 12.3], E: [5, 3.4] }, s: [
+        { t: 'Primera víbora al revés: bloqueo al centro, sin armar.', b: [[5, 3.4, 2], [4.5, 12.1, 1.2, .1], [5, 4, 0, .5]] },
+        { t: 'Segunda al revés. La pala absorbe, no golpea.', b: [[5, 3.4, 2], [4.4, 12.1, 1.2, .1], [5, 4.4, 0, .5]] },
+        { t: 'Tercera a la derecha, también al centro. Sin retroceder.', b: [[5, 3.4, 2], [5.7, 12.1, 1.2, .1], [5, 4, 0, .5]] }] },
+      'Chanquetazo tras volea a los pies': { p: { a1: [5, 12.3], E: [5, 4] }, s: [
+        { t: 'Bola fácil de volea.', b: [[5, 4, 1], [5.4, 12.1, 1.3, .8]] },
+        { t: 'Volea a los pies del entrenador. Precisión, no potencia.', b: [[5.4, 12.1, 1.3], [5, 4.6, 0, .1]] },
+        { t: 'El entrenador levanta la bola a su derecha.', b: [[5, 4.3, .4], [6.8, 12.2, 1.6, 1.8]], m: { a1: [6.3, 12.4] } },
+        { t: 'A la altura del hombro, chanquetazo: suelo, pared de fondo y vuelta a la red.', b: [[6.8, 12.2, 1.6], [6.2, 2.4, 0, .05], [6, 0, .9], [5.8, 7, .6, .5]] }] }
+    };
+    /* Dibujo fijo por golpe, para las fichas que todavía no tienen esquema propio */
+    var FI_GOLPE = {
+      fondo: { z: [[0, 16.95, 10, 20]], p: { a1: [6.6, 17.8] }, b: [[7.1, 17.6, .8], [3, 2.6, 0, 1.2]] },
+      pared: { z: [[0, 16.95, 10, 20]], p: { a1: [6.4, 17.8] }, b: [[3, 6, 1.2], [6.6, 17, 0, .8], [7, 20, 1.4], [7, 17.7, .7], [3, 3, 0, 1.4]] },
+      globo: { z: [[0, 0, 10, 3.05]], p: { a1: [6.6, 17.8] }, b: [[7.1, 17.6, .7], [3, 1.8, 0, 5]] },
+      bajada: { z: [[3.8, 0, 6.2, 10]], p: { a1: [6.4, 17.6] }, b: [[6.8, 20, 2], [6.8, 17.4, 1.7], [5, 6.4, 0, .2]] },
+      volea: { z: [[0, 10, 10, 13.5]], p: { a1: [6.4, 12.3] }, b: [[6.9, 12.1, 1.4], [3, 2.4, 0, .2]] },
+      bandeja: { z: [[0, 13, 10, 16]], p: { a1: [6.4, 14.4] }, b: [[6.8, 14.2, 2.4], [2.6, 1.9, 0, .5]] },
+      vibora: { z: [[0, 13, 10, 16]], p: { a1: [6.4, 14.4] }, b: [[6.8, 14.2, 2.3], [1.2, 3, 0, .2], [0, 1.9, .5], [1.1, .9, .5]] },
+      remate: { z: [[0, 11.5, 10, 14.5]], p: { a1: [6, 13] }, b: [[6.4, 12.8, 2.8], [5.4, 3, 0, 0], [5, 0, 2.6], [4.4, 8, 3.2, 1.2]] },
+      saque: { z: [[0, 3.05, 5, 10]], p: { a1: [7, 17.6] }, b: [[7.4, 17.3, .9], [2.4, 4.6, 0, .9]] },
+      resto: { z: [[0, 16.95, 10, 20]], p: { a1: [7, 18.2], b1: [3.4, 2.4] }, b: [[3.8, 2.7, .9], [7.2, 15.4, 0, .9], [7.4, 17.8, .7], [6.6, 4, 0, .7]] },
+      transicion: { z: [[0, 11, 10, 17]], p: { a1: [2.9, 13.2], a2: [7.1, 13.2] }, b: [[7.5, 16.6, 1], [7.2, 2.4, 0, .9]] },
+      chiquita: { z: [[0, 7, 10, 10]], p: { a1: [6.6, 17.6] }, b: [[7, 17.4, .7], [3.4, 8, 0, .8]] },
+      mixto: { p: { a1: [2.8, 12.4], a2: [7.2, 17.6], b1: [2.8, 2.6], b2: [7.2, 7.8] } },
+      juego: { p: { a1: [2.8, 12.4], a2: [7.2, 12.4], b1: [2.8, 2.8], b2: [7.2, 2.8] }, b: [[3.2, 12.2, 1.3], [7, 3.4, 0, .3]] },
+      nada: { p: { a1: [3, 15], a2: [7, 15] } }
+    };
+    /* Las seis portadas y Equipo */
+    var FI_PORT = {
+      defensa: { z: [[0, 16.95, 10, 20]], p: { a1: [2.8, 18], a2: [7, 18] }, b: [[7.5, 17.8, .8], [2.4, 2, 0, 4.4]] },
+      ganar: { z: [[0, 10, 10, 13.6]], p: { a1: [2.8, 13], a2: [7.2, 13], b1: [3, 3], b2: [7, 3] }, b: [[7.6, 17.4, .9], [7.2, 2.6, 0, 1.2]] },
+      dominar: { z: [[0, 10, 10, 13.4]], p: { a1: [2.9, 12.4], a2: [7, 13], b1: [2.6, 2.4], b2: [7.4, 2.4] }, b: [[7.5, 12.8, 2], [2.4, 2.6, 0, .4]] },
+      definir: { z: [[0, 0, 10, 7]], p: { a1: [4, 12.8], b1: [2.4, 2.8], b2: [7.6, 2.8] }, b: [[4.5, 12.6, 2.7], [5.4, 3.4, 0, 0], [5.8, 0, 2.7], [6.6, 6, 4, 1.4]] },
+      saque: { z: [[0, 3.05, 5, 10]], p: { a1: [6.8, 17.6], a2: [2.8, 12.3], b1: [2.4, 2.4], b2: [7.4, 3] }, b: [[7.3, 17.3, .9], [2.4, 4.8, 0, 1]] },
+      estrategia: { z: [[3.6, 10, 6.4, 20]], p: { a1: [3, 13.4], a2: [7, 13.4], b1: [2.4, 7], b2: [7.8, 2.6] } }
+    };
+
+    // ══ LA FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══════════════
+    // La ficha ordena lo que ya trae cada nota: dibujo, datos, cómo se hace,
+    // dificultad, en qué fijarte y errores. «Dar la clase» lleva la sesión a
+    // pista con reloj. No guarda nada nuevo en la nube: lo que se apunta al
+    // terminar entra como «mejora» del ejercicio, igual que siempre.
+    function _fiOn() { try { return _vidPermitido() && !_rolSinConfirmar(); } catch (e) { return false; } }
+    var FI_TIPOS = [
+      ['Calentamiento', 'cal', 'Entrar en calor'], ['Técnica simple', 'sim', 'Un gesto, muchas repeticiones'], ['Técnica combinada', 'com', 'Encadenar golpes'],
+      ['Táctica', 'tac', 'Decidir con oposición'], ['Juegos condicionados', 'jue', 'Competir con una regla'], ['Equipo', 'equ', 'Mucha gente a la vez'], ['', 'otr', 'Sin tipo en la ficha']
+    ];
+    var FI_JUG = { '1+a':1, '1+m':1, '2+a':2, '3+a':3, '2v0':2, '1v1':2, '1+1':2, '2j':2, '3j':3, '4j':4, '2v2':4 };
+    var FI_GRUPO = ['equipo', 'todos-con-todos', 'rotación-capitán', 'rotacion-capitan', 'round-robin'];
+    var FI_IC = {
+      play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>', pausa:'<path d="M8 5v14M16 5v14"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      ant:'<path d="M15 5l-7 7 7 7"/>', sig:'<path d="M9 5l7 7-7 7"/>', baja:'<path d="M6 10l6 6 6-6"/>', sube:'<path d="M6 14l6-6 6 6"/>', mas:'<path d="M12 5v14M5 12h14"/>', giro:'<rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M7 12h10"/>'
+    };
+    function _fiI(k) { return '<svg class="fi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + FI_IC[k] + '</svg>'; }
+    function _fiTipo(ej) { var t = _chuNorm(ejFaceta(ej, 'tipo') || ej.tipoEj || ''); return FI_TIPOS.filter(function(x){ return x[0] && _chuNorm(x[0]) === t; })[0] || FI_TIPOS[6]; }
+    function _fiFormato(ej) { return String(ejFaceta(ej, 'formato') || '').toLowerCase().trim(); }
+    function _fiJug(ej) { return FI_JUG[_fiFormato(ej)] || 0; }
+    function _fiEsGrupo(ej) { return FI_GRUPO.indexOf(_fiFormato(ej)) >= 0 || _fiTipo(ej)[1] === 'equ'; }
+    function _fiJugTxt(ej) { var j = _fiJug(ej); return _fiEsGrupo(ej) ? 'Grupo' : j ? j + (j === 1 ? ' jugador' : ' jugadores') : ''; }
+    function _fiNivel(ej) { var m = _vidMeta(VID_NIVELES, _cnNivelEj(ej)); return m ? m.l : 'Todos los niveles'; }
+    function _fiCard(ej) { var k = _cnEjCont(ej).filter(function(c){ return CN_CONT[c]; })[0]; return k ? _cnCardDe(k).k : 'equipo'; }
+
+    // ── Dibujo de cada ejercicio ────────────────────────────────────────
+    function _fiEsc(ej) { return FI_ESC[String(ej.nombre || '').replace(/^EJ — /, '')] || null; }
+    function _fiDibujo(ej) {
+      var s = _fiEsc(ej); if (s) return { sp:s.sp, z:s.z, p:s.p, conos:s.conos, valla:s.valla, b:(s.s.filter(function(x){ return x.b; })[0] || {}).b };
+      var c = _cnEjCont(ej), g = ejGolpe(ej), t = _fiTipo(ej)[1];
+      if (c.indexOf('resto') >= 0 && c.indexOf('saque') < 0) return FI_GOLPE.resto;
+      if (c.indexOf('chiquita') >= 0) return FI_GOLPE.chiquita;
+      return FI_GOLPE[{ rulo:'remate', dejada:'volea' }[g] || g] || (t === 'tac' || t === 'equ' ? FI_GOLPE.juego : ejFaceta(ej, 'zona') === 'fondo' ? FI_GOLPE.fondo : FI_GOLPE.nada);
+    }
+    function _fiMini(esc) { return '<span class="fi-mini">' + _fiPista.fija(esc, 60, 104, { vista:'arriba', m:3, fino:1, sinBola:1 }).replace(/r="8"/g, 'r="5"') + '</span>'; }
+
+    // ── Leer la nota por apartados ──────────────────────────────────────
+    function _fiLinea(t) {
+      return _gEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '$1')
+        .replace(/!?\[\[([^\]|]*\|)?([^\]]+)\]\]/g, '$2').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+    function _fiMd(t) {
+      var h = '', l = '', tb = false, bl = [];
+      var cierra = function(){ if (l) { h += '</' + l + '>'; l = ''; } if (tb) { h += '</table></div>'; tb = false; } };
+      // Una línea partida en el vault es la misma frase: se une a la anterior
+      String(t || '').replace(/\r/g, '').replace(/^>\s?/gm, '').replace(/^\[!\w+\][+-]?\s*(.*)$/gm, '\n**$1**\n').split('\n').forEach(function(x){
+        var r = x.trim(), a = bl.length ? bl[bl.length - 1].trim() : '';
+        if (r && a && !/^([-*]\s|\d+\.\s|#|\||-{3,}$)/.test(r) && !/^(#|\||-{3,}$)/.test(a)) bl[bl.length - 1] += ' ' + r; else bl.push(x);
+      });
+      bl.forEach(function(x){
+        var r = x.trim(), m;
+        if (!r || r === '****' || /^(-{3,}|[-*—])$/.test(r)) return;
+        if ((m = r.match(/^#+\s+(.*)/))) { cierra(); h += '<h4>' + _fiLinea(m[1]) + '</h4>'; }
+        else if ((m = r.match(/^(\d+)\.\s+(.*)/))) { if (l !== 'ol') { cierra(); h += '<ol>'; l = 'ol'; } h += '<li data-n="' + m[1] + '">' + _fiLinea(m[2]) + '</li>'; }
+        else if ((m = r.match(/^[-*]\s+(\[.\]\s*)?(.*)/))) { if (!m[2]) return; if (l !== 'ul') { cierra(); h += '<ul>'; l = 'ul'; } h += '<li>' + _fiLinea(m[2]) + '</li>'; }
+        else if (r.charAt(0) === '|') { if (/^\|[\s:|-]+\|$/.test(r)) return; if (!tb) { cierra(); h += '<div class="fi-tb"><table>'; tb = true; } h += '<tr>' + r.replace(/^\||\|$/g, '').split('|').map(function(c){ return '<td>' + _fiLinea(c.trim()) + '</td>'; }).join('') + '</tr>'; }
+        else { cierra(); h += '<p>' + _fiLinea(r) + '</p>'; }
+      });
+      cierra(); return h;
+    }
+    function _fiPartes(ej) {
+      var p = { intro:'', sec:[] }, a = null;
+      String(ej.contenido || '').split('\n').forEach(function(l){ var m = l.match(/^#{1,2}\s+(.*)/); if (m) { a = { t:m[1].trim(), md:'' }; p.sec.push(a); } else if (a) a.md += l + '\n'; else p.intro += l + '\n'; });
+      p.sec = p.sec.filter(function(s){ return _fiMd(s.md); });
+      p.saca = function(re){ for (var i = 0; i < p.sec.length; i++) if (re.test(p.sec[i].t)) return p.sec.splice(i, 1)[0].md; return ''; };
+      if (!ej.contenido) p.intro = ej.descripcion || '';
+      return p;
+    }
+
+    // ── La ficha ────────────────────────────────────────────────────────
+    function _fiFichaHTML(ej, origen) {
+      var an = _fiEsc(ej), p = _fiPartes(ej), min = _sesMin(ej), j = _fiJug(ej), gr = _fiEsGrupo(ej), rep = ejFaceta(ej, 'repeticiones'), carro = _esDeCarro(ej);
+      var fac = ejFaceta(ej, 'variante_facil'), dif = ejFaceta(ej, 'variante_dificil'), vids = ejVideos(ej), mej = (ej.mejoras || []).slice().reverse();
+      var de = p.saca(/^Descripci/i), eje = p.saca(/^Ejecuci/i), cl = p.saca(/^Puntos clave/i), er = p.saca(/^Errores/i), cr = p.saca(/^Criterio/i), re = p.saca(/^Regla$/i), pu = p.saca(/^Puntuaci/i), pi = p.saca(/^En pista$/i);
+      var dato = function(a, b){ return '<div><b>' + a + '</b><span>' + b + '</span></div>'; };
+      var sec = function(t, m, c){ return m ? '<h2' + (c ? ' class="' + c + '"' : '') + '>' + t + '</h2>' + _fiMd(m) : ''; };
+      var plega = function(t, h){ return '<details class="fi-mas"><summary>' + t + '</summary><div>' + h + '</div></details>'; };
+      var ses = leerClases().filter(function(c){ return (c.ejercicioIds || []).indexOf(ej.id) >= 0; });
+      var h = '<div class="fi-dos"><div>' + (an ? '<div class="fi-esc" id="fi-esc"></div><div id="fi-ctl"></div>' : ej.imagen ? '' : '<div class="fi-esc">' + _fiPista.fija(_fiDibujo(ej), 380, 300, { m:12 }) + '</div><p class="fi-nt">Zona y golpe principal. Todavía no tiene su esquema animado.</p>');
+      if (ej.imagen) h += '<img src="' + _gEsc(ej.imagen) + '" class="detalle-imagen" alt="' + _gEsc(ej.nombre) + '" onclick="abrirLightboxImg(this.src)">';
+      h += '<div class="fi-datos">' + dato(min ? min + '′' : '–', min ? 'minutos' : 'sin tiempo') + dato(gr ? 'Grupo' : j || '–', gr ? 'mucha gente' : j === 1 ? 'jugador' : j ? 'jugadores' : 'sin indicar') + dato(carro ? 'Carro' : 'Área', carro ? 'con cesta' : 'en juego') + '</div>';
+      if (rep) h += '<p class="fi-rep">' + _gEsc(rep) + '</p>';
+      vids.forEach(function(v, i){ var yt = extraerIdYoutube(v), ig = /instagram/i.test(v); h += '<button type="button" class="fi-bt" onclick="abrirLightboxVideo(' + (yt ? '\'' + _gEsc(yt) + '\'' : 'null') + ',\'' + _gEsc(String(v).replace(/['\\]/g, '')) + '\')">' + _fiI('play') + (vids.length > 1 ? 'Vídeo ' + (i + 1) + ' de ' + vids.length : 'Ver el vídeo') + (ig ? ' en Instagram' : '') + '</button>'; });
+      h += '</div><div class="fi-md">' + _fiVieneDe(ej, origen);
+      if (_fiMd(p.intro) || de) h += '<h2>Cómo se hace</h2>' + _fiMd(p.intro) + _fiMd(de);
+      if (re) h += '<div class="fi-caja">' + _fiMd(re) + '</div>';
+      if (fac || dif) h += '<h2>Ajusta la dificultad</h2><div class="fi-dif">' + (fac ? '<div><b>Más fácil</b><p>' + _gEsc(fac) + '</p></div>' : '') + (dif ? '<div class="d"><b>Más difícil</b><p>' + _gEsc(dif) + '</p></div>' : '') + '</div>';
+      if (cl || eje) h += '<h2>En qué fijarte</h2>' + _fiMd(cl) + _fiMd(eje);
+      if (cr) h += '<div class="fi-caja"><small>Pasa de fase cuando…</small>' + _fiMd(cr) + '</div>';
+      h += sec('Errores comunes', er, 'mal') + sec('En pista', pi) + sec('Puntuación', pu);
+      h += p.sec.map(function(s){ return plega(_fiLinea(s.t.replace('⭐', '').trim()), _fiMd(s.md)); }).join('');
+      if (mej.length) h += '<h2>Lo que has apuntado</h2>' + mej.map(function(m){ return '<div class="fi-nota"><small>' + formatearFecha(m.fecha) + '</small><p>' + _gEsc(m.texto).replace(/\n/g, '<br>') + '</p></div>'; }).join('');
+      if (ses.length && origen !== 'sesion') h += '<h2>Está en ' + ses.length + (ses.length === 1 ? ' sesión' : ' sesiones') + '</h2>' + ses.map(function(c){ return '<button type="button" class="fi-fila" onclick="fiSesion(' + Number(c.id) + ')">' + _gEsc(nombreSesion(c)) + _fiI('sig') + '</button>'; }).join('');
+      h += plega('Datos y valoración', '<div class="fi-viejo">' + fichaFacetasHTML(ej) + '<div class="valoracion-bloque">' + starsHTML(ej.id, ej.valoracion || 0, true) + '</div><div class="acciones"><button type="button" class="btn btn-sec btn-sm" onclick="editarEjercicio(' + ej.id + ')">Editar</button><button type="button" class="btn btn-rojo btn-sm" onclick="borrarEjercicio(' + ej.id + ')">Borrar</button></div></div>');
+      h += _ejNavSesionHTML(ej, origen) + '</div></div>';
+      return h + '<div class="fi-pie"><div><button type="button" class="fi-bt" onclick="irA(\'pantalla-nueva-mejora\');prepararMejora(' + ej.id + ')">Apuntar algo</button><button type="button" class="fi-bt li" onclick="fpEjercicio(' + ej.id + ')">' + _fiI('play') + 'Llevar a pista</button></div></div>';
+    }
+    // Desde la ficha a una de sus sesiones: el atrás va a la lista de la que venías
+    function fiSesion(id) {
+      var o = _cnEs(origenDetalleEj) ? origenDetalleEj : 'pantalla-inicio';
+      verSesion(id, 'planif'); _sesVolverPant = o; document.getElementById('volver-detalle-sesion').textContent = '‹ ' + _cnNombre(o);
+    }
+    // Abierto desde una sesión: de cuál viene y qué número hace
+    function _fiVieneDe(ej, origen) {
+      var c = _ejSesCtx(origen); if (!c) return '';
+      for (var i = 0; i < c.ejs.length; i++) if (c.ejs[i].id === ej.id) return '<p class="fi-nt">' + _gEsc(nombreSesion(c.ses)) + ' · ' + (i + 1) + ' de ' + c.ejs.length + '</p>';
+      return '';
+    }
+    function _fiVestir(ej) {   // colores de la pantalla del ejercicio; sin nivel 3 se queda como estaba
+      var p = document.getElementById('pantalla-detalle-ejercicio'), on = _fiOn();
+      p.className = p.className.replace(/\s*\b(cn|fi|c-\w+)\b/g, '') + (on ? ' cn fi c-' + _fiCard(ej) : '');
+      if (on) {
+        document.getElementById('detalle-ej-cat').textContent = [_fiTipo(ej)[0], _fiNivel(ej)].filter(Boolean).join(' · ');
+        document.getElementById('volver-detalle-ej').textContent = '‹ ' + (_cnEs(origenDetalleEj) ? _cnNombre(origenDetalleEj) : origenDetalleEj === 'pantalla-detalle-sesion' ? 'Sesión' : 'Volver');
+      } else document.getElementById('volver-detalle-ej').textContent = '‹ Ejercicios';
+      return on;
+    }
+
+    function _fiVestirSes(c) {
+      var p = document.getElementById('pantalla-detalle-sesion'), k = _cnSesCont(c, nombreSesion(c)).filter(function(x){ return CN_CONT[x]; })[0];
+      p.className = p.className.replace(/\s*\b(cn|fi|c-\w+)\b/g, '') + (_fiOn() ? ' cn fi c-' + (k ? _cnCardDe(k).k : 'equipo') : '');
+    }
+
+    // ── Esquema animado con sus controles ───────────────────────────────
+    var _fiA = null;
+    function _fiMontar(caja, ctl, esc) {
+      if (_fiA) _fiA.on = false; _fiA = null;
+      caja = document.getElementById(caja); ctl = document.getElementById(ctl); if (!caja || !ctl || !esc) return;
+      var firma = '';
+      _fiA = new _fiPista.Escena(caja, esc, function(s){
+        var f = s.i + '|' + s.on + '|' + s.vista; if (f === firma) return; firma = f;
+        ctl.innerHTML = '<p class="fi-paso">' + _gEsc(esc.s[s.i].t) + '</p><div class="fi-ctl"><button type="button" class="fi-r" onclick="fiPlay()" aria-label="' + (s.on ? 'Parar' : 'Reproducir') + '">' + _fiI(s.on ? 'pausa' : 'play') + '</button><div class="fi-pts">' +
+          esc.s.map(function(x, i){ return '<button type="button" onclick="fiPaso(' + i + ')" aria-label="Paso ' + (i + 1) + '"' + (i === s.i ? ' aria-current="step"' : '') + '><i></i></button>'; }).join('') + '</div><button type="button" class="fi-lk" onclick="fiGirar()">' + _fiI('giro') + (s.vista === 'arriba' ? 'Desde la grada' : 'Desde arriba') + '</button></div>';
+      });
+    }
+    function fiPlay() { if (_fiA) { if (_fiA.on) _fiA.pausa(); else _fiA.play(); } }
+    function fiGirar() { if (_fiA) _fiA.girar(); }
+    function fiPaso(i) {
+      var s = _fiA, u = 0; if (!s) return; s.on = false; s.ir(i, 1);
+      var f = function(h){ if (s !== _fiA || s.on || s.i !== i) return; if (u) s.t += Math.min(60, h - u); u = h; s.pinta(); if (s.t < s.dur(i)) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }
+
+    // ── La sesión: cuánto dura, qué llevar y «Dar la clase» ─────────────
+    var FI_MATERIAL = [[/\bconos?\b/i, 'Conos'], [/minivalla|\bvallas?\b/i, 'Minivalla'], [/\baros?\b/i, 'Aros'], [/\bcubos?\b/i, 'Cubo'], [/\bpicas?\b/i, 'Picas'], [/\bgoma\b|\bcuerda\b/i, 'Goma o cuerda'], [/\bluces\b/i, 'Luces'], [/\bsillas?\b/i, 'Silla']];
+    function _fiMaterial(ejs) {
+      var t = ejs.map(function(e){ return [e.contenido, ejFaceta(e, 'variante_facil'), ejFaceta(e, 'variante_dificil')].join(' '); }).join(' ');
+      return (ejs.some(_esDeCarro) ? ['Carro'] : []).concat(FI_MATERIAL.filter(function(m){ return m[0].test(t); }).map(function(m){ return m[1]; }));
+    }
+    function _fiTira(ejs) { return '<span class="fi-tira" aria-hidden="true">' + ejs.map(function(e){ return '<i class="t-' + _fiTipo(e)[1] + '" style="flex:' + (_sesMin(e) || 10) + '"></i>'; }).join('') + '</span>'; }
+    function _fiSesHTML(sesion, ejs) {
+      if (!ejs.length) return '';
+      var tot = ejs.reduce(function(s, e){ return s + (_sesMin(e) || 10); }, 0), sin = ejs.filter(function(e){ return !_sesMin(e); }).length, mt = _fiMaterial(ejs), viva = _fpLeer();
+      var sigue = viva && viva.sid === sesion.id;
+      return '<div class="cn fi-ses"><div class="fi-crono"><b>' + tot + '′</b><span>' + ejs.length + (ejs.length === 1 ? ' ejercicio' : ' ejercicios') + (sin ? '<br>' + (sin === 1 ? '1 sin tiempo: cuenta 10′' : sin + ' sin tiempo: cuentan 10′') : '') + '</span></div>' + _fiTira(ejs) +
+        '<ul class="fi-ley">' + FI_TIPOS.filter(function(t){ return ejs.some(function(e){ return _fiTipo(e)[1] === t[1]; }); }).map(function(t){ return '<li class="t-' + t[1] + '"><i></i>' + (t[0] || 'Sin tipo') + '</li>'; }).join('') + '</ul>' +
+        (mt.length ? '<p class="fi-llevar"><b>Qué llevar:</b> ' + mt.join(', ').toLowerCase() + '</p>' : '') +
+        '<button type="button" class="fi-bt li" onclick="' + (sigue ? 'fpSeguir()' : 'fpSesion(' + Number(sesion.id) + ')') + '">' + _fiI('play') + (sigue ? 'Seguir con la clase' : 'Dar la clase') + '</button></div>';
+    }
+
+    // ── DAR LA CLASE ────────────────────────────────────────────────────
+    // La clase en marcha se guarda en este dispositivo (padel-pista): si se
+    // abre un vídeo, se bloquea el móvil o se cierra la app, se retoma con el
+    // reloj en su sitio. Caduca a las 4 horas.
+    var _fp = null, _fpT = null, _fpAudio = null, _fpLuz = null;
+    function _fpLeer() {
+      if (_fp) return _fp;
+      try { var d = JSON.parse(localStorage.getItem('padel-pista') || 'null'); if (d && _sbUser && d.uid === _sbUser.id && Date.now() - d.ts < 4 * 3600000) return d; } catch (e) {}
+      return null;
+    }
+    function _fpGuardar() { try { if (_fp) { _fp.ts = Date.now(); localStorage.setItem('padel-pista', JSON.stringify(_fp)); } else localStorage.removeItem('padel-pista'); } catch (e) {} }
+    function _fpAbrir(nom, ejs, sid) {
+      if (!ejs.length) return;
+      var viva = _fpLeer();
+      if (viva && !confirm('Tienes otra clase en marcha: «' + viva.nom + '». ¿Empezar esta?')) return;
+      _fp = { uid:_sbUser ? _sbUser.id : '', nom:nom, sid:sid || null, l:ejs.map(function(e){ return { id:e.id, m:_sesMin(e) || 10 }; }), i:0, q:(_sesMin(ejs[0]) || 10) * 60, on:false, fin:0, a:0, b:0, dif:'', notas:{}, acaba:false };
+      _fpGuardar(); _fpPintar();
+    }
+    function fpSesion(id) {
+      var s = leerClases().filter(function(c){ return c.id === id; })[0]; if (s) _fpAbrir(nombreSesion(s), _sesEjsOrdenados(s, leerEjercicios()), id);
+    }
+    function fpEjercicio(id) { var e = _ejsById()[id]; if (e) _fpAbrir(e.nombre, [e], null); }
+    function fpSeguir() { _fp = _fpLeer(); if (_fp) _fpPintar(); }
+    function _fpResta() { return _fp.on ? Math.round((_fp.fin - Date.now()) / 1000) : _fp.q; }
+    function _fpHora(s) { var a = Math.abs(s); return (s < 0 ? '+' : '') + Math.floor(a / 60) + ':' + ('0' + a % 60).slice(-2); }
+    function _fpOv() {
+      var ov = document.getElementById('fp-ov');
+      if (!ov) { ov = document.createElement('div'); ov.id = 'fp-ov'; ov.className = 'cn fp'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Dar la clase'); document.body.appendChild(ov); }
+      document.body.classList.add('fp-on'); return ov;
+    }
+    function _fpPintar(arriba) {
+      if (!_fp) return;
+      if (_fp.acaba) { _fpPintarFin(); return; }
+      var map = _ejsById();
+      _fp.l = _fp.l.filter(function(x){ return map[x.id]; });   // por si se borró una ficha con la clase abierta
+      if (!_fp.l.length) { fpCerrar(); return; }
+      _fp.i = Math.min(_fp.i, _fp.l.length - 1);
+      var ov = _fpOv(), ej = map[_fp.l[_fp.i].id], p = _fiPartes(ej), sg = _fp.l[_fp.i + 1], an = _fiEsc(ej), t = _fiTipo(ej)[1], cm = ov.querySelector('.fp-c'), y = cm ? cm.scrollTop : 0;
+      var fac = ejFaceta(ej, 'variante_facil'), dif = ejFaceta(ej, 'variante_dificil'), rep = ejFaceta(ej, 'repeticiones'), vids = ejVideos(ej), er = p.saca(/^Errores/i), cl = p.saca(/^Puntos clave/i), de = p.saca(/^Descripci/i), re = p.saca(/^Regla$/i), pu = p.saca(/^Puntuaci/i), cr = p.saca(/^Criterio/i), pi = p.saca(/^En pista$/i);
+      var bd = function(k, l){ return '<button type="button" aria-pressed="' + (_fp.dif === k) + '" onclick="fpDif(\'' + k + '\')">' + l + '</button>'; };
+      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpOcultar()" aria-label="Salir de la clase">' + _fiI('x') + '</button><div class="fp-seg" aria-hidden="true">' + _fp.l.map(function(x, i){ return '<i class="' + (i < _fp.i ? 'h' : i === _fp.i ? 'a' : '') + '" style="flex:' + x.m + '"></i>'; }).join('') + '</div><span>' + (_fp.i + 1) + ' de ' + _fp.l.length + '</span></div>' +
+        '<div class="fp-c"><div class="fi-dos"><div><h1>' + _gEsc(ej.nombre) + '</h1><div class="fp-reloj"><b id="fp-t"></b><button type="button" class="fi-r gr" id="fp-b" onclick="fpReloj()"></button><button type="button" class="fi-r cl" onclick="fpMin()" aria-label="Un minuto más">+1′</button></div>' + (rep ? '<p class="fi-rep">' + _gEsc(rep) + '</p>' : '') +
+        '<div class="fi-esc" id="fp-esc">' + (an ? '' : _fiPista.fija(_fiDibujo(ej), 380, 250, { m:10 })) + '</div><div id="fp-ctl"></div></div><div class="fi-md">' +
+        (fac || dif ? '<div class="fp-dif" role="group" aria-label="Dificultad">' + (fac ? bd('variante_facil', 'Más fácil') : '') + bd('', 'Normal') + (dif ? bd('variante_dificil', 'Más difícil') : '') + '</div>' + (_fp.dif ? '<div class="fi-caja"><p>' + _gEsc(ejFaceta(ej, _fp.dif)) + '</p></div>' : '') : '') +
+        ((t === 'tac' || t === 'jue' || t === 'com') && _fiJug(ej) !== 1 ? '<div class="fp-marc"><button type="button" onclick="fpPunto(\'a\')">Pareja A<b id="fp-a">' + _fp.a + '</b></button><button type="button" onclick="fpPunto(\'b\')">Pareja B<b id="fp-b2">' + _fp.b + '</b></button><button type="button" class="fi-lk" onclick="fpPunto(\'\')">Poner a cero</button></div>' : '') +
+        _fiMd(p.intro) + _fiMd(de) + (re ? '<div class="fi-caja">' + _fiMd(re) + '</div>' : '') + (er ? '<h2 class="mal">Corrige</h2>' + _fiMd(er) : '') + (cl ? '<h2>Fíjate en</h2>' + _fiMd(cl) : '') + (cr ? '<div class="fi-caja"><small>Pasa de fase cuando…</small>' + _fiMd(cr) + '</div>' : '') + (pu ? '<h2>Puntuación</h2>' + _fiMd(pu) : '') + (pi ? '<h2>En pista</h2>' + _fiMd(pi) : '') +
+        vids.map(function(v, i){ var yt = extraerIdYoutube(v); return '<button type="button" class="fi-bt" onclick="abrirLightboxVideo(' + (yt ? '\'' + _gEsc(yt) + '\'' : 'null') + ',\'' + _gEsc(String(v).replace(/['\\]/g, '')) + '\')">' + _fiI('play') + (vids.length > 1 ? 'Vídeo ' + (i + 1) : 'Ver el vídeo') + '</button>'; }).join('') +
+        '<h2><label for="fp-nota">Para la próxima</label></h2><textarea id="fp-nota" rows="2" placeholder="Lo que cambiarías de este ejercicio" oninput="fpNota(' + ej.id + ',this.value)">' + _gEsc(_fp.notas[ej.id] || '') + '</textarea></div></div></div>' +
+        '<div class="fp-p"><div><button type="button" class="fi-bt" onclick="fpIr(-1)" aria-label="Anterior"' + (_fp.i ? '' : ' disabled') + '>' + _fiI('ant') + '</button><button type="button" class="fi-bt li" onclick="fpIr(1)"><span>' + (sg ? 'Siguiente<small>' + _gEsc(map[sg.id].nombre) + '</small>' : 'Terminar') + '</span>' + _fiI(sg ? 'sig' : 'ok') + '</button></div></div>';
+      if (!arriba) ov.querySelector('.fp-c').scrollTop = y;
+      _fpTic(); _fpAndar(); if (an) _fiMontar('fp-esc', 'fp-ctl', an);
+    }
+    function _fpTic() {
+      var t = document.getElementById('fp-t'), b = document.getElementById('fp-b'); if (!_fp || !t) return;
+      var r = _fpResta(); t.textContent = _fpHora(r); t.className = r <= 0 ? 'fin' : '';
+      var f = String(_fp.on); if (b.getAttribute('data-on') !== f) { b.setAttribute('data-on', f); b.innerHTML = _fiI(_fp.on ? 'pausa' : 'play'); b.setAttribute('aria-label', _fp.on ? 'Parar el tiempo' : 'Empezar el tiempo'); }
+      if (_fp.on && r <= 0 && !_fp.pitado) { _fp.pitado = true; _fpGuardar(); if (r > -5) _fpPita(); }
+    }
+    function _fpAndar() { clearInterval(_fpT); _fpT = null; if (_fp && _fp.on) _fpT = setInterval(_fpTic, 250); _fpPantalla(); }
+    function _fpPita() {
+      try { [0, .25, .5].forEach(function(t){ var o = _fpAudio.createOscillator(), g = _fpAudio.createGain(); o.frequency.value = 880; g.gain.value = .25; o.connect(g); g.connect(_fpAudio.destination); o.start(_fpAudio.currentTime + t); o.stop(_fpAudio.currentTime + t + .15); }); } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    }
+    // La pantalla no se apaga mientras corre el tiempo (donde el móvil lo permite)
+    function _fpPantalla() {
+      try {
+        if (_fp && _fp.on && document.getElementById('fp-ov')) { if (!_fpLuz && navigator.wakeLock) { _fpLuz = 1; navigator.wakeLock.request('screen').then(function(l){ if (_fp && _fp.on) { _fpLuz = l; l.addEventListener('release', function(){ _fpLuz = null; }); } else { _fpLuz = null; l.release(); } }, function(){ _fpLuz = null; }); } }
+        else if (_fpLuz && _fpLuz.release) { _fpLuz.release(); _fpLuz = null; }
+      } catch (e) { _fpLuz = null; }
+    }
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden && _fp) { _fpTic(); _fpPantalla(); } });
+    function fpReloj() {
+      try { if (!_fpAudio) _fpAudio = new (window.AudioContext || window.webkitAudioContext)(); if (_fpAudio.state !== 'running') _fpAudio.resume(); } catch (e) {}
+      if (_fp.on) { _fp.q = _fpResta(); _fp.on = false; } else { _fp.fin = Date.now() + _fp.q * 1000; _fp.on = true; _fp.pitado = _fp.q <= 0; }
+      _fpGuardar(); _fpTic(); _fpAndar();
+    }
+    function fpMin() { if (_fp.on) _fp.fin += 60000; else _fp.q += 60; if (_fpResta() > 0) _fp.pitado = false; _fpGuardar(); _fpTic(); }
+    function fpDif(k) { _fp.dif = k; _fpGuardar(); _fpPintar(); }
+    function fpPunto(k) { if (k) _fp[k]++; else _fp.a = _fp.b = 0; _fpGuardar(); document.getElementById('fp-a').textContent = _fp.a; document.getElementById('fp-b2').textContent = _fp.b; }
+    function fpNota(id, v) { _fp.notas[id] = v; _fpGuardar(); }
+    function fpIr(d) {
+      if (_fp.i + d < 0) return;
+      if (_fp.i + d >= _fp.l.length) { _fp.q = _fpResta(); _fp.on = false; _fp.acaba = true; _fpGuardar(); _fpAndar(); _fpPintar(true); return; }
+      _fp.i += d; _fp.q = _fp.l[_fp.i].m * 60; _fp.dif = ''; _fp.a = _fp.b = 0; _fp.pitado = false;
+      if (_fp.on) _fp.fin = Date.now() + _fp.q * 1000;   // con el reloj en marcha, el siguiente empieza a contar
+      _fpGuardar(); _fpPintar(true);
+    }
+    function _fpPintarFin() {
+      var ov = _fpOv(), map = _ejsById();
+      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpVolver()" aria-label="Volver a la clase">' + _fiI('ant') + '</button><span></span></div><div class="fp-c"><div class="fp-fin"><h1>Clase terminada</h1><p>' + _gEsc(_fp.nom) + '</p><h2>Para la próxima</h2><p class="fi-nt">Lo que escribas se guarda en la ficha de cada ejercicio, con la fecha de hoy.</p>' +
+        _fp.l.map(function(x, i){ return '<label for="fp-n' + i + '">' + _gEsc(map[x.id] ? map[x.id].nombre : '') + '</label><textarea id="fp-n' + i + '" rows="2" oninput="fpNota(' + x.id + ',this.value)">' + _gEsc(_fp.notas[x.id] || '') + '</textarea>'; }).join('') + '</div></div><div class="fp-p"><div><button type="button" class="fi-bt li" onclick="fpTerminar()"><span>Guardar y cerrar</span>' + _fiI('ok') + '</button></div></div>';
+    }
+    function fpVolver() { _fp.acaba = false; _fpGuardar(); _fpPintar(true); }
+    function fpTerminar() {
+      var n = 0, notas = _fp.notas, ejs = leerEjercicios();
+      ejs.forEach(function(ej){ var t = String(notas[ej.id] || '').trim(); if (!t) return; if (!ej.mejoras) ej.mejoras = []; ej.mejoras.push({ fecha:hoyLocal(), texto:t }); n++; });
+      if (n) escribirEjercicios(ejs);
+      fpCerrar(); planToast(n ? (n === 1 ? 'Guardado en 1 ficha' : 'Guardado en ' + n + ' fichas') : 'Clase terminada');
+    }
+    function _fpQuitar() {
+      clearInterval(_fpT); if (_fiA) _fiA.on = false; _fiA = null;
+      var ov = document.getElementById('fp-ov'); if (ov) ov.remove(); document.body.classList.remove('fp-on'); _fpPantalla();
+      var id = _pantallaActiva();   // que se vea «Seguir con la clase» (o las notas nuevas) en lo que queda debajo
+      if (id === 'pantalla-detalle-sesion') _sesPintarContenido(); else if (id === 'pantalla-detalle-ejercicio' && ejActivoId) verEjercicio(ejActivoId, _fiOrigen()); else _cnRefrescar();
+    }
+    function fpCerrar() { _fp = null; _fpGuardar(); _fpQuitar(); }
+    function fpOcultar() {   // sin preguntar: la clase se queda en marcha y se retoma desde Inicio
+      if (_fp && !_fp.on && !_fp.i && _fp.q === _fp.l[0].m * 60 && !_fp.a && !_fp.b && !Object.keys(_fp.notas).length) { fpCerrar(); return; }
+      _fpQuitar(); planToast('La clase sigue abierta en Inicio');
+    }
+    window.addEventListener('popstate', function(){ if (document.getElementById('fp-ov')) fpOcultar(); });
+    function _fiOrigen() { var o = origenDetalleEj; return _cnEs(o) ? o : { 'pantalla-explorar-cat':'explorar', 'pantalla-detalle-sesion':'sesion', 'pantalla-plan-sesiones':'plan', 'pantalla-planificacion':'planif', 'pantalla-clases-niveles':'area' }[o] || 'ejercicios'; }
 
     function renderBottomNav(force){
       var nav = document.getElementById('appnav');
@@ -29988,7 +30549,7 @@
       escribirEjercicios(ejs);
       actualizarInicio();
       // Re-renderizar el detalle con la nueva valoración
-      verEjercicio(ejId, origenDetalleEj === 'pantalla-explorar-cat' ? 'explorar' : origenDetalleEj === 'pantalla-detalle-sesion' ? 'sesion' : 'ejercicios');
+      verEjercicio(ejId, _fiOrigen());
     }
 
     // ══════════════════════════════════════════
@@ -31253,24 +31814,26 @@
       document.getElementById('detalle-ej-cat').innerHTML =
         '<span style="background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:20px;font-size:12px;">' +
         (cat ? cat.nombre : 'Sin categoría') + '</span>';
-      document.getElementById('volver-detalle-ej').onclick = function(){ irA(origenDetalleEj); };
+      document.getElementById('volver-detalle-ej').onclick = function(){ irA(origenDetalleEj); if (_cnEs(origenDetalleEj)) window.scrollTo(0, _cn.y); };
 
-      var html = _ejCtxSesionHTML(ej, origen);
+      var _fi = typeof _fiVestir === 'function' && _fiVestir(ej);   // v0.454: ficha nueva, solo nivel 3
+      var html = _fi ? _fiFichaHTML(ej, origen) : _ejCtxSesionHTML(ej, origen);
 
-      html += _ejCuerpoHTML(ej, false);
+      if (!_fi) html += _ejCuerpoHTML(ej, false);
 
 
       // v0.317: dentro de una sesión, pasar al siguiente sin volver atrás
-      html += _ejNavSesionHTML(ej, origen);
+      if (!_fi) html += _ejNavSesionHTML(ej, origen);
 
       // Acciones
-      html += '<div class="acciones">' +
+      if (!_fi) html += '<div class="acciones">' +
         '<button class="btn btn-verde" style="flex:1;" onclick="irA(\'pantalla-nueva-mejora\');prepararMejora(' + ej.id + ')">✦ Añadir mejora</button>' +
         '<button class="btn btn-sec btn-sm" onclick="editarEjercicio(' + ej.id + ')">✏️</button>' +
         '<button class="btn btn-rojo btn-sm" onclick="borrarEjercicio(' + ej.id + ')">Borrar</button>' +
         '</div>';
 
       document.getElementById('detalle-ej-contenido').innerHTML = html;
+      if (_fi) _fiMontar('fi-esc', 'fi-ctl', _fiEsc(ej));
 
       document.querySelectorAll('.pantalla').forEach(function(p){ p.classList.remove('activa'); });
       document.getElementById('pantalla-detalle-ejercicio').classList.add('activa');
@@ -31302,7 +31865,7 @@
     }
 
     function volverAlDetalle() {
-      if (ejActivoId) verEjercicio(ejActivoId, origenDetalleEj === 'pantalla-explorar-cat' ? 'explorar' : origenDetalleEj === 'pantalla-detalle-sesion' ? 'sesion' : 'ejercicios');
+      if (ejActivoId) verEjercicio(ejActivoId, _fiOrigen())   /* v0.454: vuelve a su sitio de verdad */;
     }
 
     function guardarMejora() {
@@ -32304,7 +32867,7 @@
         else if (dest === 'pantalla-plan-sesiones')  renderPlanSesiones();
         else if (_cnEs(dest))                        _cnPintar(dest);
         else                                         mostrarPlanificacion();
-        window.scrollTo(0, 0);
+        window.scrollTo(0, typeof _cnEs === 'function' && _cnEs(dest) ? _cn.y : 0);
         return;
       }
       if (sesionOrigen === 'plan' && planSesCtx) {
@@ -32421,6 +32984,7 @@
                              : (sesionOrigen === 'planif') ? _rotPlanif : '‹ Sesiones';
 
       document.getElementById('detalle-sesion-titulo').textContent = nombreSesion(sesion);
+      if (typeof _fiVestirSes === 'function') _fiVestirSes(sesion);   // v0.454
       // v0.315: fuera la línea de fecha y temática. En pista sobra.
       // v0.317: su sitio lo ocupa el OBJETIVO, que ya viajaba del vault y no
       // se enseñaba en ninguna parte. Es «la idea» de la clase en una línea.
@@ -32638,7 +33202,8 @@
       if (!cont || !_sesVista) return;
       var sesion = leerClases().filter(function(c){ return c.id === _sesVista; })[0];
       if (!sesion) return;
-      var html = _sesSecuenciaHTML(sesion, _sesEjsOrdenados(sesion, leerEjercicios()));
+      var _ejsS = _sesEjsOrdenados(sesion, leerEjercicios());
+      var html = (typeof _fiOn === 'function' && _fiOn() && !_seqEdit ? _fiSesHTML(sesion, _ejsS) : '') + _sesSecuenciaHTML(sesion, _ejsS);   // v0.454
       if (!_sesSoloLectura) html += '<button class="btn btn-rojo" onclick="borrarSesion(' + sesion.id + ')">Borrar sesión</button>';   // v0.387
       cont.innerHTML = html;
     }
