@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.454.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.455.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,16 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.455.0 — INICIO Y CONTENIDOS, MÁS LIMPIOS (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
+    · Inicio: las seis tarjetas, sin dibujo y más bajas. Caben enteras en el
+      móvil.
+    · Contenido: cabecera corta, con los tres contenidos en una línea, y
+      Sesiones, Ejercicios, Vídeos y Claves como cuatro botones con su número.
+    · Sesiones: cada una en su tarjeta, con los minutos a la izquierda.
+    · Se retira el filtro de nivel. El nivel va marcado en cada sesión y
+      ejercicio, y lo de iniciación queda al final de cada lista.
 
   v0.454.0 — LA FICHA Y «DAR LA CLASE» (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
@@ -9086,11 +9096,11 @@
     /* Inicio */
     #cn-inicio, #cn-h1 { display:none; }
     #pantalla-inicio.cn #cn-inicio { display:block; margin-bottom:22px; }
-    #pantalla-inicio.cn .cabecera { background:none; border:0; box-shadow:none; color:var(--t); width:100%; max-width:860px; margin:0 auto; padding:calc(26px + env(safe-area-inset-top)) 18px 0; }
+    #pantalla-inicio.cn .cabecera { background:none; border:0; box-shadow:none; color:var(--t); width:100%; max-width:860px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top)) 18px 0; }
     #pantalla-inicio.cn .cabecera::before, #pantalla-inicio.cn .cabecera::after { display:none; }
     #pantalla-inicio.cn .cab-etiqueta, #pantalla-inicio.cn .cab-titulo, #pantalla-inicio.cn .cab-sub { display:none; }
-    #pantalla-inicio.cn #cn-h1 { display:block; font-size:clamp(34px,10vw,44px); line-height:1.05; margin:52px 0 0; padding-bottom:6px; }
-    #pantalla-inicio.cn .cab-perfil-btn { background:var(--bg2); top:calc(20px + env(safe-area-inset-top)) !important; right:18px; }
+    #pantalla-inicio.cn #cn-h1 { display:block; font-size:clamp(22px,6.4vw,30px); line-height:44px; margin:0; padding-right:104px; white-space:nowrap; }
+    #pantalla-inicio.cn .cab-perfil-btn { background:var(--bg2); top:calc(16px + env(safe-area-inset-top)) !important; right:18px; }
     #pantalla-inicio.cn .cab-campana { right:70px; }
     #pantalla-inicio.cn #home-plan-otros { display:none; }
     #pantalla-inicio.cn .contenido { gap:14px; }
@@ -9102,17 +9112,14 @@
     .cn-q input::placeholder { color:var(--t2); opacity:1; }
     .cn-q input::-webkit-search-cancel-button { display:none; }
     .cn-q button { width:44px; height:44px; border:0; background:none; color:var(--t2); font-size:18px; }
-    .cn-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .cn-card { position:relative; height:192px; border:0; border-radius:14px; padding:0 14px 13px; overflow:hidden; color:#fff; background:var(--c); text-align:left; display:flex; flex-direction:column; justify-content:flex-end; }
-    .cn-card svg { position:absolute; left:0; top:-6px; width:100%; height:146px; }
-    .cn-card::after { content:""; position:absolute; left:0; right:0; bottom:0; height:88px; background:linear-gradient(#0000,var(--c) 38%); }
-    .cn-card b, .cn-card small { position:relative; z-index:1; }
+    .cn-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .cn-card { min-height:86px; border:0; border-radius:14px; padding:12px; color:#fff; background:var(--c); text-align:left; display:flex; flex-direction:column; justify-content:center; }
     .cn-card b { font:700 min(23px,5.4vw)/1.05 'Barlow Condensed',sans-serif; letter-spacing:-.2px; white-space:nowrap; }
     .cn-card small { font-size:14px; font-weight:500; line-height:1.2; margin-top:3px; }
     .cn-viva { width:100%; display:flex; align-items:center; gap:12px; border:0; border-radius:14px; background:var(--t); color:#fff; padding:12px 14px; margin-bottom:12px; text-align:left; }
     .cn-viva .fi-i { color:var(--li); } .cn-viva b { display:block; font:700 22px/1.05 'Barlow Condensed',sans-serif; } .cn-viva small { font-size:15px; }
     .cn-card:active, .cn-eq:active, .cn-row:active, .cn-vid:active { filter:brightness(.94); }
-    .cn-eq { width:100%; min-height:60px; margin-top:12px; border:0; border-radius:12px; background:var(--li); color:var(--t); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; text-align:left; }
+    .cn-eq { width:100%; min-height:60px; margin-top:10px; border:0; border-radius:12px; background:var(--li); color:var(--t); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; text-align:left; }
     .cn-eq b { display:block; font:700 23px/1 'Barlow Condensed',sans-serif; }
     .cn-eq small { font-size:14px; font-weight:500; }
     .cn-ps { display:flex; gap:4px; flex:none; }
@@ -9120,8 +9127,7 @@
     .cn-link { min-height:44px; border:0; background:none; color:var(--az); font-size:16px; font-weight:600; padding:6px 0; text-align:left; }
     /* Cabeceras de color */
     .cn-cab { background:var(--c); color:#fff; padding:calc(18px + env(safe-area-inset-top)) 0 18px; }
-    .cn-cab { position:relative; overflow:hidden; } .cn-cab > div { position:relative; z-index:1; }
-    .cn-cab > div { max-width:860px; margin:0 auto; padding:0 18px; }
+        .cn-cab > div { max-width:860px; margin:0 auto; padding:0 18px; }
     .cn-cab h1 { font-size:clamp(42px,12.5vw,52px); line-height:.98; letter-spacing:-.3px; }
     .cn-cab p { font-size:18px; font-weight:500; margin-top:4px; }
     .cn-bk { display:inline-flex; align-items:center; gap:4px; min-height:44px; border:0; background:none; color:#fff; font-size:17px; font-weight:600; padding:0 12px 0 0; margin-left:-4px; }
@@ -9141,20 +9147,23 @@
     .cn-vid svg { width:24px; height:24px; color:var(--li); }
     .cn-vid b { font-size:16px; font-weight:600; line-height:1.18; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .cn-row { width:100%; display:flex; align-items:center; gap:13px; min-height:64px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:9px 0; }
-    .cn-row span:last-child { min-width:0; }
-    .cn-row b, .cn-ses b { display:block; font-size:17px; font-weight:600; line-height:1.22; }
-    .cn-row small, .cn-ses small { display:block; font-size:15px; color:var(--t2); margin-top:3px; line-height:1.3; font-weight:500; }
-    .cn-row em { font-style:normal; font-size:14px; font-weight:600; color:var(--az); }
-    .cn-ses { display:block; width:100%; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:14px 0; }
-    .cn-ses b { font-size:18px; margin-bottom:9px; } .cn-ses small { margin-top:7px; }
-    .cn-tabs { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--ln); padding-top:env(safe-area-inset-top); }
-    .cn-tabs > div { max-width:860px; margin:0 auto; padding:0 18px; display:flex; justify-content:space-between; gap:4px; }
-    .cn-tabs button { min-height:54px; border:0; border-bottom:4px solid #0000; background:none; color:var(--t2); font-size:16px; font-weight:600; padding:4px 0 0; white-space:nowrap; }
-    .cn-tabs em { font-style:normal; font-size:14px; font-weight:500; margin-left:4px; } .cn-tabs [aria-selected=true] { color:var(--t); border-color:var(--az); }
-    .cn-chips, .cn-herm { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -18px 12px; padding:3px 18px; } .cn-chips::-webkit-scrollbar, .cn-herm::-webkit-scrollbar { display:none; }
+    .cn-que { flex:1; min-width:0; }
+    .cn-row b { display:block; font-size:17px; font-weight:600; line-height:1.22; }
+    .cn-row small { display:block; font-size:15px; color:var(--t2); margin-top:3px; line-height:1.3; font-weight:500; }
+    .cn-corta { padding:calc(6px + env(safe-area-inset-top)) 0 0; }
+    .cn-sup { display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:500; }
+    .cn-herm { display:flex; align-items:center; gap:22px; overflow-x:auto; scrollbar-width:none; margin:0 -18px; padding:0 18px; } .cn-herm::-webkit-scrollbar { display:none; }
+    .cn-herm > * { flex:none; min-height:48px; border:0; border-bottom:4px solid #0000; background:none; color:#ffffffd0; padding:0; } .cn-herm h1, .cn .cn-herm button { font:700 30px/44px 'Barlow Condensed',sans-serif; letter-spacing:-.2px; } .cn-cab .cn-herm h1 { color:#fff; border-color:var(--li); }
+    .cn-tabs { position:sticky; top:0; z-index:20; background:var(--c); padding:calc(12px + env(safe-area-inset-top)) 0 14px; margin-top:-1px; }
+    .cn-tabs > div { max-width:860px; margin:0 auto; padding:0 18px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .cn-tabs button { min-height:58px; border:0; border-radius:12px; background:var(--c2); color:#fff; font-size:15px; font-weight:600; line-height:1.15; padding:5px 0 7px; } .cn-tabs b { display:block; font:700 25px/1.05 'Barlow Condensed',sans-serif; } .cn-tabs [aria-selected=true] { background:var(--li); color:var(--t); }
+    .cn-ses { width:100%; display:flex; border:0; border-radius:14px; overflow:hidden; background:var(--bg2); color:var(--t); text-align:left; padding:0; margin-bottom:10px; }
+    .cn-min { flex:none; width:66px; background:var(--c); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:14px; font-weight:500; } .cn-min b { font:700 34px/1 'Barlow Condensed',sans-serif; }
+    .cn-ses .cn-que { padding:11px 13px 12px; } .cn-ses .cn-que > b { display:block; font:700 23px/1.08 'Barlow Condensed',sans-serif; margin:4px 0 5px; } .cn-ses .cn-que > b::first-letter { text-transform:uppercase; } .cn-ses small { display:block; font-size:15px; font-weight:500; line-height:1.25; color:var(--t2); }
+    .cn-sob { display:flex; align-items:center; justify-content:space-between; gap:8px; } .cn-row .cn-sob { justify-content:flex-start; margin-top:6px; } .cn-row em { font-style:normal; font-size:14px; font-weight:600; color:var(--az); }
+    .cn-nv { flex:none; border-radius:6px; padding:2px 8px 3px; font:600 14px/1.3 'Barlow',sans-serif; } .n-iniciacion { background:#c9eedd; color:#07543f; } .n-avanzado { background:#cfe2fb; color:#0b3f80; } .n-competicion { background:#10212b; color:#dff24a; }
+    .cn-chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -18px 12px; padding:3px 18px; } .cn-chips::-webkit-scrollbar { display:none; }
     .cn-chips button { flex:none; min-height:44px; padding:0 15px; border:0; border-radius:22px; background:var(--bg2); color:var(--t); font-size:16px; font-weight:600; } .cn-chips [aria-pressed=true] { background:var(--t); color:#fff; }
-    .cn-herm { margin:12px -18px 0; } .cn-herm button { flex:none; min-height:44px; border:0; border-radius:10px; background:var(--c2); color:#fff; font-size:16px; font-weight:600; padding:0 16px; } .cn-herm [aria-current] { background:var(--li); color:var(--t); }
-    .cn-dib { position:absolute; right:-34px; top:calc(4px + env(safe-area-inset-top)); width:250px; } .cn-dib svg { display:block; width:100%; }
     .cn-gr { width:100%; display:flex; align-items:center; gap:11px; min-height:62px; border:0; background:none; color:var(--t); text-align:left; padding:0; } .cn-gr > i { width:12px; height:34px; border-radius:4px; background:var(--k); flex:none; } .cn-gr > span { flex:1; min-width:0; }
     .cn-gr b { display:block; font:700 23px/1.1 'Barlow Condensed',sans-serif; } .cn-gr small { font-size:14px; font-weight:500; color:var(--t2); } .cn-gr em { font:700 22px 'Barlow Condensed',sans-serif; }
     .cn-add { width:100%; margin-bottom:12px; }
@@ -9165,7 +9174,7 @@
     .cn-game p { font-size:16.5px; line-height:1.3; margin:6px 0; }
     .cn-game small { font-size:15px; font-weight:600; color:var(--az); }
     .cn-reglas { padding-left:20px; margin:0; } .cn-reglas li { margin-bottom:8px; line-height:1.45; }
-    @media (min-width:700px) { .cn-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } #pantalla-inicio.cn #cn-h1 { margin-top:8px; } .cn-card { height:220px; } .cn-card svg { height:176px; } .cn-card b { font-size:25px; } .cn-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; } .cn-tabs > div { justify-content:flex-start; gap:30px; } .cn-dib { right:max(18px,calc(50vw - 430px)); top:-8px; width:300px; } }
+    @media (min-width:700px) { .cn-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } .cn-card b { font-size:25px; } .cn-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; } .cn-ses { margin-bottom:14px; } }
     /* ══ FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══ */
     .t-cal{--k:#f0a020}.t-sim{--k:#2f86ee}.t-com{--k:#0d9a86}.t-tac{--k:#7a5bd0}.t-jue{--k:#e0502f}.t-equ{--k:#10212b}.t-otr{--k:#8a9aa3}
     .fi-i { width:24px; height:24px; flex:none; display:block; }
@@ -9209,6 +9218,7 @@
     .fp-p { border-top:1px solid var(--ln); padding:10px 18px calc(12px + env(safe-area-inset-bottom)); } .fp-p > div { display:flex; gap:10px; max-width:1060px; margin:0 auto; } .fp-p .fi-bt { margin:0; width:auto; min-height:62px; } .cn .fp-p .li { flex:1; justify-content:space-between; text-align:left; } .fp-p span { min-width:0; } .fp-p small { display:block; font-size:14px; font-weight:500; margin-top:2px; }
     @media (min-width:900px) { .fi-dos { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:40px; align-items:start; } .fi-dos > div:first-child { position:sticky; top:18px; } .fp .fi-dos > div:first-child { top:0; } .fi-dif { grid-template-columns:1fr 1fr; } .fi-pie > div { justify-content:flex-end; } .fi-pie .fi-bt { flex:0 1 240px; } .fi-ses .fi-bt { width:260px; } }
     @media (max-width:374px) { .cn-tabs em { display:none; } }
+    .fi-ses .fi-crono .cn-nv { margin-left:auto; align-self:center; font-size:14px; } .fi-ses .n-iniciacion { color:#07543f; } .fi-ses .n-avanzado { color:#0b3f80; } .fi-ses .n-competicion { color:#dff24a; } .pantalla.fi .cab-sub .cn-nv { margin-left:6px; opacity:1; }
     .vid-add { width:100%; margin:0 0 10px; }
     /* v0.434 — Vídeos al estilo de Avanzado */
     .cabecera > .vid-cab-add { float:right; clear:right; position:relative; z-index:5; margin:0 -6px 6px 12px; padding:5px 12px;
@@ -12992,7 +13002,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.454.0';
+    var APP_VERSION = '0.455.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -29113,7 +29123,7 @@
     var _navOrdenActual = null;
     // ══ CONTENIDOS — la app se abre por lo que quieres trabajar (nivel 3) ══
     // Seis tarjetas fijas → contenido (y sus hermanos en la misma cabecera) →
-    // siempre Sesiones, Ejercicios, Vídeos y Claves, con el nivel como filtro. No guarda ni mueve nada: coloca lo
+    // siempre Sesiones, Ejercicios, Vídeos y Claves. El nivel no filtra: va marcado en cada una. No guarda ni mueve nada: coloca lo
     // que ya hay leyendo el golpe y la situación de cada ficha, así que lo
     // nuevo que llegue de Obsidian se coloca solo.
     var CN_CARDS = [
@@ -29134,8 +29144,7 @@
       decisiones:{ l:'Decisiones', gt:[], v:'tactica' }, roles:{ l:'Roles', gt:[], v:'tactica' }, mental:{ l:'Mental', gt:[], v:'tactica' }
     };
     var CN_CORTE = 8;
-    var CN_PORT = { por3:'remate', por4:'remate', decisiones:'juego', roles:'juego', mental:'nada' };   // dibujo de la cabecera
-    var _cn = { card:'dominar', cont:'bandeja', nivel:'', sec:'', jug:'', ab:{}, y:0, q:'', mas:{}, eq:{ jug:'', pis:'', niv:'' } };
+    var _cn = { card:'dominar', cont:'bandeja', sec:'', jug:'', ab:{}, y:0, q:'', mas:{}, eq:{ jug:'', pis:'', niv:'' } };
     var _cnCache = null, _cnVidUid = null;
     function _cnOn() { return _vidPermitido(); }
     function _cnCardDe(cont) { return CN_CARDS.filter(function(c){ return c.c.indexOf(cont) >= 0; })[0]; }
@@ -29189,6 +29198,9 @@
       return _cnUnicos(out);
     }
     function _cnNivelEj(ej) { var n = parseInt(ejFaceta(ej, 'nivel') || ej.nivel, 10); return n === 4 ? 'competicion' : n === 3 ? 'avanzado' : n ? 'iniciacion' : ''; }
+    // Individual es una etiqueta y equipo un apartado: el nivel lo dicen sus ejercicios
+    function _cnNivelSes(c, mapEj) { var n = nivelDeSesion(c, mapEj); if (n === 'individual') n = nivelDeSesion({ ejercicioIds:c.ejercicioIds }, mapEj); return n === 'equipo' ? '' : n; }
+    function _cnNiv(k) { var n = _vidMeta(VID_NIVELES, k); return n ? '<span class="cn-nv n-' + n.k + '">' + n.l + '</span>' : ''; }
     var CN_JUG = { '1+a':'Individual', '1+m':'Individual', '2+a':'2 jugadores', '3+a':'3 jugadores', '2v0':'2 jugadores', '1v1':'2 jugadores', '1+1':'2 jugadores', '2j':'2 jugadores', '3j':'3 jugadores', '4j':'4 jugadores', '2v2':'4 jugadores', 'equipo':'Grupo', 'todos-con-todos':'Grupo', 'rotación-capitán':'Grupo' };
 
     // Todo en un formato común. Se rehace al entrar en cada pantalla.
@@ -29229,10 +29241,9 @@
       leerClases().forEach(function(c){
         var nom = nombreSesion(c, mapEj), nv = nivelDeSesion(c, mapEj), n = (c.ejercicioIds || []).length, ind = nv === 'individual';
         var eq = nv === 'equipo';
-        // Individual es una etiqueta: el nivel lo dicen sus ejercicios
-        if (ind) nv = nivelDeSesion({ ejercicioIds:c.ejercicioIds }, mapEj);
+        nv = _cnNivelSes(c, mapEj);
         add({ tipo:'sesion', t:nom, sub:j([ind ? 'Individual' : '', n + (n === 1 ? ' ejercicio' : ' ejercicios')]), claves:[ind ? 'individual' : '', niv(nv), c.golpes, c.bloque].join(' '),
-              texto:c.objetivo, c:eq ? ['equipo'] : _cnSesCont(c, nom), nivel:eq ? '' : nv, ses:c, fn:'cnSes(' + Number(c.id) + ')' });
+              texto:c.objetivo, c:eq ? ['equipo'] : _cnSesCont(c, nom), nivel:nv, ses:c, fn:'cnSes(' + Number(c.id) + ')' });
       });
       return (_cnCache = out);
     }
@@ -29242,17 +29253,19 @@
     var _CN_ATRAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
     var _CN_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
     function _cnPistas(n) { return '<span class="cn-ps" aria-hidden="true">' + new Array(n + 1).join('<i></i>') + '</span>'; }
-    function _cnCab(card, atras, fn, titulo, extra, dib, sobre) {
-      return '<div class="cn-cab c-' + card + '">' + (dib ? '<span class="cn-dib">' + dib + '</span>' : '') + '<div><button type="button" class="cn-bk" onclick="' + fn + '">' + _CN_ATRAS + _gEsc(atras) + '</button>' + (sobre ? '<p>' + _gEsc(sobre) + '</p>' : '') + '<h1>' + _gEsc(titulo) + '</h1>' + (extra || '') + '</div></div>';
+    function _cnCab(card, atras, fn, titulo, extra) {
+      return '<div class="cn-cab c-' + card + '"><div><button type="button" class="cn-bk" onclick="' + fn + '">' + _CN_ATRAS + _gEsc(atras) + '</button><h1>' + _gEsc(titulo) + '</h1>' + (extra || '') + '</div></div>';
     }
     function _cnFila(x) {
       if (x.ses) {
-        var m = _ejsById(), l = (x.ses.ejercicioIds || []).map(function(i){ return m[i]; }).filter(Boolean), t = l.reduce(function(s, e){ return s + (_sesMin(e) || 10); }, 0), n = _vidMeta(VID_NIVELES, x.nivel);
-        return '<button type="button" class="cn-ses" onclick="' + x.fn + '"><b>' + _gEsc(x.t) + '</b>' + _fiTira(l) + '<small>' + [t + ' min', x.sub, n ? n.l : ''].filter(Boolean).map(_gEsc).join(' · ') + '</small></button>';
+        // «Pared — Salir con dirección»: lo de antes de la raya va pequeño, encima
+        var m = _ejsById(), min = (x.ses.ejercicioIds || []).reduce(function(s, i){ return s + (m[i] ? _sesMin(m[i]) || 10 : 0); }, 0), p = x.t.split(' — '), sobre = p.length > 1 ? p.shift() : '';
+        var aqui = !_cn.q && x.c.indexOf(_cn.cont) >= 0 ? _cn.cont : x.c[0];
+        return '<button type="button" class="cn-ses c-' + (CN_CONT[aqui] ? _cnCardDe(aqui).k : 'equipo') + '" onclick="' + x.fn + '"><span class="cn-min"><b>' + min + '</b>min</span><span class="cn-que"><span class="cn-sob"><small>' + _gEsc(sobre) + '</small>' + _cnNiv(x.nivel) + '</span><b>' + _gEsc(p.join(' — ')) + '</b><small>' + _gEsc(x.sub) + '</small></span></button>';
       }
-      var ej = x.ej, sub = ej ? [_sesMin(ej) ? _sesMin(ej) + ' min' : '', _fiJugTxt(ej), _fiNivel(ej)].filter(Boolean).join(' · ') : x.sub;
+      var ej = x.ej, sub = ej ? [_sesMin(ej) ? _sesMin(ej) + ' min' : '', _fiJugTxt(ej)].filter(Boolean).join(' · ') : x.sub;
       var mas = ej ? [_fiEsc(ej) ? 'Esquema animado' : '', x.vid ? 'Vídeo' : ''].filter(Boolean).join(' y ').replace(' y V', ' y v') : '';
-      return '<button type="button" class="cn-row" onclick="' + x.fn + '">' + (ej ? _fiMini(_fiDibujo(ej)) : '') + '<span><b>' + _gEsc(x.t) + '</b><small>' + _gEsc(sub) + '</small>' + (mas ? '<em>' + mas + '</em>' : '') + '</span></button>';
+      return '<button type="button" class="cn-row" onclick="' + x.fn + '">' + (ej ? _fiMini(_fiDibujo(ej)) : '') + '<span class="cn-que"><b>' + _gEsc(x.t) + '</b><small>' + _gEsc(sub) + '</small>' + (ej && (x.nivel || mas) ? '<span class="cn-sob">' + _cnNiv(x.nivel) + (mas ? '<em>' + mas + '</em>' : '') + '</span>' : '') + '</span></button>';
     }
     function _cnLista(clave, l) {
       var todos = _cn.mas[clave] || l.length <= CN_CORTE + 2;
@@ -29284,7 +29297,7 @@
       if (!q) {
         var viva = _fpLeer();
         h = (viva ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(viva.nom) + '</small></span></button>' : '') + '<div class="cn-cards">' + CN_CARDS.map(function(c){
-          return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnAbrir(\'' + c.c[0] + '\')">' + _fiPista.fija(FI_PORT[c.k], 230, 190, { m:2 }) + '<b>' + c.l + '</b><small>' + c.d + '</small></button>';
+          return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnAbrir(\'' + c.c[0] + '\')"><b>' + c.l + '</b><small>' + c.d + '</small></button>';
         }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button>';
         var sueltos = _cnItems().filter(function(x){ return !x.c.length; });
         if (sueltos.length) h += '<button type="button" class="cn-link" onclick="cnSueltos()">Sin colocar: ' + sueltos.length + '</button>';
@@ -29325,7 +29338,6 @@
 
     // ── Contenido ───────────────────────────────────────────────────────
     function cnAbrir(k) { _cn.cont = k; _cn.card = _cnCardDe(k).k; _cn.sec = ''; _cn.jug = ''; _cn.ab = {}; _cn.mas = {}; if (_pantallaActiva() === 'pantalla-contenido') mostrarContenido(); else irA('pantalla-contenido'); }
-    function cnNivel(k) { _cn.nivel = k; mostrarContenido(); }
     function cnSec(k) { _cn.sec = k; mostrarContenido(); var t = document.querySelector('#pantalla-contenido .cn-tabs'); if (t && window.scrollY > t.offsetTop) window.scrollTo(0, t.offsetTop); }
     function cnJug(k) { _cn.jug = k; _cn.ab = {}; mostrarContenido(); }
     function cnGrupo(k, v) { _cn.ab[k] = v; mostrarContenido(); }
@@ -29336,13 +29348,14 @@
       _cnCache = null;
       var k = _cn.cont, m = CN_CONT[k], card = _cnCardDe(k), nombre = m.l.toLowerCase(), y = window.scrollY;
       var todos = _cnItems().filter(function(x){ return x.c.indexOf(k) >= 0; });
-      var de = function(t, sinNivel){ return todos.filter(function(x){ return x.tipo === t && (sinNivel || !_cn.nivel || !x.nivel || x.nivel === _cn.nivel); }); };
-      var se = de('sesion'), ej = de('ejercicio'), vi = de('video', 1).concat(de('ejercicio', 1).filter(function(x){ return x.vid; })), cl = de('clave', 1);
-      if (!_cn.sec) _cn.sec = de('sesion', 1).length || !de('ejercicio', 1).length ? 'sesion' : 'ejercicio';
+      // Iniciación, al final: es otro trabajo y no se mezcla con lo demás
+      var de = function(t){ var l = todos.filter(function(x){ return x.tipo === t; }), ini = function(x){ return x.nivel === 'iniciacion' && t !== 'video'; }; return l.filter(function(x){ return !ini(x); }).concat(l.filter(ini)); };
+      var se = de('sesion'), ej = de('ejercicio'), vi = de('video').concat(ej.filter(function(x){ return x.vid; })), cl = de('clave');
+      if (!_cn.sec) _cn.sec = se.length || !ej.length ? 'sesion' : 'ejercicio';
       var chips = function(fn, val, o, rot){ return '<div class="cn-chips" role="group" aria-label="' + rot + '">' + o.map(function(x){ return '<button type="button" aria-pressed="' + (x[0] === val) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>'; };
-      var vacio = function(t, que){ var n = de(t, 1).length; return '<p class="cn-vac">' + (n ? 'Nada de este nivel. Hay ' + n + ' en otros.' : 'Todavía no hay ' + que + ' de ' + nombre + '.') + '</p>' + (n ? '<button type="button" class="cn-link" onclick="cnNivel(\'\')">Ver todos los niveles</button>' : ''); };
-      var niveles = chips('cnNivel', _cn.nivel, [['', 'Todos']].concat(VID_NIVELES.map(function(n){ return [n.k, n.l]; })), 'Nivel'), h = '';
-      if (_cn.sec === 'sesion') h = niveles + (se.length ? '<div class="cn-2">' + se.map(_cnFila).join('') + '</div>' : vacio('sesion', 'sesiones'));
+      var vacio = function(que){ return '<p class="cn-vac">Todavía no hay ' + que + ' de ' + nombre + '.</p>'; };
+      var h = '';
+      if (_cn.sec === 'sesion') h = (se.length ? '<div class="cn-2">' + se.map(_cnFila).join('') + '</div>' : vacio('sesiones'));
       if (_cn.sec === 'ejercicio') {
         var js = ej.map(function(x){ return _fiJug(x.ej); }).filter(function(j, i, a){ return j && a.indexOf(j) === i; }).sort(), op = [['', 'Todos']].concat(js.map(function(j){ return [String(j), j + (j === 1 ? ' jugador' : ' jugadores')]; }));
         var sin = function(x){ return !_fiJug(x.ej) && !_fiEsGrupo(x.ej); };
@@ -29352,19 +29365,19 @@
         if (!op.some(function(o){ return o[0] === _cn.jug; })) _cn.jug = '';
         var f = _cn.jug, l = ej.filter(function(x){ return !f || (f === 'v' ? x.vid : f === 'g' ? _fiEsGrupo(x.ej) : f === '0' ? sin(x) : String(_fiJug(x.ej)) === f); });
         var gr = FI_TIPOS.map(function(t){ return [t, l.filter(function(x){ return _fiTipo(x.ej)[1] === t[1]; })]; }).filter(function(g){ return g[1].length; });
-        h = niveles + (ej.length ? (op.length > 2 ? chips('cnJug', f, op, 'Jugadores') : '') + gr.map(function(g, i){
+        h = (ej.length ? (op.length > 2 ? chips('cnJug', f, op, 'Jugadores') : '') + gr.map(function(g, i){
           var t = g[0], ab = _cn.ab[t[1]] === undefined ? (i === 0 || l.length <= 10) : _cn.ab[t[1]];
           return '<button type="button" class="cn-gr t-' + t[1] + '" aria-expanded="' + ab + '" onclick="cnGrupo(\'' + t[1] + '\',' + !ab + ')"><i></i><span><b>' + (t[0] || 'Otros') + '</b><small>' + t[2] + '</small></span><em>' + g[1].length + '</em>' + _fiI(ab ? 'sube' : 'baja') + '</button>' + (ab ? '<div class="cn-2">' + g[1].map(_cnFila).join('') + '</div>' : '');
-        }).join('') : vacio('ejercicio', 'ejercicios'));
+        }).join('') : vacio('ejercicios'));
       }
-      if (_cn.sec === 'video') h = '<button type="button" class="fi-bt cn-add" onclick="cnVideoNuevo()">' + _fiI('mas') + 'Añadir un vídeo de ' + nombre + '</button>' + (vi.length ? _cnVids(vi) : vacio('video', 'vídeos'));
-      if (_cn.sec === 'clave') h = cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('clave', 'claves');
-      var tabs = [['sesion', 'Sesiones', se], ['ejercicio', 'Ejercicios', ej], ['video', 'Vídeos', vi], ['clave', 'Claves', cl]].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_cn.sec === t[0]) + '" onclick="cnSec(\'' + t[0] + '\')">' + t[1] + '<em>' + t[2].length + '</em></button>'; }).join('');
-      var herm = '<div class="cn-herm">' + card.c.map(function(c){ return '<button type="button"' + (c === k ? ' aria-current="page"' : '') + ' onclick="cnAbrir(\'' + c + '\')">' + CN_CONT[c].l + '</button>'; }).join('') + '</div>';
-      document.getElementById('pantalla-contenido').innerHTML = _cnCab(card.k, 'Inicio', 'irA(\'pantalla-inicio\')', m.l, herm, _fiPista.fija(FI_GOLPE[CN_PORT[k] || k] || FI_PORT[card.k], 300, 210, { m:2 }), card.l) + '<div class="cn-tabs" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
+      if (_cn.sec === 'video') h = '<button type="button" class="fi-bt cn-add" onclick="cnVideoNuevo()">' + _fiI('mas') + 'Añadir un vídeo de ' + nombre + '</button>' + (vi.length ? _cnVids(vi) : vacio('vídeos'));
+      if (_cn.sec === 'clave') h = cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('claves');
+      var tabs = [['sesion', 'Sesiones', se], ['ejercicio', 'Ejercicios', ej], ['video', 'Vídeos', vi], ['clave', 'Claves', cl]].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_cn.sec === t[0]) + '" onclick="cnSec(\'' + t[0] + '\')"><b>' + t[2].length + '</b>' + t[1] + '</button>'; }).join('');
+      var herm = '<div class="cn-herm">' + card.c.map(function(c){ return c === k ? '<h1>' + m.l + '</h1>' : '<button type="button" onclick="cnAbrir(\'' + c + '\')">' + CN_CONT[c].l + '</button>'; }).join('') + '</div>';
+      document.getElementById('pantalla-contenido').innerHTML = '<div class="cn-cab cn-corta c-' + card.k + '"><div><div class="cn-sup"><button type="button" class="cn-bk" onclick="irA(\'pantalla-inicio\')">' + _CN_ATRAS + 'Inicio</button><span>' + card.l + '</span></div>' + herm + '</div></div><div class="cn-tabs c-' + card.k + '" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
       if (_pantallaActiva() === 'pantalla-contenido') window.scrollTo(0, y);
     }
-    function cnVideoNuevo() { vidNuevo(); _vidForm.golpe = CN_CONT[_cn.cont].v; if (_cn.nivel) _vidForm.nivel = _cn.nivel; _vidPintarForm(); }
+    function cnVideoNuevo() { vidNuevo(); _vidForm.golpe = CN_CONT[_cn.cont].v; _vidPintarForm(); }
 
     // ── Equipo ──────────────────────────────────────────────────────────
     // Los dos primeros son como los explica Alex; el resto sale de sus fichas.
@@ -29631,14 +29644,6 @@
       nada: { p: { a1: [3, 15], a2: [7, 15] } }
     };
     /* Las seis portadas y Equipo */
-    var FI_PORT = {
-      defensa: { z: [[0, 16.95, 10, 20]], p: { a1: [2.8, 18], a2: [7, 18] }, b: [[7.5, 17.8, .8], [2.4, 2, 0, 4.4]] },
-      ganar: { z: [[0, 10, 10, 13.6]], p: { a1: [2.8, 13], a2: [7.2, 13], b1: [3, 3], b2: [7, 3] }, b: [[7.6, 17.4, .9], [7.2, 2.6, 0, 1.2]] },
-      dominar: { z: [[0, 10, 10, 13.4]], p: { a1: [2.9, 12.4], a2: [7, 13], b1: [2.6, 2.4], b2: [7.4, 2.4] }, b: [[7.5, 12.8, 2], [2.4, 2.6, 0, .4]] },
-      definir: { z: [[0, 0, 10, 7]], p: { a1: [4, 12.8], b1: [2.4, 2.8], b2: [7.6, 2.8] }, b: [[4.5, 12.6, 2.7], [5.4, 3.4, 0, 0], [5.8, 0, 2.7], [6.6, 6, 4, 1.4]] },
-      saque: { z: [[0, 3.05, 5, 10]], p: { a1: [6.8, 17.6], a2: [2.8, 12.3], b1: [2.4, 2.4], b2: [7.4, 3] }, b: [[7.3, 17.3, .9], [2.4, 4.8, 0, 1]] },
-      estrategia: { z: [[3.6, 10, 6.4, 20]], p: { a1: [3, 13.4], a2: [7, 13.4], b1: [2.4, 7], b2: [7.8, 2.6] } }
-    };
 
     // ══ LA FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══════════════
     // La ficha ordena lo que ya trae cada nota: dibujo, datos, cómo se hace,
@@ -29662,7 +29667,6 @@
     function _fiJug(ej) { return FI_JUG[_fiFormato(ej)] || 0; }
     function _fiEsGrupo(ej) { return FI_GRUPO.indexOf(_fiFormato(ej)) >= 0 || _fiTipo(ej)[1] === 'equ'; }
     function _fiJugTxt(ej) { var j = _fiJug(ej); return _fiEsGrupo(ej) ? 'Grupo' : j ? j + (j === 1 ? ' jugador' : ' jugadores') : ''; }
-    function _fiNivel(ej) { var m = _vidMeta(VID_NIVELES, _cnNivelEj(ej)); return m ? m.l : 'Todos los niveles'; }
     function _fiCard(ej) { var k = _cnEjCont(ej).filter(function(c){ return CN_CONT[c]; })[0]; return k ? _cnCardDe(k).k : 'equipo'; }
 
     // ── Dibujo de cada ejercicio ────────────────────────────────────────
@@ -29752,7 +29756,7 @@
       var p = document.getElementById('pantalla-detalle-ejercicio'), on = _fiOn();
       p.className = p.className.replace(/\s*\b(cn|fi|c-\w+)\b/g, '') + (on ? ' cn fi c-' + _fiCard(ej) : '');
       if (on) {
-        document.getElementById('detalle-ej-cat').textContent = [_fiTipo(ej)[0], _fiNivel(ej)].filter(Boolean).join(' · ');
+        document.getElementById('detalle-ej-cat').innerHTML = [_fiTipo(ej)[0], _cnNiv(_cnNivelEj(ej)) || 'Todos los niveles'].filter(Boolean).join(' ');
         document.getElementById('volver-detalle-ej').textContent = '‹ ' + (_cnEs(origenDetalleEj) ? _cnNombre(origenDetalleEj) : origenDetalleEj === 'pantalla-detalle-sesion' ? 'Sesión' : 'Volver');
       } else document.getElementById('volver-detalle-ej').textContent = '‹ Ejercicios';
       return on;
@@ -29794,7 +29798,7 @@
       if (!ejs.length) return '';
       var tot = ejs.reduce(function(s, e){ return s + (_sesMin(e) || 10); }, 0), sin = ejs.filter(function(e){ return !_sesMin(e); }).length, mt = _fiMaterial(ejs), viva = _fpLeer();
       var sigue = viva && viva.sid === sesion.id;
-      return '<div class="cn fi-ses"><div class="fi-crono"><b>' + tot + '′</b><span>' + ejs.length + (ejs.length === 1 ? ' ejercicio' : ' ejercicios') + (sin ? '<br>' + (sin === 1 ? '1 sin tiempo: cuenta 10′' : sin + ' sin tiempo: cuentan 10′') : '') + '</span></div>' + _fiTira(ejs) +
+      return '<div class="cn fi-ses"><div class="fi-crono"><b>' + tot + '′</b><span>' + ejs.length + (ejs.length === 1 ? ' ejercicio' : ' ejercicios') + (sin ? '<br>' + (sin === 1 ? '1 sin tiempo: cuenta 10′' : sin + ' sin tiempo: cuentan 10′') : '') + '</span>' + _cnNiv(_cnNivelSes(sesion, _ejsById())) + '</div>' + _fiTira(ejs) +
         '<ul class="fi-ley">' + FI_TIPOS.filter(function(t){ return ejs.some(function(e){ return _fiTipo(e)[1] === t[1]; }); }).map(function(t){ return '<li class="t-' + t[1] + '"><i></i>' + (t[0] || 'Sin tipo') + '</li>'; }).join('') + '</ul>' +
         (mt.length ? '<p class="fi-llevar"><b>Qué llevar:</b> ' + mt.join(', ').toLowerCase() + '</p>' : '') +
         '<button type="button" class="fi-bt li" onclick="' + (sigue ? 'fpSeguir()' : 'fpSesion(' + Number(sesion.id) + ')') + '">' + _fiI('play') + (sigue ? 'Seguir con la clase' : 'Dar la clase') + '</button></div>';
