@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.459.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.460.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,22 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.460.0 — BARRA NUEVA: ASISTENCIA · CLASE · INICIO · PLAN · COMPETICIÓN (2026-12)
+    (sin migraciones · solo nivel 3; el resto de cuentas conserva su barra.)
+    · CLASE: los grupos de Asistencia, con el día que toca (salta festivos y
+      clases anuladas). En cada uno: preparar la sesión, darla, apuntar cómo ha
+      ido y qué repetir, y ver lo que ha trabajado y lo que lleva tiempo sin tocar.
+    · PLAN: el enfoque de cada semana, por nivel, y la evolución del curso mes a
+      mes. Clase propone primero sesiones de ese enfoque. La planificación por
+      etapas de siempre se abre desde aquí.
+    · COMPETICIÓN: marcador, calendario, actas y normativa. Sale de Inicio.
+    · Sesiones, Vídeos y Técnica pasan a Inicio, en «Ver todo».
+    · Se guarda en la cuenta (p.clG y p.clS, dentro de plan_dias_usuario.notas_dia)
+      y se junta por piezas entre dispositivos.
+    · ARREGLO, en todas las cuentas: al abrir con mala conexión salían unos
+      botones antiguos (Inicio, Plan, Partido, Área). Ahora arranca con la última
+      barra buena de ese dispositivo (padel-barra).
 
   v0.459.0 — FONDO, CON JUGADORES QUE JUEGAN (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas no cambia.)
@@ -9255,6 +9271,38 @@
     @media (min-width:900px) { .fi-dos { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:40px; align-items:start; } .fi-dos > div:first-child { position:sticky; top:18px; } .fp .fi-dos > div:first-child { top:0; } .fi-dif { grid-template-columns:1fr 1fr; } .fi-pie > div { justify-content:flex-end; } .fi-pie .fi-bt { flex:0 1 240px; } .fi-ses .fi-bt { width:260px; } }
     @media (max-width:374px) { .cn-tabs em { display:none; } }
     .fi-ses .fi-crono .cn-nv { margin-left:auto; align-self:center; font-size:14px; } .fi-ses .n-iniciacion { color:#07543f; } .fi-ses .n-avanzado { color:#0b3f80; } .fi-ses .n-competicion { color:#dff24a; } .pantalla.fi .cab-sub .cn-nv { margin-left:6px; opacity:1; }
+    /* ══ CLASE Y COMPETICIÓN (modelo de barra nueva) — solo nivel 3 ══ */
+    .cl-top { width:100%; max-width:860px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top)) 18px 0; } .cl-top h1 { font-size:34px; line-height:1.05; margin:0; } .cl-top p { font-size:16px; font-weight:500; color:var(--t2); margin:2px 0 0; }
+    .cl-g { width:100%; display:flex; border:0; border-radius:14px; overflow:hidden; background:var(--bg2); color:var(--t); text-align:left; padding:0; margin-bottom:10px; } .cl-g:active { filter:brightness(.95); }
+    .cl-h { flex:none; width:78px; background:var(--az); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 25px/1 'Barlow Condensed',sans-serif; } .cl-h small { font:600 14px/1.2 'Barlow',sans-serif; margin-top:3px; }
+    .cn .cl-h small { color:#fff; } .cl-top + .contenido > h2:first-child { margin-top:2px; } .cl-g.ya .cl-h { background:#22323c; } .cl-g.toca { outline:3px solid var(--li); outline-offset:0; } .cl-g.toca .cl-h { background:var(--t); color:var(--li); }
+    .cl-g .cn-que { padding:12px 14px 13px; } .cl-g .cn-que > b { display:block; font:700 24px/1.05 'Barlow Condensed',sans-serif; margin:3px 0 4px; } .cl-g small { font-size:15px; font-weight:500; color:var(--t2); line-height:1.25; }
+    .cl-est { display:flex; align-items:flex-start; gap:7px; font-size:16px; font-weight:600; line-height:1.25; } .cl-est::before { content:""; flex:none; width:11px; height:11px; margin-top:4px; border-radius:50%; box-sizing:border-box; border:2px solid var(--t2); } .cl-est.si::before { background:#0d7a6b; border-color:#0d7a6b; }
+    .cl-hoy { background:var(--bg2); border-radius:16px; padding:16px; } .cn .cl-hoy h2 { margin:0 0 6px; min-height:0; } .cl-hoy > p { font-size:16px; line-height:1.35; color:var(--t2); margin:0 0 10px; } .cl-hoy .fi-bt:not(.li) { background:#fff; }
+    .cl-ses { width:100%; border:0; background:none; color:var(--t); text-align:left; padding:0 0 4px; } .cl-ses > b { display:block; font:700 29px/1.05 'Barlow Condensed',sans-serif; } .cl-ses ol { margin:10px 0 0; padding:0; list-style:none; } .cl-ses li { font-size:16px; font-weight:500; line-height:1.3; padding:7px 0; border-top:1px solid #d3dce1; }
+    .cl-pro { width:100%; min-height:64px; display:flex; align-items:center; gap:12px; border:0; border-radius:12px; background:#fff; color:var(--t); text-align:left; padding:10px 14px; margin-bottom:8px; } .cl-pro span { flex:1; min-width:0; } .cl-pro small { display:block; font-size:14.5px; font-weight:600; color:var(--az); line-height:1.25; } .cl-pro b { display:block; font:700 21px/1.1 'Barlow Condensed',sans-serif; margin-top:2px; } .cl-pro .fi-i { color:var(--t2); }
+    .cl-dos { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cl-dos .fi-bt { margin-top:4px !important; font-size:16px !important; padding:8px 6px !important; }
+    .cl-res { flex:none; border-radius:6px; padding:2px 8px 3px; font:600 14px/1.3 'Barlow',sans-serif; } .cl-res.bien { background:#c9eedd; color:#07543f; } .cl-res.medias { background:#fdebc8; color:#6b4300; } .cl-res.repetir { background:#fbd9cf; color:#7d220c; }
+    .cl-ult b { display:block; font-size:18px; font-weight:600; line-height:1.25; } .cl-ult p { font-size:17px; line-height:1.4; margin:8px 0 0; }
+    .cl-pen { display:flex; align-items:center; gap:10px; min-height:52px; border-bottom:1px solid var(--ln); font-size:17px; font-weight:600; line-height:1.25; } .cl-pen span { flex:1; } .cn .cl-pen button { min-height:44px; border:0; border-radius:10px; background:var(--bg2); color:var(--t); padding:0 12px; font:600 15px 'Barlow',sans-serif; }
+    .cl-con { width:100%; display:grid; grid-template-columns:96px 1fr 118px; align-items:center; gap:12px; min-height:46px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:0; font-size:17px; font-weight:600; } .cl-con i { height:10px; border-radius:5px; background:var(--bg2); overflow:hidden; } .cl-con i::before { content:""; display:block; height:100%; width:var(--p); border-radius:5px; background:var(--az); } .cl-con small { text-align:right; font-size:15px; font-weight:500; color:var(--t2); } .cl-con.frio small { color:#a62f15; font-weight:600; }
+    .cl-ov { position:fixed; inset:0; z-index:10020; display:flex; flex-direction:column; background:#fff; } .cl-ov > .cl-cab, .cl-ov > .cl-lis > div, .cl-ov > .fp-p > div { width:100%; max-width:860px; margin:0 auto; } .cl-cab { padding:calc(10px + env(safe-area-inset-top)) 18px 0; } .cl-cab > div:first-child { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; } .cl-cab h1 { font-size:29px; line-height:1.05; }
+    .cl-cab .cn-chips { margin-bottom:6px; } .cl-lis { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 18px 30px; } .cl-mar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--bg2); display:grid; place-items:center; font:700 18px 'Barlow',sans-serif; } .cn-row[aria-pressed=true] .cl-mar { background:var(--li); }
+    .cl-como { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 6px; } .cl-como button { min-height:58px; border:0; border-radius:12px; background:var(--bg2); color:var(--t); font:600 16px/1.15 'Barlow',sans-serif; padding:6px; } .cl-como [aria-pressed=true].bien { background:#0d7a6b; color:#fff; } .cl-como [aria-pressed=true].medias { background:#f0a020; } .cl-como [aria-pressed=true].repetir { background:#c93a1e; color:#fff; }
+    .cl-rep { width:100%; display:flex; align-items:center; gap:12px; min-height:54px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; font:600 17px/1.25 'Barlow',sans-serif; padding:6px 0; } .cl-rep span { flex:1; } .cl-rep em { font-style:normal; font-size:15px; border-radius:18px; padding:8px 13px; background:var(--bg2); } .cl-rep[aria-pressed=true] em { background:#c93a1e; color:#fff; }
+    .cl-mk { width:100%; min-height:104px; border:0; border-radius:16px; background:var(--li); color:var(--t); text-align:left; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; } .cl-mk b { display:block; font:700 34px/1 'Barlow Condensed',sans-serif; } .cl-mk small { font-size:16px; font-weight:500; } .cl-mk em { font:700 40px/1 'Barlow Condensed',sans-serif; background:var(--t); color:var(--li); border-radius:10px; padding:10px 14px; }
+    .cl-tri { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .cl-tri a, .cl-tri button { min-height:62px; border:0; border-radius:12px; background:var(--bg2); color:var(--t); text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:14px; font-weight:500; padding:6px 4px; text-align:center; line-height:1.2; } .cl-tri b { display:block; font:700 22px/1.1 'Barlow Condensed',sans-serif; }
+    #pantalla-inicio.cn #home-sec-comp { display:none !important; } #pantalla-competicion .tor-btn { margin:0; background:var(--bg2); border:0; border-radius:12px; color:var(--t); padding:14px; } #pantalla-competicion .tor-btn * { font-family:'Barlow',sans-serif; color:var(--t); } #pantalla-competicion .tor-btn-txt b { font-size:18px; font-weight:600; } #pantalla-competicion .tor-btn-txt span { font-size:15px; color:var(--t2); line-height:1.3; }
+    .cl-seg { display:grid; grid-template-columns:repeat(2,1fr); gap:4px; background:var(--bg2); border-radius:12px; padding:4px; margin-top:12px; } .cl-seg button { min-height:46px; border:0; border-radius:9px; background:none; color:var(--t); font-size:17px; font-weight:600; } .cl-seg [aria-selected=true] { background:var(--t); color:#fff; }
+    .cl-foco { width:100%; border:0; border-radius:16px; background:var(--az); color:#fff; text-align:left; padding:16px 18px 18px; } .cl-foco small { font-size:16px; font-weight:500; } .cl-foco b { display:block; font:700 38px/1.02 'Barlow Condensed',sans-serif; margin:3px 0 4px; } .cl-foco span { font-size:17px; font-weight:500; line-height:1.35; display:block; }
+    .cl-mes { font:600 16px 'Barlow',sans-serif; color:var(--t2); margin:14px 0 2px; } .cl-sem { width:100%; min-height:60px; display:flex; align-items:center; gap:12px; border:0; border-bottom:1px solid var(--ln); background:none; color:var(--t); text-align:left; padding:8px 0; } .cl-sem small { flex:none; width:88px; font-size:15px; font-weight:500; line-height:1.25; color:var(--t2); } .cl-sem span { flex:1; min-width:0; } .cl-sem b { display:block; font:700 22px/1.1 'Barlow Condensed',sans-serif; } .cl-sem em { display:block; font-style:normal; font-size:15px; line-height:1.3; color:var(--t2); } .cl-sem.vac b { color:var(--az); font:600 17px 'Barlow',sans-serif; } .cl-sem .fi-i { width:20px; color:var(--t2); }
+    .cl-op { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .cl-op button { min-height:54px; border:0; border-radius:12px; background:var(--bg2); color:var(--t); font-size:16px; font-weight:600; padding:4px; } .cl-op [aria-pressed=true] { background:var(--az); color:#fff; } .cl-ta { width:100%; border:0; border-radius:12px; background:var(--bg2); color:var(--t); font:500 17px/1.4 'Barlow',sans-serif; padding:12px 14px; resize:vertical; box-sizing:border-box; }
+    .cl-sel { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; } .cl-sel select { flex:1; min-width:0; min-height:48px; border:0; border-radius:12px; background:var(--bg2); color:var(--t); font:600 16px 'Barlow',sans-serif; padding:0 12px; }
+    .cl-num { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; } .cl-num div { font-size:15px; font-weight:500; line-height:1.2; color:var(--t2); } .cl-num b { display:block; font:700 34px/1 'Barlow Condensed',sans-serif; color:var(--t); margin-bottom:3px; }
+    .cl-mapa > div:first-child, .cl-mapa > button { width:100%; display:grid; grid-template-columns:78px repeat(10,minmax(0,1fr)); gap:3px; align-items:center; border:0; background:none; color:var(--t); padding:0; text-align:left; } .cl-mapa > button { min-height:44px; font-size:16px; font-weight:600; } .cl-mapa small { text-align:center; font-size:14px; font-weight:600; color:var(--t2); } .cl-mapa small.hoy { color:var(--az); }
+    .cl-mapa i { height:38px; border-radius:6px; background:var(--bg2); display:grid; place-items:center; font:700 18px 'Barlow Condensed',sans-serif; } .cl-mapa .fut { background:none; box-shadow:inset 0 0 0 1px var(--ln); } .cl-mapa .sin { background:#cfd9de; } i.bien { background:#8fd9b6; } i.medias { background:#ffd27a; } i.repetir { background:#f4a08a; }
+    .cl-det { padding:4px 0 10px; } .cl-det p { font-size:16px; font-weight:600; line-height:1.3; margin:0; padding:8px 0; border-bottom:1px solid var(--ln); } .cl-det .cl-mapa small, .cl-det small { display:block; text-align:left; font-weight:500; }
+    .cl-leg { display:flex; align-items:center; gap:6px; font-size:15px; margin:12px 0 6px; flex-wrap:wrap; } .cl-leg i { width:16px; height:16px; border-radius:4px; } .cl-leg i + i, .cl-leg i:not(:first-child) { margin-left:10px; } .cl-top .cl-seg + p { display:none; } #pantalla-plan .fi-caja p { font-size:18px; font-weight:600; margin:2px 0 0; }
     .vid-add { width:100%; margin:0 0 10px; }
     /* v0.434 — Vídeos al estilo de Avanzado */
     .cabecera > .vid-cab-add { float:right; clear:right; position:relative; z-index:5; margin:0 -6px 6px 12px; padding:5px 12px;
@@ -11897,6 +11945,12 @@
   <div id="pantalla-contenido" class="pantalla cn"></div>
   <div id="pantalla-equipo" class="pantalla cn"></div>
 
+  <!-- ══ CLASE Y COMPETICIÓN (solo nivel 3) ═══════════════ -->
+  <div id="pantalla-clase" class="pantalla cn"></div>
+  <div id="pantalla-grupo" class="pantalla cn"></div>
+  <div id="pantalla-plan" class="pantalla cn"></div>
+  <div id="pantalla-competicion" class="pantalla cn"></div>
+
   <!-- ══ VÍDEOS DE EJERCICIOS (v0.433) — solo nivel 3 ═══════════════ -->
   <div id="pantalla-videos" class="pantalla avz-oscuro">
     <div class="cabecera">
@@ -13028,17 +13082,13 @@
 
   <!-- Los botones de esta barra los reconstruye renderBottomNav() según el rol
        (ver NAV_BTN_HTML / NAV_ORDEN_*). Lo de aquí es solo el arranque. -->
-  <nav id="appnav" class="appnav">
-    <button class="appnav-btn activo" data-nav="inicio"     onclick="irA('pantalla-inicio')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Inicio</span></button>
-    <button class="appnav-btn"        data-nav="plan"       onclick="irA('pantalla-planificacion')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></span><span>Plan</span></button>
-    <button class="appnav-btn"        data-nav="partido"    onclick="irA('pantalla-partido')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M4.5 6.5c3.5 2.5 3.5 8.5 0 11M19.5 6.5c-3.5 2.5-3.5 8.5 0 11"/></svg></span><span>Partido</span></button>
-    <button class="appnav-btn"        data-nav="clases"     onclick="navArea()"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M9.5 9.5V20"/></svg></span><span>Área</span></button>
-  </nav>
+  <nav id="appnav" class="appnav oculto"></nav>
+  <script>try { (function(){ var b = localStorage.getItem('padel-barra'), n = document.getElementById('appnav'); if (b) { n.innerHTML = b; n.classList.remove('oculto'); } })(); } catch (e) {}</script>
 
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.459.0';
+    var APP_VERSION = '0.460.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13577,17 +13627,20 @@
             if (diasServ.ruta_ses   != null) pD.rutaSes   = diasServ.ruta_ses   || {};
             if (diasServ.ruta_carro != null) pD.rutaCarro = diasServ.ruta_carro || {};   // v0.216
             if (diasServ.notas_dia  != null) pD.notasDia  = diasServ.notas_dia  || {};   // v0.274/v0.282
+            var _clFalta = _clBajar(pD, pD.notasDia || {});   // v0.460: grupos y plan por semanas
             if (diasServ.bl_dados   != null) pD.blDado    = diasServ.bl_dados   || {};   // v0.438
             escribirPlan(pD, true);
+            if (_clFalta) _bgUpsertCompDias(pD);   // v0.460: lo hecho sin conexión
           } else {
             // Primera vez para esta cuenta: si hay marcado local previo
             // (heredado del modelo compartido), lo conserva como suyo y
             // siembra su fila privada; si no, arranca vacío.
-            if (pD.compDias && Object.keys(pD.compDias).length) _bgUpsertCompDias(pD);
+            if ((pD.compDias && Object.keys(pD.compDias).length) || _clHay(pD)) _bgUpsertCompDias(pD);
           }
         }
 
         actualizarInicio && actualizarInicio();
+        _clRepintar();   // v0.460
         // Subida deliberada: empuja lo local que faltaba en el servidor
         // y ejecuta los borrados pendientes
         return _syncUpload();
@@ -13916,6 +13969,9 @@
     // comparten catálogo/ejercicios pero NO sus días marcados.
     function _bgUpsertCompDias(p) {
       if (!_sb || !_sbUser || _esGestor || !_diasSyncOK) return;
+      _clAntesDeSubir(p, _subirCompDias);   // v0.460: sin grupos guardados, sigue tal cual
+    }
+    function _subirCompDias(p) {
       var base = {
         user_id:    _sbUser.id,
         comp_dias:  p.compDias || {},
@@ -13934,7 +13990,7 @@
         comp_dias:  base.comp_dias,
         ruta_ses:   p.rutaSes || {},
         ruta_carro: p.rutaCarro || {},
-        notas_dia:  p.notasDia || {},
+        notas_dia:  _clSubir(p),        // v0.460: con los grupos y el plan por semanas, si hay
         bl_dados:   p.blDado || {},      // v0.438: bloques que el entrenador marca como dados
         updated_at: base.updated_at
       };
@@ -28789,6 +28845,9 @@
     // ── Barra de navegación inferior (rediseño) ──
     var NAV_GROUPS = {
       inicio:     ['pantalla-inicio','pantalla-contenido','pantalla-equipo'],
+      clase:      ['pantalla-clase','pantalla-grupo'],
+      miplan:     ['pantalla-plan'],
+      competicion:['pantalla-competicion'],
       asistencia: ['pantalla-asistencia','pantalla-asistencia-config','pantalla-asistencia-nueva-clase',
                    'pantalla-asistencia-lista','pantalla-asistencia-resumen','pantalla-asistencia-alumno'],
       plan:       ['pantalla-planificacion','pantalla-plan-sesiones','pantalla-nueva-sesion'],
@@ -28807,6 +28866,9 @@
     // por "Ejercicios" y el orden queda Inicio·Partido·Sesiones·Ejercicios.
     // El resto de cuentas mantienen Inicio·Plan·Partido·Sesiones.
     var NAV_BTN_HTML = {
+      clase:      '<button class="appnav-btn" data-nav="clase" onclick="irA(\'pantalla-clase\')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M5 12h14M12 6.5v11M5 6.5h14M5 17.5h14"/></svg></span><span>Clase</span></button>',
+      miplan:     '<button class="appnav-btn" data-nav="miplan" onclick="irA(\'pantalla-plan\')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h8M7 12h9M12 18.5h8"/></svg></span><span>Plan</span></button>',
+      competicion:'<button class="appnav-btn" data-nav="competicion" onclick="irA(\'pantalla-competicion\')"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 5.5H3.5V7A3.5 3.5 0 0 0 7 10.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.5 3.5M12 15v3M8 21h8M9.5 21c0-2 1-3 2.5-3s2.5 1 2.5 3"/></svg></span><span>Competición</span></button>',
       // v0.323: ASISTENCIA ocupa el hueco de Inicio. De aquella pantalla lo
       // único que se usaba era pasar lista; el resto (perfil, ajustes, salir)
       // se va al 👤 de la cabecera de Asistencia, que ya existía para el EN1.
@@ -28862,6 +28924,7 @@
       var verTec = true, verVid = false;
       try { verTec = nivelPermitido('tecnica'); } catch (e) {}
       try { verVid = _vidPermitido(); } catch (e) {}
+      if (verVid) return ['asistencia', 'clase', 'inicio', 'miplan', 'competicion'];
       return NAV_ORDEN_DEFECTO.filter(function(k){ return (k !== 'tecnica' || verTec) && (k !== 'videos' || verVid); });
     }
     // ══ v0.433 — VÍDEOS DE EJERCICIOS (repositorio de redes) ═══════════════
@@ -29383,7 +29446,7 @@
         var viva = _fpLeer();
         h = (viva ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(viva.nom) + '</small></span></button>' : '') + '<div class="cn-cards">' + CN_CARDS.map(function(c){
           return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnAbrir(\'' + c.c[0] + '\')"><b>' + c.l + '</b><small>' + c.d + '</small></button>';
-        }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button>';
+        }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button><h2 style="font-size:21px;margin:18px 0 6px">Ver todo</h2><div class="cl-tri"><button type="button" onclick="irA(\'pantalla-sesiones\')"><b>Sesiones</b>Por nivel</button><button type="button" onclick="irA(\'pantalla-videos\')"><b>Vídeos</b>De redes</button><button type="button" onclick="irA(\'pantalla-tecnica\')"><b>Técnica</b>Por golpe</button></div>';
         var sueltos = _cnItems().filter(function(x){ return !x.c.length; });
         if (sueltos.length) h += '<button type="button" class="cn-link" onclick="cnSueltos()">Sin colocar: ' + sueltos.length + '</button>';
       } else {
@@ -29505,12 +29568,304 @@
     }
 
     // ── Volver y repintar ───────────────────────────────────────────────
-    var CN_PANT = { 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo };
+    // ══ CLASE — el botón de pista: grupo → sesión → dar la clase → cómo ha ido ══
+    // Los grupos son las clases de Asistencia. Lo que se prepara y lo que se
+    // apunta queda en cada grupo: { claseId:{ prep, hist:[…] } }
+    var CL_CONT = ['fondo', 'pared', 'globo', 'transicion', 'volea', 'bandeja', 'vibora', 'remate', 'saque'];
+    var CL_RES = { bien:'Ha ido bien', medias:'A medias', repetir:'Hay que repetir' };
+    var _cl = { g:null, el:null, tab:'sem', niv:'', ev:'', evc:'', sem:null };
+    // DÓNDE SE GUARDA: dentro del plan (padel-plan), en p.clG (grupos) y p.clS
+    // (semanas). A la cuenta suben en su fila PRIVADA, plan_dias_usuario, dentro
+    // de notas_dia con dos claves reservadas (no hace falta ninguna migración; las
+    // notas de verdad van como «nivel|fecha» y nadie más las lee). Cada pieza lleva
+    // su hora (u): al juntar dos dispositivos se queda la más nueva y las clases
+    // dadas se suman, así que ninguno borra lo del otro.
+    var CL_NUBE = { clG:'~grupos', clS:'~semanas' };
+    function _clLeer() { return leerPlan().clG || {}; }
+    function _clDe(id) { var d = _clLeer()[id] || {}; return { prep:d.prep || null, pu:d.pu || 0, hist:d.hist || [] }; }
+    function _clEscribir(p) { escribirPlan(p, true); _bgUpsertCompDias(p); }   // solo lo privado: el plan del club no se toca
+    function _clGuardar(id, d) { var p = leerPlan(); (p.clG || (p.clG = {}))[id] = d; _clEscribir(p); }
+    function _clHay(p) { return !!(p && (p.clG && Object.keys(p.clG).length || p.clS && Object.keys(p.clS).length)); }
+    function _clJuntaG(a, b) {
+      var o = {}; a = a || {}; b = b || {};
+      Object.keys(a).concat(Object.keys(b)).forEach(function(id){
+        if (o[id]) return;
+        var x = a[id] || {}, y = b[id] || {}, h = {}, nue = (y.pu || 0) > (x.pu || 0) ? y : x;
+        (x.hist || []).concat(y.hist || []).forEach(function(c){ if (!h[c.id] || (c.u || 0) > (h[c.id].u || 0)) h[c.id] = c; });
+        o[id] = { prep:nue.prep || null, pu:nue.pu || 0, hist:Object.keys(h).map(function(k){ return h[k]; }).sort(function(p, q){ return p.fecha === q.fecha ? (p.id < q.id ? -1 : 1) : p.fecha < q.fecha ? -1 : 1; }) };
+      });
+      return o;
+    }
+    function _clJuntaS(a, b) {
+      var o = {}; [a || {}, b || {}].forEach(function(t){ Object.keys(t).forEach(function(n){ var q = o[n] || (o[n] = {}); Object.keys(t[n]).forEach(function(l){ if (!q[l] || (t[n][l].u || 0) > (q[l].u || 0)) q[l] = t[n][l]; }); }); });
+      return o;
+    }
+    // Lo que baja: aparta lo de Clase y Plan de las notas y lo junta con lo de aquí.
+    // Devuelve true si aquí había algo que la nube todavía no tenía.
+    function _clBajar(p, notas) {
+      var g = notas[CL_NUBE.clG], s = notas[CL_NUBE.clS], ord = function(x){ return x && typeof x === 'object' && !Array.isArray(x) ? '{' + Object.keys(x).sort().map(function(k){ return k + ':' + ord(x[k]); }).join() + '}' : Array.isArray(x) ? '[' + x.map(ord).join() + ']' : JSON.stringify(x); };
+      delete notas[CL_NUBE.clG]; delete notas[CL_NUBE.clS];
+      if (!g && !s && !_clHay(p)) return false;
+      p.clG = _clJuntaG(p.clG, g); p.clS = _clJuntaS(p.clS, s);
+      return ord(p.clG) !== ord(_clJuntaG(g)) || ord(p.clS) !== ord(_clJuntaS(s));
+    }
+    function _clSubir(p) {
+      var n = p.notasDia || {}; if (!_clHay(p)) return n;
+      var o = {}; Object.keys(n).forEach(function(k){ o[k] = n[k]; });
+      o[CL_NUBE.clG] = p.clG || {}; o[CL_NUBE.clS] = p.clS || {}; return o;
+    }
+    // Antes de subir se mira qué hay en la cuenta, por si otro dispositivo guardó algo mientras
+    function _clAntesDeSubir(p, sigue) {
+      if (!_clHay(p)) { sigue(p); return; }
+      var uid = _sbUser.id;
+      _sb.from('plan_dias_usuario').select('notas_dia').eq('user_id', uid).maybeSingle().then(function(r){
+        if (!_sbUser || _sbUser.id !== uid) return;
+        var q = leerPlan();
+        if (r && !r.error && r.data && r.data.notas_dia) { _clBajar(q, r.data.notas_dia); escribirPlan(q, true); }
+        sigue(q);
+      }).catch(function(e){ console.warn('sync grupos', e); });
+    }
+    function _clRepintar() { var a = _pantallaActiva(); if (/^pantalla-(clase|grupo|plan|competicion)$/.test(a) && CN_PANT[a] && _vidPermitido()) CN_PANT[a](); }
+    function _clGrupo(id) { return (leerAsistConfig().clases || []).filter(function(c){ return c.id === id; })[0] || null; }
+    function _clFecha(iso) { return new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)); }
+    function _clDia(iso) { var h = hoyLocal(); return iso === h ? 'hoy' : iso === addDiasISO(h, 1) ? 'mañana' : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][_clFecha(iso).getDay()] + ' ' + (+iso.slice(8, 10)) + (iso > addDiasISO(h, 6) || iso < addDiasISO(h, -6) ? ' ' + _clMes3(iso) : ''); }
+    function _clMay(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function _clHace(iso) { var d = Math.round((_clFecha(hoyLocal()) - _clFecha(iso)) / 864e5), s = Math.round(d / 7); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : d < 7 ? 'hace ' + d + ' días' : s === 1 ? 'hace 1 semana' : 'hace ' + s + ' semanas'; }
+    function _clAlumnos(g) { var n = (g.alumnos || []).filter(function(a){ return alActivo(a, hoyLocal()); }).length; return n + (n === 1 ? ' alumno' : ' alumnos'); }
+    // Festivos del club y clases que el entrenador ha anulado en Asistencia
+    function _clCerrado(g, f) { return _dscEsSinClase(f) || leerAsistRegistros().some(function(r){ return r.claseId === g.id && r.fecha === f && r.sinClase; }); }
+    // La próxima clase del grupo: hoy, si toca y no se ha dado ya
+    function _clProx(g) {
+      var h = hoyLocal(), dada = _clDe(g.id).hist.some(function(x){ return x.fecha === h; });
+      for (var i = dada ? 1 : 0; i < 60; i++) { var f = addDiasISO(h, i); if (_clFecha(f).getDay() === Number(g.diaSemana) && _claseEnFecha(g, f) && !_clCerrado(g, f)) return f; }
+      for (var j = 1; j < 8; j++) if (_clFecha(addDiasISO(h, j)).getDay() === Number(g.diaSemana)) return addDiasISO(h, j);
+      return h;
+    }
+    // Lo preparado, con lo que haya hoy en las fichas (por si se borró algo)
+    function _clPrep(p) {
+      if (!p) return null;
+      var m = _ejsById(), s = p.sid && leerClases().filter(function(c){ return c.id === p.sid; })[0];
+      if (p.sid && !s) return null;
+      var ejs = s ? _sesEjsOrdenados(s, leerEjercicios()) : (p.ejs || []).map(function(i){ return m[i]; }).filter(Boolean);
+      return ejs.length ? { nom:s ? nombreSesion(s) : p.nom, ejs:ejs, sid:p.sid || null } : null;
+    }
+    function _clEj(e) { return String(e.nombre || '').replace(/^EJ\s*[—-]\s*/, ''); }
+    // Lo principal de una sesión: lo que dice delante de la raya; si no, lo primero que trabaja
+    function _clCont(x) { var p = _clNom(x.t).split(' — '), t = p.length > 1 ? _cnDeTexto(p[0])[0] : ''; return x.c.indexOf(t) >= 0 ? t : x.c[0]; }
+    function _clNom(t) { return _cnNomSes(t)[0]; }
+    function _clPend(d) {   // ejercicios marcados para repetir que no se han vuelto a dar ni quitado
+      var out = [], visto = {};
+      d.hist.slice().sort(function(a, b){ return a.fecha < b.fecha ? 1 : -1; }).forEach(function(h){ (h.ejs || []).forEach(function(i){ if (!visto[i] && (h.rep || []).indexOf(i) >= 0) out.push(i); visto[i] = 1; }); });
+      var m = _ejsById(); return out.filter(function(i){ return m[i]; });
+    }
+    function _clUlt(d) { return d.hist.slice().sort(function(a, b){ return a.fecha < b.fecha ? 1 : -1; }); }
+    function _clVez(d, k) { var u = _clUlt(d).filter(function(h){ return (h.cont || []).indexOf(k) >= 0; })[0]; return u ? u.fecha : ''; }
+
+    // ── Clase: los grupos, primero los de hoy ───────────────────────────
+    function _clTarjeta(g, toca) {
+      var d = _clDe(g.id), f = _clProx(g), hoy = hoyLocal(), ya = d.hist.some(function(h){ return h.fecha === hoy; }), p = d.prep && d.prep.fecha >= hoy ? _clPrep(d.prep) : null, r = _franjaRango(g.franja);
+      var est = ya ? ['si', 'Dada hoy'] : p ? ['si', _clNom(p.nom)] : ['', 'Sin preparar'], pe = _clPend(d).length;
+      return '<button type="button" class="cl-g' + (toca ? ' toca' : '') + (ya ? ' ya' : '') + '" onclick="clAbrir(' + Number(g.id) + ')"><span class="cl-h">' + _gEsc(r ? r.txt : g.franja || '') + (f !== hoy && !ya ? '<small>' + _gEsc(f > addDiasISO(hoy, 6) ? (+f.slice(8, 10)) + ' ' + _clMes3(f) : _clMay(_clDia(f)).slice(0, 3)) + '</small>' : '') + '</span><span class="cn-que"><span class="cn-sob"><small>' + _clAlumnos(g) + '</small>' + _cnNiv(g.nivel) + '</span><b>' + _gEsc(g.nombre || 'Clase') + '</b><span class="cl-est ' + est[0] + '">' + _gEsc(est[1]) + '</span>' + (pe && !ya ? '<small>' + pe + (pe === 1 ? ' ejercicio pendiente' : ' ejercicios pendientes') + ' de repetir</small>' : '') + '</span></button>';
+    }
+    // ── Plan: en qué se enfoca cada semana, por nivel: { nivel:{ lunes:{ c:[contenidos], t:idea } } } ──
+    var CL_NIV = [['iniciacion', 'Iniciación'], ['avanzado', 'Avanzado'], ['competicion', 'Competición']];
+    function _clPlan() { var s = leerPlan().clS || {}, o = {}; Object.keys(s).forEach(function(n){ o[n] = {}; Object.keys(s[n]).forEach(function(l){ var x = s[n][l]; if ((x.c || []).length || x.t) o[n][l] = x; }); }); return o; }
+    function _clSem(niv, iso) { return (_clPlan()[niv] || {})[_asistLunesDe(iso)] || null; }
+    function _clSemPoner(niv, cambios) { var p = leerPlan(), t = p.clS || (p.clS = {}), n = t[niv] || (t[niv] = {}); Object.keys(cambios).forEach(function(l){ var x = cambios[l] || {}; n[l] = { c:x.c || [], t:x.t || '', u:Date.now() }; }); _clEscribir(p); }   // vacía = quitada, con su hora
+    function _clMes3(iso) { return MESES_NOMBRES_A[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase(); }
+    function _clRango(l) { var d = addDiasISO(l, 6); return (+l.slice(8, 10)) + (l.slice(5, 7) !== d.slice(5, 7) ? ' ' + _clMes3(l) : '') + ' al ' + (+d.slice(8, 10)) + ' ' + _clMes3(d); }
+    function _clFocoTxt(x) { return x && x.c.length ? x.c.map(function(k){ return CN_CONT[k].l; }).join(' y ') : ''; }
+    function _clGrupos() { var h = hoyLocal(); return (leerAsistConfig().clases || []).filter(function(c){ return _claseEnFecha(c, h); }); }
+    function _clNivel() { var hay = _clGrupos().map(function(g){ return g.nivel; }); if (!_cl.niv) _cl.niv = hay.indexOf('avanzado') >= 0 ? 'avanzado' : hay[0] || 'avanzado'; return _cl.niv; }
+    // Hasta el 30 de junio
+    function _clFinCurso() { var h = hoyLocal(), a = +h.slice(0, 4); return (+h.slice(5, 7) >= 7 ? a + 1 : a) + '-06-30'; }
+    function _clPlanHTML() {
+      var n = _clNivel(), hoy = hoyLocal(), l0 = _asistLunesDe(hoy), pl = _clPlan()[n] || {}, x = pl[l0], gs = _clGrupos().filter(function(g){ return g.nivel === n; }), h = '', mes = '', fin = _clFinCurso();
+      h += '<div class="cn-chips" role="group" aria-label="Nivel">' + CL_NIV.map(function(y){ return '<button type="button" aria-pressed="' + (y[0] === n) + '" onclick="_cl.niv=\'' + y[0] + '\';mostrarPlan()">' + y[1] + '</button>'; }).join('') + '</div>';
+      h += '<button type="button" class="cl-foco" onclick="clSem(\'' + l0 + '\')"><small>Esta semana, del ' + _clRango(l0) + '</small><b>' + (_clFocoTxt(x) || 'Sin enfoque todavía') + '</b><span>' + _gEsc(x && x.t || (x ? '' : 'Toca para elegir en qué trabajáis')) + '</span></button>';
+      if (x && x.c.length && gs.length) h += '<p class="fi-nt" style="margin:10px 0 0">' + gs.map(function(g){ var f = _clUlt(_clDe(g.id)).filter(function(y){ return _asistLunesDe(y.fecha) === l0 && y.cont.some(function(c){ return x.c.indexOf(c) >= 0; }); })[0]; return _gEsc(g.nombre) + ': ' + (f ? 'hecho' : 'por dar'); }).join(' · ') + '</p>';
+      h += '<h2>Lo que viene</h2>';
+      for (var i = 1, l = addDiasISO(l0, 7); l <= fin && (i <= 8 || _cl.todas); i++, l = addDiasISO(l, 7)) {
+        var m = MESES_NOMBRES_A[+l.slice(5, 7) - 1]; if (m !== mes) { h += '<h3 class="cl-mes">' + m + '</h3>'; mes = m; }
+        h += _clFilaSem(l, pl[l]);
+      }
+      if (l <= fin) h += '<button type="button" class="cn-link" onclick="_cl.todas=true;mostrarPlan()">Ver hasta final de curso</button>';
+      h += '<button type="button" class="fi-bt" onclick="clRellenar()">Proponer las semanas vacías</button><button type="button" class="fi-bt" onclick="clEtapas()">Planificación detallada por etapas</button>';
+      var pas = Object.keys(pl).filter(function(y){ return y < l0; }).sort().reverse();
+      if (pas.length) h += '<details class="fi-mas"><summary>Semanas anteriores (' + pas.length + ')</summary>' + pas.map(function(y){ return _clFilaSem(y, pl[y]); }).join('') + '</details>';
+      return h;
+    }
+    function _clFilaSem(l, x) { return '<button type="button" class="cl-sem' + (x ? '' : ' vac') + '" onclick="clSem(\'' + l + '\')"><small>' + _clRango(l) + '</small><span><b>' + (_clFocoTxt(x) || 'Elegir enfoque') + '</b>' + (x && x.t ? '<em>' + _gEsc(x.t) + '</em>' : '') + '</span>' + _fiI('sig') + '</button>'; }
+    function clEtapas() { irPlanNivel(_clNivel()); _planVolverA = 'pantalla-plan'; var b = document.getElementById('plan-volver'); if (b) b.textContent = '‹ Plan'; }
+    // Reparte los contenidos en las 8 semanas siguientes que estén vacías: primero lo que lleva más sin salir
+    function clRellenar() {
+      var n = _clNivel(), pl = _clPlan()[n] || {}, l0 = _asistLunesDe(hoyLocal()), c = {}, vez = {};
+      _clGrupos().filter(function(g){ return g.nivel === n; }).forEach(function(g){ var d = _clDe(g.id); CL_CONT.forEach(function(k){ var f = _clVez(d, k); if (f > (vez[k] || '')) vez[k] = f; }); });
+      Object.keys(pl).forEach(function(l){ pl[l].c.forEach(function(k){ if (l > (vez[k] || '')) vez[k] = l; }); });
+      var hu = 0; for (var i = 0; i <= 8; i++) { var l = addDiasISO(l0, 7 * i); if (pl[l] || l > _clFinCurso()) continue; var k = CL_CONT.slice().sort(function(a, b){ return (vez[a] || '') < (vez[b] || '') ? -1 : (vez[a] || '') > (vez[b] || '') ? 1 : 0; })[0]; vez[k] = l > (vez[k] || '') ? l : vez[k]; c[l] = { c:[k], t:'' }; hu++; }
+      _clSemPoner(n, c); mostrarPlan(); planToast(hu ? hu + (hu === 1 ? ' semana propuesta' : ' semanas propuestas') : 'No hay semanas vacías cerca');
+    }
+    function clSem(l) { var x = _clSem(_clNivel(), l); _cl.sem = { l:l, c:x ? x.c.slice() : [], t:x ? x.t : '' }; _clSemPintar(); }
+    function _clSemPintar() {
+      var e = _cl.sem, o = document.getElementById('cl-ov');
+      if (!o) { o = document.createElement('div'); o.id = 'cl-ov'; o.className = 'cn cl-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); document.body.classList.add('fp-on'); }
+      o.innerHTML = '<div class="cl-cab"><div><h1>Semana del ' + _clRango(e.l) + '</h1><button type="button" class="fi-r cl" onclick="clElCerrar()" aria-label="Cerrar">' + _fiI('x') + '</button></div></div><div class="cl-lis"><div><h2 style="margin-top:0">¿En qué os enfocáis?</h2><p class="fi-nt">Uno o dos contenidos.</p><div class="cl-op">' + CL_CONT.map(function(k){ return '<button type="button" aria-pressed="' + (e.c.indexOf(k) >= 0) + '" onclick="clSemC(\'' + k + '\')">' + CN_CONT[k].l + '</button>'; }).join('') + '</div><h2><label for="cl-idea" style="margin:0;font:inherit">Idea de la semana</label></h2><textarea id="cl-idea" class="cl-ta" rows="3" placeholder="Lo que quieres que se lleven" oninput="_cl.sem.t=this.value">' + _gEsc(e.t) + '</textarea>' +
+        (_clSem(_clNivel(), e.l) ? '<button type="button" class="fi-bt" onclick="clMover()">Pasar todo una semana más tarde</button><button type="button" class="fi-bt" onclick="clSemQuitar()">Dejar la semana vacía</button>' : '') + '</div></div><div class="fp-p"><div><button type="button" class="fi-bt li" onclick="clSemOk()"><span>Guardar</span>' + _fiI('ok') + '</button></div></div>';
+    }
+    function clSemC(k) { var c = _cl.sem.c, i = c.indexOf(k); if (i >= 0) c.splice(i, 1); else { if (c.length > 1) c.shift(); c.push(k); } _clSemPintar(); }
+    function _clSemFin(x) { _clSemPoner(_clNivel(), x); clElCerrar(); mostrarPlan(); }
+    function clSemOk() { var x = {}, e = _cl.sem; x[e.l] = { c:e.c, t:e.t.trim() }; _clSemFin(x); }
+    function clSemQuitar() { var x = {}; x[_cl.sem.l] = null; _clSemFin(x); }
+    // Un festivo o una semana perdida: esta y las seguidas corren un puesto, hasta el primer hueco
+    function clMover() { var pl = _clPlan()[_clNivel()] || {}, x = {}, l = _cl.sem.l, lleva = pl[l]; x[l] = null; while (lleva) { l = addDiasISO(l, 7); var sig = pl[l]; x[l] = lleva; lleva = sig; } _clSemFin(x); }
+
+    // ── Evolución: el curso, mes a mes. El número son las clases; el color, cómo fue la última ──
+    function _clEvoHTML() {
+      var hoy = hoyLocal(), a = +hoy.slice(0, 4) - (+hoy.slice(5, 7) < 7 ? 1 : 0), ms = [9, 10, 11, 12, 1, 2, 3, 4, 5, 6].map(function(m){ return (m > 8 ? a : a + 1) + '-' + ('0' + m).slice(-2); }), gs = _clGrupos(), un = _cl.ev;
+      var hs = []; gs.filter(function(g){ return !un || String(g.id) === un; }).forEach(function(g){ _clDe(g.id).hist.forEach(function(x){ if (x.fecha >= ms[0]) hs.push({ x:x, g:g }); }); });
+      hs.sort(function(p, q){ return p.x.fecha < q.x.fecha ? -1 : 1; });
+      var h = '<label class="cl-sel"><span>Ver</span><select id="cl-ev" onchange="_cl.ev=this.value;_cl.evc=\'\';mostrarPlan()"><option value="">Todos mis grupos</option>' + gs.map(function(g){ return '<option value="' + g.id + '"' + (String(g.id) === un ? ' selected' : '') + '>' + _gEsc(g.nombre) + '</option>'; }).join('') + '</select></label>';
+      if (!hs.length) return h + '<p class="cn-vac">Aquí verás el curso según vayas dando clases.</p>';
+      var con = CL_CONT.map(function(k){ return { k:k, l:hs.filter(function(y){ return y.x.cont.indexOf(k) >= 0; }) }; }), toc = con.filter(function(c){ return c.l.length; }).length;
+      // Semanas del plan que se dieron como se habían planeado
+      var pl = _clPlan(), pn = 0, pd = 0; CL_NIV.forEach(function(n){ if (!gs.some(function(g){ return g.nivel === n[0] && (!un || String(g.id) === un); })) return; Object.keys(pl[n[0]] || {}).forEach(function(l){ if (l >= _asistLunesDe(hoy) || l < ms[0]) return; pn++; if (hs.some(function(y){ return y.g.nivel === n[0] && _asistLunesDe(y.x.fecha) === l && y.x.cont.some(function(c){ return pl[n[0]][l].c.indexOf(c) >= 0; }); })) pd++; }); });
+      h += '<div class="cl-num"><div><b>' + hs.length + '</b>' + (hs.length === 1 ? 'clase dada' : 'clases dadas') + '</div><div><b>' + toc + ' de ' + CL_CONT.length + '</b>contenidos</div><div><b>' + (pn ? pd + ' de ' + pn : '–') + '</b>semanas según el plan</div></div>';
+      h += '<h2>El curso, mes a mes</h2><div class="cl-mapa" role="table"><div role="row"><span></span>' + ms.map(function(m){ return '<small' + (m === hoy.slice(0, 7) ? ' class="hoy"' : '') + '>' + 'EFMAMJJASOND'.charAt(+m.slice(5) - 1) + '</small>'; }).join('') + '</div>' + con.map(function(c){
+        return '<button type="button" role="row" aria-expanded="' + (_cl.evc === c.k) + '" onclick="_cl.evc=_cl.evc===\'' + c.k + '\'?\'\':\'' + c.k + '\';mostrarPlan()"><span>' + CN_CONT[c.k].l + '</span>' + ms.map(function(m){ var l = c.l.filter(function(y){ return y.x.fecha.slice(0, 7) === m; }), u = l.filter(function(y){ return y.x.res; }).pop(); return '<i class="' + (l.length ? u ? u.x.res : 'sin' : m > hoy.slice(0, 7) ? 'fut' : '') + '">' + (l.length || '') + '</i>'; }).join('') + '</button>' + (_cl.evc === c.k ? '<div class="cl-det">' + (c.l.length ? c.l.slice(-6).reverse().map(function(y){ return '<p><small>' + (+y.x.fecha.slice(8, 10)) + ' ' + _clMes3(y.x.fecha) + (un ? '' : ' · ' + _gEsc(y.g.nombre)) + '</small>' + _gEsc(_clNom(y.x.nom)) + (CL_RES[y.x.res] ? ' <span class="cl-res ' + y.x.res + '">' + CL_RES[y.x.res] + '</span>' : '') + '</p>'; }).join('') : '<p>Sin trabajar este curso.</p>') + '</div>' : '');
+      }).join('') + '</div><p class="cl-leg"><i class="bien"></i>Bien<i class="medias"></i>A medias<i class="repetir"></i>Hay que repetir</p><p class="fi-nt">El número son las clases de ese mes y el color, cómo fue la última. Toca un contenido para ver sus clases.</p>';
+      // De cómo empezó a cómo está: solo si hay al menos cuatro clases valoradas
+      var V = { repetir:0, medias:1, bien:2 }, me = function(l){ return l.reduce(function(s, y){ return s + V[y.x.res]; }, 0) / l.length; };
+      var ca = con.map(function(c){ var l = c.l.filter(function(y){ return V[y.x.res] !== undefined; }), m = l.length >> 1; return l.length < 4 ? null : { k:c.k, d:me(l.slice(m)) - me(l.slice(0, m)), f:me(l.slice(m)) }; }).filter(Boolean);
+      var li = function(t, l){ return l.length ? '<div class="fi-caja"><small>' + t + '</small><p>' + l.map(function(c){ return CN_CONT[c.k].l; }).join(', ') + '</p></div>' : ''; };
+      var su = ca.filter(function(c){ return c.d > .2; }), cu = ca.filter(function(c){ return c.f < 1.4 && su.indexOf(c) < 0; }), po = con.filter(function(c){ return c.l.length < 2; });
+      if (su.length || cu.length || po.length) h += '<h2>Lo que dice el curso</h2>' + li('Ha mejorado', su) + li('Sigue costando', cu) + li('Poco o nada trabajado', po);
+      return h;
+    }
+    function clTab(k) { _cl.tab = k; mostrarPlan(); window.scrollTo(0, 0); }
+    function _clPoner2(id, h) { var y = _pantallaActiva() === id ? window.scrollY : 0; document.getElementById(id).innerHTML = h; window.scrollTo(0, y); }
+    function mostrarPlan() {
+      _cnCache = null;
+      _clPoner2('pantalla-plan', '<div class="cl-top"><h1>Plan</h1><div class="cl-seg" role="tablist">' + [['sem', 'Semanas'], ['evo', 'Evolución']].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_cl.tab === t[0]) + '" onclick="clTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div></div><div class="contenido">' + (_cl.tab === 'evo' ? _clEvoHTML() : _clPlanHTML()) + '</div>');
+    }
+    function mostrarClase() { _cnCache = null; _clPoner2('pantalla-clase', '<div class="cl-top"><h1>Clase</h1></div><div class="contenido">' + _clGruposHTML() + '</div>'); }
+    function _clGruposHTML() {
+      var hoy = hoyLocal(), dow = _clFecha(hoy).getDay(), v = _fpLeer(), gs = (leerAsistConfig().clases || []).filter(function(c){ return _claseEnFecha(c, hoy); }), min = function(g){ var r = _franjaRango(g.franja); return r ? r.ini : 9999; }, fin = function(g){ var r = _franjaRango(g.franja); return r ? r.fin : 9999; };
+      var de = gs.filter(function(g){ return Number(g.diaSemana) === dow && !_clCerrado(g, hoy); }).sort(function(a, b){ return min(a) - min(b); }), ot = gs.filter(function(g){ return de.indexOf(g) < 0; }).sort(function(a, b){ var x = _clProx(a), y = _clProx(b); return x === y ? min(a) - min(b) : x < y ? -1 : 1; });
+      var toca = de.filter(function(g){ return _ahoraMin() <= fin(g) && !_clDe(g.id).hist.some(function(h){ return h.fecha === hoy; }); })[0];
+      return (v ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc((v.gn ? v.gn + ' · ' : '') + v.nom) + '</small></span></button>' : '') +
+        '<h2>Hoy, ' + _clDia(hoy).replace('hoy', ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dow] + ' ' + (+hoy.slice(8, 10))) + '</h2>' + (de.length ? '<div class="cn-2">' + de.map(function(g){ return _clTarjeta(g, g === toca); }).join('') + '</div>' : '<p class="cn-vac">' + (_dscEsSinClase(hoy) ? 'Hoy es día sin clase.' : 'Hoy no tienes grupos.') + '</p>') +
+        (ot.length ? '<h2>Próximos días</h2><div class="cn-2">' + ot.map(function(g){ return _clTarjeta(g); }).join('') + '</div>' : '') +
+        (gs.length ? '' : '<button type="button" class="fi-bt" onclick="irA(\'pantalla-asistencia-config\')">Crear mis grupos en Asistencia</button>') +
+        '<button type="button" class="fi-bt" onclick="clElegir(\'ses\',0)">Dar una clase sin grupo</button>';
+    }
+
+    // ── El grupo ────────────────────────────────────────────────────────
+    function clAbrir(id) { _cl.g = id; _cl.todo = false; irA('pantalla-grupo'); }
+    // Hasta tres propuestas: lo pendiente y lo que lleva más tiempo sin tocar, de su nivel
+    function _clPropone(g, d) {
+      var out = [], pe = _clPend(d), m = _ejsById(), dadas = {}, usadas = {};
+      d.hist.forEach(function(h){ if (h.sid) dadas[h.sid] = 1; });
+      var ses = _cnItems().filter(function(x){ return x.ses && (!g.nivel || x.nivel === g.nivel) && (x.ses.ejercicioIds || []).length; });
+      var foco = _clSem(g.nivel, _clProx(g)), de = function(k){ return ses.filter(function(x){ return _clCont(x) === k && !usadas[x.ses.id]; }).concat(ses.filter(function(x){ return _clCont(x) !== k && x.c.indexOf(k) >= 0 && !usadas[x.ses.id]; })).sort(function(a, b){ return (dadas[a.ses.id] || 0) - (dadas[b.ses.id] || 0); })[0]; };
+      (foco ? foco.c : []).forEach(function(k){ var x = de(k); if (x) { usadas[x.ses.id] = 1; out.push({ por:'Enfoque de la semana: ' + CN_CONT[k].l.toLowerCase(), t:_clNom(x.t), fn:'clPrepSes(' + Number(x.ses.id) + ')' }); } });
+      if (pe.length) out.push({ por:'Quedó pendiente', t:pe.length === 1 ? _clEj(m[pe[0]]) : 'Repetir ' + pe.length + ' ejercicios', fn:'clPrepPend()' });
+      CL_CONT.map(function(k, i){ return { k:k, f:_clVez(d, k), i:i }; }).sort(function(a, b){ return a.f === b.f ? a.i - b.i : a.f < b.f ? -1 : 1; }).forEach(function(c){
+        if (out.length >= 3 || foco && foco.c.indexOf(c.k) >= 0 || c.f && _clFecha(hoyLocal()) - _clFecha(c.f) < 7 * 864e5) return;
+        var x = ses.filter(function(x){ return _clCont(x) === c.k && !usadas[x.ses.id]; }).sort(function(a, b){ return (dadas[a.ses.id] || 0) - (dadas[b.ses.id] || 0); })[0];
+        if (!x) return;
+        usadas[x.ses.id] = 1; out.push({ por:CN_CONT[c.k].l + (c.f ? ', ' + _clHace(c.f) : ', sin trabajar todavía'), t:_clNom(x.t), fn:'clPrepSes(' + Number(x.ses.id) + ')' });
+      });
+      return out;
+    }
+    function mostrarGrupo() {
+      var g = _clGrupo(_cl.g); if (!g) { irA('pantalla-clase'); return; }
+      _cnCache = null;
+      var hoy = hoyLocal(), d = _clDe(g.id), f = _clProx(g), p = d.prep && d.prep.fecha >= hoy ? _clPrep(d.prep) : null, u = _clUlt(d), m = _ejsById(), v = _fpLeer(), viva = v && v.gid === g.id, ya = u[0] && u[0].fecha === hoy, r = _franjaRango(g.franja), h = '';
+      if (viva) h += '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(v.nom) + '</small></span></button>';
+      if (ya) h += '<button type="button" class="fi-bt li" style="margin:0 0 14px" onclick="asistAbrirLista(' + Number(g.id) + ',\'' + hoy + '\')">Pasar lista de hoy</button>';
+      if (!viva) {
+        var fo = _clSem(g.nivel, f); h += '<div class="cl-hoy"><h2>' + (f === hoy ? 'Clase de hoy' : 'Próxima clase, ' + _clDia(f)) + '</h2>';
+        if (!g.nivel) h += '<p>Este grupo no tiene nivel. Pónselo en Asistencia y seguirá el enfoque de cada semana.</p>';
+        if (fo && fo.t) h += '<p>Idea de la semana: ' + _gEsc(fo.t) + '</p>';
+        if (p) h += '<button type="button" class="cl-ses"' + (p.sid ? ' onclick="cnSes(' + Number(p.sid) + ')"' : ' disabled') + '><b>' + _gEsc(_clNom(p.nom)) + '</b><ol>' + p.ejs.map(function(e){ return '<li>' + _gEsc(_clEj(e)) + '</li>'; }).join('') + '</ol></button><button type="button" class="fi-bt li" onclick="clDar()">' + _fiI('play') + (f === hoy ? 'Dar la clase' : 'Darla ahora') + '</button><button type="button" class="fi-bt" onclick="clQuitarPrep()">Cambiar la sesión</button>';
+        else h += '<p>Elige qué vais a hacer. Se queda preparado hasta que des la clase.</p>' + _clPropone(g, d).map(function(x){ return '<button type="button" class="cl-pro" onclick="' + x.fn + '"><span><small>' + _gEsc(x.por) + '</small><b>' + _gEsc(x.t) + '</b></span>' + _fiI('sig') + '</button>'; }).join('') + '<div class="cl-dos"><button type="button" class="fi-bt" onclick="clElegir(\'ses\',1)">Elegir otra sesión</button><button type="button" class="fi-bt" onclick="clElegir(\'ejs\',1)">Montar una nueva</button></div>';
+        h += '</div>';
+      }
+      var clase = function(x){ var nt = Object.keys(x.notas || {}).filter(function(i){ return m[i] && x.notas[i]; }); return '<div class="cl-ult"><span class="cn-sob"><small class="fi-nt" style="margin:0">' + _gEsc(_clMay(_clDia(x.fecha))) + (x.fecha === hoy ? '' : ', ' + _clHace(x.fecha)) + '</small>' + (CL_RES[x.res] ? '<span class="cl-res ' + x.res + '">' + CL_RES[x.res] + '</span>' : '') + '</span><b>' + _gEsc(_clNom(x.nom)) + '</b>' + (x.nota ? '<p>' + _gEsc(x.nota) + '</p>' : '') + nt.map(function(i){ return '<p><b>' + _gEsc(_clEj(m[i])) + '</b>' + _gEsc(x.notas[i]) + '</p>'; }).join('') + '</div>'; };
+      h += '<h2>El último día</h2>' + (u.length ? clase(u[0]) : '<p class="cn-vac">Todavía no has dado ninguna clase con este grupo desde aquí.</p>');
+      var pe = _clPend(d);
+      if (pe.length) h += '<h2>Pendiente de repetir</h2>' + pe.map(function(i){ return '<div class="cl-pen"><span>' + _gEsc(_clEj(m[i])) + '</span><button type="button" onclick="clHecho(' + Number(i) + ')">Ya está</button></div>'; }).join('');
+      h += '<h2>Qué ha trabajado</h2>' + CL_CONT.map(function(k){ return { k:k, f:_clVez(d, k) }; }).sort(function(a, b){ return a.f === b.f ? 0 : a.f < b.f ? -1 : 1; }).map(function(c){
+        var dias = c.f ? Math.max(0, (_clFecha(hoy) - _clFecha(c.f)) / 864e5) : 99, pc = c.f ? Math.max(8, 100 - dias * 2.4) : 0;
+        return '<button type="button" class="cl-con' + (dias > 27 ? ' frio' : '') + '" onclick="clElegir(\'ses\',1,\'' + c.k + '\')"><span>' + CN_CONT[c.k].l + '</span><i style="--p:' + Math.round(pc) + '%"></i><small>' + (c.f ? _clHace(c.f) : 'sin trabajar') + '</small></button>'; }).join('');
+      if (u.length > 1) h += '<details class="fi-mas"><summary>Clases anteriores (' + (u.length - 1) + ')</summary>' + u.slice(1).map(function(x){ return '<div style="margin-bottom:18px">' + clase(x) + '</div>'; }).join('') + '</details>';
+      document.getElementById('pantalla-grupo').innerHTML = '<div class="cn-cab c-dominar"><div><button type="button" class="cn-bk" onclick="irA(\'pantalla-clase\')">' + _CN_ATRAS + 'Clase</button><h1 style="font-size:40px">' + _gEsc(g.nombre || 'Clase') + '</h1><p>' + _gEsc(_clMay(['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'][Number(g.diaSemana)] || '') + (r ? ' a las ' + r.txt : '') + ' · ' + _clAlumnos(g)) + ' ' + _cnNiv(g.nivel) + '</p></div></div><div class="contenido">' + h + '</div>';
+    }
+    function _clPoner(prep) { var g = _clGrupo(_cl.g), d = _clDe(_cl.g); if (prep) prep.fecha = _clProx(g); d.prep = prep; d.pu = Date.now(); _clGuardar(_cl.g, d); clElCerrar(); if (_pantallaActiva() !== 'pantalla-grupo') irA('pantalla-grupo'); else { mostrarGrupo(); window.scrollTo(0, 0); } }
+    function clPrepSes(id) { _clPoner({ sid:id }); }
+    function clPrepPend() { _clPoner({ nom:'Repetir lo pendiente', ejs:_clPend(_clDe(_cl.g)) }); }
+    function clQuitarPrep() { _clPoner(null); }
+    function clHecho(i) { var d = _clDe(_cl.g); d.hist.forEach(function(h){ if ((h.rep || []).indexOf(i) < 0) return; h.rep = h.rep.filter(function(x){ return x !== i; }); h.u = Date.now(); }); _clGuardar(_cl.g, d); mostrarGrupo(); }
+    function clDar() { var g = _clGrupo(_cl.g), p = _clPrep(_clDe(_cl.g).prep); if (g && p) _fpAbrir(_clNom(p.nom), p.ejs, p.sid, g); }
+
+    // ── Elegir sesión, o montar una con ejercicios ──────────────────────
+    function clElegir(modo, conGrupo, cont) { _cl.el = { modo:modo, g:conGrupo ? _cl.g : null, q:'', k:cont || '', l:[], niv:!!conGrupo }; _clElPintar(true); }
+    function clElCerrar() { _cl.el = null; var o = document.getElementById('cl-ov'); if (o) o.remove(); document.body.classList.remove('fp-on'); }
+    function _clElPintar(nuevo) {
+      var e = _cl.el, g = e.g && _clGrupo(e.g), o = document.getElementById('cl-ov');
+      if (nuevo) {
+        if (!o) { o = document.createElement('div'); o.id = 'cl-ov'; o.className = 'cn cl-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); document.body.classList.add('fp-on'); }
+        o.innerHTML = '<div class="cl-cab"><div><h1>' + (e.modo === 'ses' ? 'Elige la sesión' : 'Elige los ejercicios') + '</h1><button type="button" class="fi-r cl" onclick="clElCerrar()" aria-label="Cerrar">' + _fiI('x') + '</button></div><label class="cn-q">' + _CN_LUPA + '<input type="search" aria-label="Buscar" placeholder="Buscar…" autocomplete="off" oninput="_cl.el.q=this.value;_clElPintar()"></label><div class="cn-chips" id="cl-ch"></div></div><div class="cl-lis"><div id="cl-l"></div></div><div class="fp-p" id="cl-p" hidden></div>';
+      }
+      var bt = function(fn, on, t){ return '<button type="button" aria-pressed="' + !!on + '" onclick="' + fn + '">' + t + '</button>'; };
+      document.getElementById('cl-ch').innerHTML = (g && g.nivel ? bt('_cl.el.niv=!_cl.el.niv;_clElPintar()', e.niv, 'Su nivel') : '') + CL_CONT.map(function(k){ return bt('_cl.el.k=_cl.el.k===\'' + k + '\'?\'\':\'' + k + '\';_clElPintar()', e.k === k, CN_CONT[k].l); }).join('');
+      var tipo = e.modo === 'ses' ? 'sesion' : 'ejercicio', l = (e.q.trim() ? _cnBuscar(e.q) : _cnItems()).filter(function(x){ return x.tipo === tipo && (!e.k || x.c.indexOf(e.k) >= 0) && (!e.niv || !g || !g.nivel || x.nivel === g.nivel) && (e.modo !== 'ses' || (x.ses.ejercicioIds || []).length); });
+      if (e.modo === 'ses' && e.k) l.sort(function(a, b){ return (_clCont(a) === e.k ? 0 : 1) - (_clCont(b) === e.k ? 0 : 1); });
+      document.getElementById('cl-l').innerHTML = (l.length ? '<div class="cn-2">' + l.map(function(x){
+        if (x.ses) return _cnFila(x).replace(/onclick="[^"]*"/, 'onclick="clElSes(' + Number(x.ses.id) + ')"').replace(/<span class="cn-min">.*?<\/span>/, '<span class="cn-min" style="font:700 18px/1.1 \'Barlow Condensed\',sans-serif;width:88px;padding:6px;text-align:center">' + _gEsc(CN_CONT[_clCont(x)] ? CN_CONT[_clCont(x)].l : 'Equipo') + '</span>');
+        var i = e.l.indexOf(x.ej.id);
+        return _cnFila(x).replace(/onclick="[^"]*"/, 'aria-pressed="' + (i >= 0) + '" onclick="clElEj(' + Number(x.ej.id) + ')"').replace(/<\/button>$/, '<span class="cl-mar">' + (i >= 0 ? i + 1 : '+') + '</span></button>');
+      }).join('') + '</div>' : '<p class="cn-vac">No hay ' + (e.modo === 'ses' ? 'sesiones' : 'ejercicios') + ' con eso.' + (e.niv && g ? ' Quita «Su nivel» para ver las demás.' : '') + '</p>');
+      var p = document.getElementById('cl-p'); p.hidden = !e.l.length;
+      p.innerHTML = '<div><button type="button" class="fi-bt li" onclick="clElUsar()"><span>Usar ' + (e.l.length === 1 ? '1 ejercicio' : e.l.length + ' ejercicios') + '</span>' + _fiI('ok') + '</button></div>';
+    }
+    function clElSes(id) { if (_cl.el.g) clPrepSes(id); else { clElCerrar(); fpSesion(id); } }
+    function clElEj(id) { var l = _cl.el.l, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); _clElPintar(); }
+    function clElUsar() { _clPoner({ nom:'Sesión montada para el grupo', ejs:_cl.el.l.slice() }); }
+
+    // ── Al terminar: cómo ha ido y qué repetir ──────────────────────────
+    function clRes(k) { _fp.res = k; _fpGuardar(); _fpPintarFin(); }
+    function clRep(id) { var l = _fp.rep || (_fp.rep = []), i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); _fpGuardar(); _fpPintarFin(); }
+    function clNota(v) { _fp.ng = v; _fpGuardar(); }
+    function _clFinHTML(map) {
+      var rep = _fp.rep || [];
+      return '<h1>¿Cómo ha ido?</h1><p>' + _gEsc(_fp.gn + ' · ' + _fp.nom) + '</p><div class="cl-como" style="margin-top:14px" role="group" aria-label="Cómo ha ido">' + Object.keys(CL_RES).map(function(k){ return '<button type="button" class="' + k + '" aria-pressed="' + (_fp.res === k) + '" onclick="clRes(\'' + k + '\')">' + CL_RES[k] + '</button>'; }).join('') + '</div><h2>¿Qué hay que repetir?</h2>' +
+        _fp.l.map(function(x){ var on = rep.indexOf(x.id) >= 0; return '<button type="button" class="cl-rep" aria-pressed="' + on + '" onclick="clRep(' + Number(x.id) + ')"><span>' + _gEsc(map[x.id] ? _clEj(map[x.id]) : '') + '</span><em>' + (on ? 'Se repite' : 'Repetir') + '</em></button>'; }).join('') +
+        '<h2><label for="cl-nota" style="margin:0;font:inherit">Nota del grupo</label></h2><textarea id="cl-nota" rows="3" placeholder="Qué ha funcionado, quién necesita insistir…" oninput="clNota(this.value)">' + _gEsc(_fp.ng || '') + '</textarea>';
+    }
+    function _clApuntar(fp) {
+      var d = _clDe(fp.gid), m = _ejsById(), ids = fp.l.map(function(x){ return x.id; }), it = fp.sid && _cnItems().filter(function(x){ return x.ses && x.ses.id === fp.sid; })[0], notas = {};
+      var cont = it ? it.c.slice() : []; ids.forEach(function(i){ if (m[i]) cont = cont.concat(_cnEjCont(m[i])); if (fp.notas[i]) notas[i] = fp.notas[i]; });
+      var ant = d.hist.filter(function(h){ return h.fecha === hoyLocal() && h.ejs.join() === ids.join(); })[0], ya = Date.now();
+      d.hist = d.hist.filter(function(h){ return h !== ant; });
+      d.hist.push({ id:ant ? ant.id : ya, u:ya, fecha:hoyLocal(), sid:fp.sid, nom:fp.nom, ejs:ids, cont:_cnUnicos(cont), res:fp.res || '', rep:(fp.rep || []).slice(), nota:String(fp.ng || '').trim(), notas:notas });
+      d.prep = null; d.pu = ya; _clGuardar(fp.gid, d);
+    }
+
+    // ── COMPETICIÓN ─────────────────────────────────────────────────────
+    function mostrarCompeticion() {
+      ['pantalla-marcador', 'pantalla-actas', 'pantalla-normativa'].forEach(function(id){ var b = document.querySelector('#' + id + ' .btn-volver'); if (b) { b.textContent = '‹ Competición'; b.setAttribute('onclick', 'irA(\'pantalla-competicion\')'); } });
+      var n = leerPartidos().length, fila = function(id, t, s){ return '<button type="button" class="fi-fila" onclick="irA(\'' + id + '\')"><span>' + t + '<small style="display:block;font-size:15px;font-weight:500;color:var(--t2)">' + s + '</small></span>' + _fiI('sig') + '</button>'; };
+      document.getElementById('pantalla-competicion').innerHTML = '<div class="cl-top"><h1>Competición</h1></div><div class="contenido"><button type="button" class="cl-mk" onclick="irA(\'pantalla-marcador\')"><span><b>Marcador</b><small>Tanteo en vivo</small></span><em>40 · 30</em></button>' +
+        '<h2>Calendario</h2>' + _torBotonHTML() + '<h2>Partidos</h2>' + fila('pantalla-actas', 'Actas', n ? n + (n === 1 ? ' partido guardado' : ' partidos guardados') : 'Aún no hay partidos guardados') + fila('pantalla-normativa', 'Normativa', 'Tiempos, sorteo, cuadros') +
+        '<h2>Federaciones</h2><div class="cl-tri"><a href="https://fap.es/campeonatos-torneos/" target="_blank" rel="noopener"><b>FAP</b>Torneos</a><a href="https://www.padelfederacion.es/Campeonatos" target="_blank" rel="noopener"><b>FEP</b>Campeonatos</a><a href="https://www.padelfip.com/es/" target="_blank" rel="noopener"><b>FIP</b>Internacional</a></div></div>';
+    }
+    var CN_PANT = { 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo, 'pantalla-clase':mostrarClase, 'pantalla-plan':mostrarPlan, 'pantalla-grupo':mostrarGrupo, 'pantalla-competicion':mostrarCompeticion };
     function _cnEs(id) { return !!CN_PANT[id] || (id === 'pantalla-inicio' && _cnOn()); }
     function _cnPintar(id) { if (CN_PANT[id]) CN_PANT[id](); else actualizarInicio(); }
     function _cnOrigen() { var id = _pantallaActiva(); return _cnEs(id) ? id : 'planif'; }
     function _cnRefrescar() { var id = _pantallaActiva(); if (_cnEs(id)) _cnPintar(id); }
-    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : 'Inicio'; }
+    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : id === 'pantalla-grupo' ? 'Grupo' : id === 'pantalla-clase' ? 'Clase' : 'Inicio'; }
 
     // ══ LA PISTA DIBUJADA (v0.454) ══════════════════════════════════
     /* Pista de pádel dibujada a medida real (10 × 20 m). x: 0-10, y: 0-20 (abajo, nuestro lado), z: altura.
@@ -30517,15 +30872,16 @@
       return null;
     }
     function _fpGuardar() { try { if (_fp) { _fp.ts = Date.now(); localStorage.setItem('padel-pista', JSON.stringify(_fp)); } else localStorage.removeItem('padel-pista'); } catch (e) {} }
-    function _fpAbrir(nom, ejs, sid) {
+    function _fpAbrir(nom, ejs, sid, g) {
       if (!ejs.length) return;
       var viva = _fpLeer();
       if (viva && !confirm('Tienes otra clase en marcha: «' + viva.nom + '». ¿Empezar esta?')) return;
       _fp = { uid:_sbUser ? _sbUser.id : '', nom:nom, sid:sid || null, l:ejs.map(function(e){ return { id:e.id, m:_sesMin(e) || 10 }; }), i:0, q:(_sesMin(ejs[0]) || 10) * 60, on:false, fin:0, a:0, b:0, dif:'', notas:{}, acaba:false };
+      if (g) { _fp.gid = g.id; _fp.gn = g.nombre || 'Clase'; }
       _fpGuardar(); _fpPintar();
     }
     function fpSesion(id) {
-      var s = leerClases().filter(function(c){ return c.id === id; })[0]; if (s) _fpAbrir(nombreSesion(s), _sesEjsOrdenados(s, leerEjercicios()), id);
+      var s = leerClases().filter(function(c){ return c.id === id; })[0]; if (s) _fpAbrir(_clNom(nombreSesion(s)), _sesEjsOrdenados(s, leerEjercicios()), id, _pantallaActiva() === 'pantalla-detalle-sesion' && _sesVolverPant === 'pantalla-grupo' ? _clGrupo(_cl.g) : null);
     }
     function fpEjercicio(id) { var e = _ejsById()[id]; if (e) _fpAbrir(e.nombre, [e], null); }
     function fpSeguir() { _fp = _fpLeer(); if (_fp) _fpPintar(); }
@@ -30595,15 +30951,17 @@
       _fpGuardar(); _fpPintar(true);
     }
     function _fpPintarFin() {
-      var ov = _fpOv(), map = _ejsById();
-      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpVolver()" aria-label="Volver a la clase">' + _fiI('ant') + '</button><span></span></div><div class="fp-c"><div class="fp-fin"><h1>Clase terminada</h1><p>' + _gEsc(_fp.nom) + '</p><h2>Para la próxima</h2><p class="fi-nt">Lo que escribas se guarda en la ficha de cada ejercicio, con la fecha de hoy.</p>' +
+      var ov = _fpOv(), map = _ejsById(), y = (ov.querySelector('.fp-fin') || {}).parentNode; y = y ? y.scrollTop : 0;
+      ov.innerHTML = '<div class="fp-h"><button type="button" class="fi-r cl" onclick="fpVolver()" aria-label="Volver a la clase">' + _fiI('ant') + '</button><span></span></div><div class="fp-c"><div class="fp-fin">' + (_fp.gid ? _clFinHTML(map) : '<h1>Clase terminada</h1><p>' + _gEsc(_fp.nom) + '</p>') + '<h2>' + (_fp.gid ? 'Nota de cada ejercicio' : 'Para la próxima') + '</h2><p class="fi-nt">Lo que escribas se guarda en la ficha de cada ejercicio, con la fecha de hoy.</p>' +
         _fp.l.map(function(x, i){ return '<label for="fp-n' + i + '">' + _gEsc(map[x.id] ? map[x.id].nombre : '') + '</label><textarea id="fp-n' + i + '" rows="2" oninput="fpNota(' + x.id + ',this.value)">' + _gEsc(_fp.notas[x.id] || '') + '</textarea>'; }).join('') + '</div></div><div class="fp-p"><div><button type="button" class="fi-bt li" onclick="fpTerminar()"><span>Guardar y cerrar</span>' + _fiI('ok') + '</button></div></div>';
+      ov.querySelector('.fp-c').scrollTop = y;
     }
     function fpVolver() { _fp.acaba = false; _fpGuardar(); _fpPintar(true); }
     function fpTerminar() {
       var n = 0, notas = _fp.notas, ejs = leerEjercicios();
       ejs.forEach(function(ej){ var t = String(notas[ej.id] || '').trim(); if (!t) return; if (!ej.mejoras) ej.mejoras = []; ej.mejoras.push({ fecha:hoyLocal(), texto:t }); n++; });
       if (n) escribirEjercicios(ejs);
+      if (_fp.gid) { var _g = _fp.gid; _clApuntar(_fp); _cl.g = _g; fpCerrar(); irA('pantalla-grupo'); planToast('Guardado en el grupo'); return; }
       fpCerrar(); planToast(n ? (n === 1 ? 'Guardado en 1 ficha' : 'Guardado en ' + n + ' fichas') : 'Clase terminada');
     }
     function _fpQuitar() {
@@ -30615,7 +30973,7 @@
     function fpCerrar() { _fp = null; _fpGuardar(); _fpQuitar(); }
     function fpOcultar() {   // sin preguntar: la clase se queda en marcha y se retoma desde Inicio
       if (_fp && !_fp.on && !_fp.i && _fp.q === _fp.l[0].m * 60 && !_fp.a && !_fp.b && !Object.keys(_fp.notas).length) { fpCerrar(); return; }
-      _fpQuitar(); planToast('La clase sigue abierta en Inicio');
+      _fpQuitar(); planToast('La clase sigue abierta en Clase');
     }
     window.addEventListener('popstate', function(){ if (document.getElementById('fp-ov')) fpOcultar(); });
     function _fiOrigen() { var o = origenDetalleEj; return _cnEs(o) ? o : { 'pantalla-explorar-cat':'explorar', 'pantalla-detalle-sesion':'sesion', 'pantalla-plan-sesiones':'plan', 'pantalla-planificacion':'planif', 'pantalla-clases-niveles':'area' }[o] || 'ejercicios'; }
@@ -30637,6 +30995,7 @@
       try { restringido = _esGestor || (typeof monitorActivo==='function' && monitorActivo()) || (typeof esEN1Cuenta==='function' && esEN1Cuenta()) || _rolSinConfirmar(); } catch(e){}
       var ocultar = (id === 'pantalla-login') || restringido;
       nav.classList.toggle('oculto', !!ocultar);
+      try { if (id === 'pantalla-login' || (restringido && !_rolSinConfirmar())) localStorage.removeItem('padel-barra'); else if (!ocultar && _rolConocido) localStorage.setItem('padel-barra', nav.innerHTML.replace(/ activo/g, '')); } catch (e) {}
       var grupo = null;
       for (var k in NAV_GROUPS){ if (NAV_GROUPS[k].indexOf(id) >= 0){ grupo = k; break; } }
       // v0.323: Área y Plan comparten pantalla (pantalla-clases-niveles); el
@@ -30648,6 +31007,8 @@
       }
       // v0.378: Plan y Área ya no tienen botón; se llega a ellos desde Sesiones
       if (grupo === 'plan' || grupo === 'clases' || grupo === 'carro') grupo = 'sesiones';
+      if (grupo === 'sesiones' && /planificacion|plan-sesiones|nueva-sesion/.test(id)) grupo = 'plan';
+      if (_navOrden().indexOf(grupo) < 0) grupo = grupo === 'plan' ? 'miplan' : grupo === 'partido' || id === 'pantalla-normativa' ? 'competicion' : grupo || /^pantalla-(detalle|explorar)/.test(id) ? 'inicio' : grupo;
       nav.querySelectorAll('.appnav-btn').forEach(function(b){
         b.classList.toggle('activo', b.getAttribute('data-nav') === grupo);
       });
@@ -30721,6 +31082,7 @@
     });
 
     function irA(id) {
+      if (id === 'pantalla-partido' && !_esGestor && _vidPermitido()) id = 'pantalla-competicion';
       // v0.448: salir de Pasar lista apaga el modo «cubro esta clase»
       if (_sustModo && id !== 'pantalla-asistencia-lista') _sustModo = null;
       // Salir de las pantallas de asistencia/panel apaga el modo gestión
@@ -38900,7 +39262,9 @@
     _marcRestaurar(); // recupera un partido en curso tras recarga/cierre
     actualizarInicio();
     _histInit();     // v0.154: base del historial (atrás no saca de la app)
-    _initSupabase(); // arranca Supabase (redirige a login si hay credenciales)
+    _initSupabase();
+    if (!_sb) updateBottomNav(_pantallaActivaId());   // sin nube también hay barra
+    // arranca Supabase (redirige a login si hay credenciales)
     // ── v0.275 — Al abrir la app solo se salta al marcador si hay un partido
     // DE VERDAD en juego. Antes bastaba con `activo`, y un partido terminado
     // pero sin guardar el acta —o uno de hace días que quedó a medias— se
