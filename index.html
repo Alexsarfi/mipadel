@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.460.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.461.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,20 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.461.0 — INICIO MÁS LIMPIO, CON LAS CLASES DE HOY ARRIBA (2027-01)
+    (sin migraciones · el rediseño, solo nivel 3.)
+    · Encabezado con el logo y el nombre de la app. El correo, el nivel, Mi
+      perfil, Sync y Salir salen al tocar el icono de usuario.
+    · Las clases de hoy, debajo del buscador y con el letrero oscuro de
+      Asistencia: la que toca, destacada; las pasadas, en una línea. Incluye las
+      que cubres a otros. Sin clases o en fiesta, no sale.
+    · Quien pasa lista desde Inicio vuelve a Inicio (todas las cuentas).
+    · Fuera «Entrenamiento» por nivel: está en Plan.
+    · ARREGLO, en todas las cuentas: Inicio anunciaba clases en días sin clase
+      del club. El calendario de fiestas se pide ya al abrir Inicio.
+    · ARREGLO, en todas las cuentas: el aviso de abajo, ya apagado, seguía
+      tapando lo que tenía debajo.
 
   v0.460.0 — BARRA NUEVA: ASISTENCIA · CLASE · INICIO · PLAN · COMPETICIÓN (2026-12)
     (sin migraciones · solo nivel 3; el resto de cuentas conserva su barra.)
@@ -8479,6 +8493,12 @@
     .acm-cubre .acm-tag.nueva { background:#6d28d9; color:#fff; }
     .acm-cubre-tit { font-size:12.5px; font-weight:700; color:#6d28d9; margin:-2px 0 6px; }
     .acm-tag.nueva { color:#1e1033; background:#c4b5fd; }
+    .acm-toca { background:#1d1710; border-radius:14px; box-shadow:0 0 0 1.5px #c9954f; margin:12px 0 18px !important; padding:8px 10px 8px 0; }
+    .acm-una { display:flex; align-items:baseline; gap:8px; width:100%; min-height:44px; padding:0 4px 0 2px; margin:2px 0; border:0; background:none; color:#f4efe6; font-family:inherit; font-size:14px; text-align:left; position:relative; align-items:center; cursor:pointer; }
+    .acm-una i { flex:none; width:22px; height:22px; margin:0 23px 0 23px; border-radius:50%; background:#1f7a46; color:#fff; font-style:normal; font-size:12px; font-weight:800; line-height:22px; text-align:center; } .acm-una.sin i { background:#2a2a2e; color:#a8a296; }
+    .acm-una b { flex:none; font-weight:800; } .acm-una span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#86efac; font-size:13px; } .acm-una.sin span { color:#a8a296; }
+    .acm-cont { float:right; letter-spacing:0; text-transform:none; color:#a8a296; font-weight:600; font-size:12.5px; }
+    #cn-hoy .acm { margin:0 0 16px; } #cn-hoy .acm-nom small, #cn-hoy .acm-tag.fut { color:#a8a296; } #cn-hoy .acm-b { min-height:44px; font-size:14px; } #cn-hoy .acm-b.plan { min-width:46px; } #cn-hoy .acm-acc { flex-wrap:wrap; } #cn-hoy .acm-b.todos { flex:1 0 100%; }
     .acm-lock { font-size:12.5px; font-weight:700; color:#c4b5fd; margin:0 0 6px; }
     .asist-sust-nota { font-size:13px; line-height:1.45; color:var(--texto); background:#f3edff; border:1px solid #ddd6fe;
       border-radius:12px; padding:10px 12px; margin:0.4rem 0 0.8rem; }
@@ -9143,12 +9163,18 @@
     .cn button:focus-visible, .cn select:focus-visible, .cn input:focus-visible { outline:3px solid var(--li); outline-offset:0; box-shadow:0 0 0 5px var(--t); }
     .cn .contenido { width:100%; max-width:860px; margin:0 auto; padding:16px 18px 100px; gap:0; }
     /* Inicio */
-    #cn-inicio, #cn-h1 { display:none; }
+    #cn-inicio, #cab-menu { display:none; }
     #pantalla-inicio.cn #cn-inicio { display:block; margin-bottom:22px; }
     #pantalla-inicio.cn .cabecera { background:none; border:0; box-shadow:none; color:var(--t); width:100%; max-width:860px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top)) 18px 0; }
     #pantalla-inicio.cn .cabecera::before, #pantalla-inicio.cn .cabecera::after { display:none; }
-    #pantalla-inicio.cn .cab-etiqueta, #pantalla-inicio.cn .cab-titulo, #pantalla-inicio.cn .cab-sub { display:none; }
-    #pantalla-inicio.cn #cn-h1 { display:block; font-size:clamp(22px,6.4vw,30px); line-height:44px; margin:0; padding-right:104px; white-space:nowrap; }
+    #pantalla-inicio.cn .cab-etiqueta, #pantalla-inicio.cn .cab-sub, #pantalla-inicio.cn #auth-badge, #pantalla-inicio.cn #home-sec-entreno { display:none !important; }
+    #pantalla-inicio.cn .cab-titulo { font:700 clamp(21px,6vw,28px)/1.05 'Barlow Condensed',sans-serif; letter-spacing:0; gap:10px; min-height:44px; padding-right:54px; }
+    #pantalla-inicio.cn .cabecera.con-campana .cab-titulo { padding-right:104px; }
+    #pantalla-inicio.cn .cabecera { overflow:visible; position:relative; z-index:20; }
+    #pantalla-inicio.cn .cab-logo { width:44px; height:44px; }
+    #pantalla-inicio.cn #cab-menu.ab { display:block; position:absolute; z-index:30; top:calc(66px + env(safe-area-inset-top)); right:18px; width:min(300px,calc(100% - 36px)); background:#fff; border-radius:14px; padding:6px; box-shadow:0 0 0 1px var(--ln),0 14px 36px rgba(16,33,43,.22); }
+    .cab-m-q { padding:10px 12px 12px; border-bottom:1px solid var(--ln); margin-bottom:6px; } .cab-m-q b { display:block; font-size:16px; overflow-wrap:anywhere; } .cab-m-q span { font-size:14px; color:var(--t2); }
+    #cab-menu button { display:block; width:100%; min-height:46px; padding:0 12px; border:0; border-radius:9px; background:none; text-align:left; font:600 16px 'Barlow',sans-serif; color:var(--t); } #cab-menu button:active { background:var(--bg2); } #cab-menu button.salir { color:#b3261e; }
     #pantalla-inicio.cn .cab-perfil-btn { background:var(--bg2); top:calc(16px + env(safe-area-inset-top)) !important; right:18px; }
     #pantalla-inicio.cn .cab-campana { right:70px; }
     #pantalla-inicio.cn #home-plan-otros { display:none; }
@@ -11612,7 +11638,7 @@
     .plan-item-contador.con { background:var(--azul-suave); color:var(--azul); }
     .plan-link-hint { font-size:11px; color:var(--gris); text-align:center; margin:10px 2px 0; }
     /* Toast */
-    .plan-toast { position:fixed; left:50%; bottom:80px; transform:translateX(-50%); background:var(--texto); color:#fff; font-size:12.5px; font-weight:600; padding:10px 16px; border-radius:22px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:9999; opacity:0; transition:opacity .2s; max-width:80%; text-align:center; }
+    .plan-toast { position:fixed; left:50%; bottom:80px; transform:translateX(-50%); background:var(--texto); color:#fff; font-size:12.5px; font-weight:600; padding:10px 16px; border-radius:22px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:9999; opacity:0; pointer-events:none; transition:opacity .2s; max-width:80%; text-align:center; }
     .plan-toast.show { opacity:1; }
     /* Botón editar */
     .plan-edit-toggle { width:100%; border:1.5px solid var(--borde); background:var(--blanco); color:var(--texto); font-family:inherit; font-size:13px; font-weight:700; padding:9px; border-radius:11px; cursor:pointer; margin-bottom:12px; -webkit-tap-highlight-color:transparent; }
@@ -11816,7 +11842,7 @@
   <!-- ══ INICIO ══════════════════════════════════ -->
   <div id="pantalla-inicio" class="pantalla activa">
     <div class="cabecera">
-      <button id="cab-perfil-btn" class="cab-perfil-btn" onclick="irA('pantalla-ajustes')" title="Perfil" aria-label="Perfil">👤</button>
+      <button id="cab-perfil-btn" class="cab-perfil-btn" onclick="cabMenu(event)" title="Perfil" aria-label="Perfil">👤</button>
       <button id="cab-campana-btn" class="cab-perfil-btn cab-campana" onclick="avAnteriores()" title="Notificaciones anteriores" aria-label="Notificaciones anteriores" style="display:none;">🔔</button>
       <div class="cab-etiqueta">Mi aplicación · <span id="cab-version"></span></div>
       <div class="cab-titulo cab-titulo-marca">
@@ -11824,7 +11850,12 @@
         <span>Escuela Padel Premium</span>
       </div>
       <div class="cab-sub" id="inicio-fecha">—</div>
-      <h1 id="cn-h1">¿Qué quieres trabajar?</h1>
+      <div id="cab-menu">
+        <div class="cab-m-q"><b id="cab-m-correo"></b><span id="cab-m-nivel"></span></div>
+        <button type="button" onclick="cabMenuCerrar();irA('pantalla-ajustes')">Mi perfil</button>
+        <button type="button" onclick="authForzarSync()">↻ Sync</button>
+        <button type="button" class="salir" onclick="cabMenuCerrar();authLogout()">Salir</button>
+      </div>
     </div>
     <div class="contenido">
 
@@ -13088,7 +13119,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.460.0';
+    var APP_VERSION = '0.461.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -14747,6 +14778,7 @@
       var g = document.getElementById('pantalla-gestor-calendario');
       var a = document.getElementById('pantalla-asistencia');
       var pl = document.getElementById('pantalla-planificacion');
+      if (_pantallaActiva() === 'pantalla-inicio' && !_esGestor) { homeHoyRender(); return; }
       if (g && g.classList.contains('activa')) renderGestorCalendario();
       else if (a && a.classList.contains('activa') && typeof mostrarAsistencia === 'function') mostrarAsistencia();
       // v0.147: Competición también pinta los días sin clase del club, así
@@ -16563,7 +16595,7 @@
         if (nuevas.length && typeof planToast === 'function')
           planToast('🔁 ' + (nuevas.length === 1 ? 'Tienes una clase nueva que cubrir' : 'Tienes ' + nuevas.length + ' clases nuevas que cubrir') + ': mira Asistencia');
         if (JSON.stringify(_sustCubre) !== antes && !_gEditUid && !_sustModo) {
-          try { if (_pantallaActivaId() === 'pantalla-asistencia') mostrarAsistencia(); } catch (e) {}
+          try { if (_pantallaActivaId() === 'pantalla-asistencia') mostrarAsistencia(); else if (_pantallaActivaId() === 'pantalla-inicio') homeHoyRender(); } catch (e) {}
         }
       }, function(){ _sustCubreCargando = false; _sustCubreTs = Date.now(); });
     }
@@ -16639,6 +16671,7 @@
       _sustModo = it;
       asistClaseActivaId = it.clase.id;
       asistFechaActiva   = it.reg.fecha;
+      _asistMarcarOrigen();
       irA('pantalla-asistencia-lista');
     }
     function sustTodosPresentes(i) {
@@ -16651,7 +16684,7 @@
       var pres = act.concat(recs.filter(function(k){ return act.indexOf(k) < 0; }));
       _sustMarcarVista(it);
       _sustGuardarSrv(it, { presentes: pres, ausentes: [], justificadas: [] });
-      mostrarAsistencia();
+      _asistRepintar();
     }
     // Guarda en el servidor y deja la copia en memoria al día al momento
     // (si el servidor dice que no, se vuelve atrás y se avisa).
@@ -18871,7 +18904,7 @@
       _asistRecupModo = false;   // se cancela el modo recuperación al salir
       _asistRecupAls  = null;
       if (_gEditVolverA) { var v = _gEditVolverA; _gEditVolverA = null; irA(v); return; }
-      irA('pantalla-asistencia');
+      irA(_asistDesdeInicio ? 'pantalla-inicio' : 'pantalla-asistencia');
     }
     function _asistSalirGuardando()   { _asistOcultarGuardar(); asistGuardarLista(); }
     function _asistSalirDescartando() { _asistListaSnap = _asistSnap(); _asistSalirForzar(); }
@@ -29435,13 +29468,14 @@
       if (_cnVidUid !== _sbUser.id) { _cnVidUid = _sbUser.id; _vidCargar(_cnRefrescar); }
       var caja = document.getElementById('cn-inicio');
       if (!caja.innerHTML) {
-        caja.innerHTML = '<label class="cn-q">' + _CN_LUPA + '<input type="search" id="cn-buscar" aria-label="Buscar" placeholder="Bandeja, salida de pared…" autocomplete="off" oninput="cnBuscar(this.value)"><button type="button" id="cn-borrar" aria-label="Borrar búsqueda" onclick="cnBorrar()" hidden>✕</button></label><div id="cn-cuerpo"></div>';
+        caja.innerHTML = '<label class="cn-q">' + _CN_LUPA + '<input type="search" id="cn-buscar" aria-label="Buscar" placeholder="Bandeja, salida de pared…" autocomplete="off" oninput="cnBuscar(this.value)"><button type="button" id="cn-borrar" aria-label="Borrar búsqueda" onclick="cnBorrar()" hidden>✕</button></label><div id="cn-hoy"></div><div id="cn-cuerpo"></div>';
       }
       _cnInicioPintar();
     }
     function _cnInicioPintar() {
       var q = _cn.q.trim(), h = '';
       document.getElementById('cn-borrar').hidden = !q;
+      document.getElementById('cn-hoy').style.display = q ? 'none' : '';
       if (!q) {
         var viva = _fpLeer();
         h = (viva ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(viva.nom) + '</small></span></button>' : '') + '<div class="cn-cards">' + CN_CARDS.map(function(c){
@@ -31377,11 +31411,20 @@
       var ahora = _ahoraMin();
       var h = _homeSemanaHTML(hoy);   // v0.376: la semana, encima de todo
 
+      // v0.461: en un día sin clase del club, hoy no hay clases que anunciar
+      _dscCargarSb();
+      if (_dscEsSinClase(hoy)) lista = [];
+      var oscuro = document.getElementById('pantalla-inicio').classList.contains('cn');
+      var arriba = document.getElementById('cn-hoy');
+      if (arriba) arriba.innerHTML = oscuro ? _homeHoyOscuro(hoy, lista, ahora) : '';   // justo debajo del buscador
+
       // v0.377: si hoy no hay clase pero la semana sí tiene días, la fila
       // «Esta semana» ya lo dice todo: fuera la tarjeta «Hoy no tienes clase».
       // Solo se queda cuando la semana entera está vacía (si no, no habría nada).
       if (!lista.length && h) {
         // nada más que pintar
+      } else if (oscuro) {
+        // ya está arriba, en cn-hoy
       } else if (!lista.length) {
         var pr = _homeProxima();
         // v0.324: tocable — con la tarjeta de Control retirada, esta es la
@@ -31457,7 +31500,55 @@
       // v0.421: la 🔔 de las notificaciones anteriores, con sesión iniciada
       var _camp = document.getElementById('cab-campana-btn');
       if (_camp) _camp.style.display = (_sb && _sbUser && !_esGestor) ? 'flex' : 'none';
+      if (_camp) _camp.parentNode.classList.toggle('con-campana', _camp.style.display === 'flex');
     }
+    // ── v0.461 — HOY, con el letrero oscuro de Asistencia (nivel 3) ──
+    // Todas las clases del día, también las que cubres. Sin clases o en fiesta, nada.
+    function _homeDur(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); }
+    function _homeHoyOscuro(hoy, lista, ahora) {
+      _sustCubreCargar();
+      if (_dscEsSinClase(hoy)) return '';
+      var vivas = lista.filter(function(x){ return !x.sinClase; }), h = '';
+      if (vivas.length) {
+        // La que da otro entrenador no es la que te toca a ti
+        var mias = lista.filter(function(x){ return !_asistBloqSust(x.reg); }), i = _homeQueToca(mias, ahora), x = mias[i], r = x && x.rango;
+        // Con su lista ya pasada se queda en una línea: se destaca la siguiente
+        if (x && x.pasada) { x = mias.filter(function(y){ return !y.sinClase && !y.pasada && y.rango && ahora < y.rango.ini; })[0]; r = x && x.rango; }
+        var n = vivas.filter(function(y){ return y.pasada; }).length;
+        h += _asistCaminoDiaHTML(lista.map(function(y){ return y.c; }), hoy, leerAsistRegistros(), DIAS_NOMBRES_A[new Date(+hoy.slice(0,4), +hoy.slice(5,7)-1, +hoy.slice(8,10)).getDay()], true, false, {
+          toca: x ? x.c.id : null,
+          txt: !x ? '' : ahora < r.ini ? 'Empieza en ' + _homeDur(r.ini - ahora) : ahora <= r.fin ? 'Ahora · quedan ' + _homeDur(r.fin - ahora) : 'Terminada · pasa la lista',
+          cont: n + ' de ' + vivas.length + (vivas.length === 1 ? ' pasada' : ' pasadas')
+        });
+      }
+      return h + _sustCaminoHTML(hoy, true);
+    }
+    // Al pasar lista desde Inicio se vuelve a Inicio
+    var _asistDesdeInicio = false;
+    function _asistMarcarOrigen() {
+      _asistDesdeInicio = _pantallaActiva() === 'pantalla-inicio';
+    }
+    function _asistRepintar() { if (_pantallaActiva() === 'pantalla-inicio') homeHoyRender(); else mostrarAsistencia(); }
+    // ── v0.461 — Menú de usuario de la cabecera de Inicio ──
+    function cabMenu(e) {
+      var m = document.getElementById('cab-menu');
+      if (!document.getElementById('pantalla-inicio').classList.contains('cn')) { irA('pantalla-ajustes'); return; }
+      if (e) e.stopPropagation();
+      if (m.classList.contains('ab')) { cabMenuCerrar(); return; }
+      document.getElementById('cab-m-correo').textContent = _sbUser ? _sbUser.email : 'Sin conexión con tu cuenta';
+      document.getElementById('cab-m-nivel').textContent = _sbGrupo && _sbGrupo.rol === 'nivel3' ? '★ Nivel 3' : '';
+      m.classList.add('ab'); document.getElementById('cab-perfil-btn').setAttribute('aria-expanded', 'true');
+    }
+    function cabMenuCerrar() {
+      document.getElementById('cab-menu').classList.remove('ab');
+      document.getElementById('cab-perfil-btn').setAttribute('aria-expanded', 'false');
+    }
+    // Tocar fuera solo cierra el menú: no abre lo que hay debajo
+    document.addEventListener('click', function(e){
+      if (!document.getElementById('cab-menu').classList.contains('ab') || e.target.closest('#cab-menu, #cab-perfil-btn')) return;
+      e.preventDefault(); e.stopPropagation(); cabMenuCerrar();
+    }, true);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cabMenuCerrar(); });
     // ── v0.376 — LA SEMANA EN INICIO ──────────────────────────────────
     // Una fila con los días de ESTA semana en que hay clase. Color por día:
     //   rojo  → festivo/cierre del club, o todas sus clases marcadas «sin clase»
@@ -37275,6 +37366,7 @@
     function asistAbrirLista(claseId, fecha) {
       asistClaseActivaId = claseId;
       asistFechaActiva   = fecha;
+      _asistMarcarOrigen();
       irA('pantalla-asistencia-lista');
     }
     // v0.96: no se puede pasar lista de una recuperación hasta el día de la
@@ -37508,7 +37600,7 @@
       // v0.448: sin «Guardar» si la lista no es tuya (o el plazo se cerró)
       var _gBtn = document.querySelector('#pantalla-asistencia-lista .asl-guardar');
       if (_gBtn) _gBtn.style.display = _asistBloqSust(regExiste) ? 'none' : '';
-      document.getElementById('asist-lista-volver-btn').textContent = _gEditVolverA ? '‹ Volver' : '‹ Asistencia';
+      document.getElementById('asist-lista-volver-btn').textContent = _gEditVolverA ? '‹ Volver' : _asistDesdeInicio ? '‹ Inicio' : '‹ Asistencia';
       document.getElementById('asist-lista-fecha').value        = asistFechaActiva || hoyLocal();
 
       // Solo alumnos ACTIVOS en esa fecha. v0.96: si el registro existe pero
@@ -38188,10 +38280,11 @@
     // lista de un toque (directo, sin preguntar); si falta alguien o pasa otra
     // cosa, «Abrir ›» entra en Pasar lista como siempre. Ya pasada, se resume
     // en una línea («4 de 5 · faltó Hugo (IJ)»).
-    function _asistCaminoDiaHTML(clases, fecha, regs, diasNom, esHoy, esPas) {
+    // v0.461: «ini» (solo en Inicio) = { toca:id, txt, cont }: destaca la clase que toca y deja en una línea las ya pasadas.
+    function _asistCaminoDiaHTML(clases, fecha, regs, diasNom, esHoy, esPas, ini) {
       var yo = _sbUser && _sbUser.id;
       var h = '<div class="acm avz-oscuro"><div class="acm-dia">' + _gEsc(diasNom) + ' · ' + _gEsc(formatFechaDiaMes(fecha)) +
-              (esHoy ? ' <span class="acm-hoy">HOY</span>' : '') + '</div><div class="cam acm-cam">';
+              (esHoy ? ' <span class="acm-hoy">HOY</span>' : '') + (ini ? '<span class="acm-cont">' + ini.cont + '</span>' : '') + '</div><div class="cam acm-cam">';
       clases.slice().sort(function(a, b){ return (a.franja || '').localeCompare(b.franja || ''); }).forEach(function(clase){
         var reg = regs.filter(function(r){ return r.claseId === clase.id && r.fecha === fecha; })[0];
         var keys = alumnosActivosKeys(clase, fecha), recs = (reg && reg.recups) || [];
@@ -38207,7 +38300,16 @@
         if (reg && reg.impartidaPor) tag = '<span class="acm-tag sust">🔁 ' + _gEsc(reg.impartidaPor.nombre || '') + '</span>' + tag;
         if (_avDeClase(yo, clase.id, fecha).length) tag = '<span class="acm-tag aviso">📣</span>' + tag;
         var abrir = 'asistAbrirLista(' + clase.id + ',\'' + fecha + '\')';
-        h += '<div class="cam-bl acm-bl">' +
+        var toca = !!ini && ini.toca === clase.id;
+        if (ini && (pasada || sinCl)) {
+          var nAu = (reg.ausentes || []).length, nPr = (reg.presentes || []).length;
+          h += '<button type="button" class="acm-una' + (sinCl ? ' sin' : '') + '" onclick="' + abrir + '"><i>' + (sinCl ? '✕' : '✓') + '</i><b>' + _gEsc(clase.franja || '—') + '</b><span>' +
+               (sinCl ? 'Sin clase' : nPr + ' de ' + (nPr + nAu) + (nAu ? ' · faltó ' + _gEsc((reg.ausentes || []).map(function(k){ return _alClaveNomAp1(clase, k).split(' ')[0]; }).join(', ')) : ' · todos')) + '</span></button>';
+          return;
+        }
+        if (toca) tag = (reg && reg.impartidaPor ? '<span class="acm-tag sust">🔁 ' + _gEsc(reg.impartidaPor.nombre || '') + '</span>' : '') + '<span class="acm-tag ya">' + _gEsc(ini.txt) + '</span>';
+        else if (ini && est === 'ya') tag = tag.replace('>Ahora<', '>Lista sin pasar<');
+        h += '<div class="cam-bl acm-bl' + (toca ? ' acm-toca' : '') + '">' +
           '<button type="button" class="cam-t acm-t ' + est + '" onclick="' + abrir + '"><i>' + _gEsc(_asistHoraInicio(clase.franja) || '—') + '</i></button>' +
           '<div class="cam-der"><div class="acm-nom"><span onclick="' + abrir + '">' + _gEsc(clase.franja || '—') +
             (clase.nivel ? ' <small>' + _gEsc(_nivNombre(clase.nivel)) + '</small>' : '') + '</span>' + tag + '</div>';
@@ -38299,7 +38401,7 @@
       if (idx >= 0) regs[idx] = nuevo; else regs.push(nuevo);
       escribirAsistRegistros(regs, false, [nuevo]);
       if (typeof planToast === 'function') planToast('✓ Lista guardada: todos presentes');
-      mostrarAsistencia();
+      _asistRepintar();
     }
     function _asistListaBloqueo(clase, fecha, ahora) {
       if (!fecha) return null;
