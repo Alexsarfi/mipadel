@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.462.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.463.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,13 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.463.0 — AL ABRIR, SIN LA INTERFAZ ANTIGUA (2027-01)
+    (sin migraciones · solo nivel 3.)
+    · ARREGLO: al abrir o recargar salía un segundo el Inicio antiguo, mientras
+      se confirmaba el nivel. Si la barra guardada en el dispositivo es la de
+      nivel 3, sale ya el nuevo; hasta confirmarlo se ve pero no responde.
+    · Si la consulta falla o no contesta en 10 s, lo mínimo de siempre (v0.422).
 
   v0.462.0 — TÉCNICA: MAPA DEL GOLPE, FALLOS Y VÍDEOS (2027-01)
     (sin migraciones · solo nivel 3.)
@@ -9176,6 +9183,7 @@
     /* Inicio */
     #cn-inicio, #cab-menu { display:none; }
     #pantalla-inicio.cn #cn-inicio { display:block; margin-bottom:22px; }
+    #pantalla-inicio.cn-espera .contenido { pointer-events:none; } #pantalla-inicio.cn-espera .cabecera .cab-titulo { padding-right:104px; } #pantalla-inicio.cn-espera .contenido > :not(#cn-inicio) { display:none !important; }
     #pantalla-inicio.cn .cabecera { background:none; border:0; box-shadow:none; color:var(--t); width:100%; max-width:860px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top)) 18px 0; }
     #pantalla-inicio.cn .cabecera::before, #pantalla-inicio.cn .cabecera::after { display:none; }
     #pantalla-inicio.cn .cab-etiqueta, #pantalla-inicio.cn .cab-sub, #pantalla-inicio.cn #auth-badge, #pantalla-inicio.cn #home-sec-entreno { display:none !important; }
@@ -11876,6 +11884,7 @@
 
   <!-- ══ INICIO ══════════════════════════════════ -->
   <div id="pantalla-inicio" class="pantalla activa">
+    <script>/* v0.463 */ var _cnEspera = false; try { _cnEspera = (localStorage.getItem('padel-barra') || '').indexOf('data-nav="miplan"') >= 0; } catch (e) {} if (_cnEspera) document.getElementById('pantalla-inicio').classList.add('cn', 'cn-espera');</script>
     <div class="cabecera">
       <button id="cab-perfil-btn" class="cab-perfil-btn" onclick="cabMenu(event)" title="Perfil" aria-label="Perfil">👤</button>
       <button id="cab-campana-btn" class="cab-perfil-btn cab-campana" onclick="avAnteriores()" title="Notificaciones anteriores" aria-label="Notificaciones anteriores" style="display:none;">🔔</button>
@@ -13148,7 +13157,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.462.0';
+    var APP_VERSION = '0.463.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13395,6 +13404,7 @@
     function _rolPendiente(uid, err) {
       console.warn('No se pudo leer el rol de la cuenta:', err && (err.message || err));
       if (_rolConocido) return;   // ya se sabía: se conserva tal cual
+      _cnEspera = false;
       _rolAviso(true);
       try { renderBottomNav(); updateBottomNav(_pantallaActivaId()); } catch(e){}
       try {
@@ -29491,11 +29501,14 @@
     function _cnInicio() {
       var pan = document.getElementById('pantalla-inicio'), on = false;
       try { on = _cnOn() && !_rolSinConfirmar(); } catch (e) {}
-      pan.classList.toggle('cn', on);
-      if (!on) return;
+      // v0.463: la última vez fue nivel 3 y aún se está confirmando → la nueva, sin poder tocarla
+      if (on || _rolConocido) _cnEspera = false;
+      pan.classList.toggle('cn', on || _cnEspera);
+      pan.classList.toggle('cn-espera', _cnEspera);
+      if (!on && !_cnEspera) return;
       _cnCache = null;
       // Los vídeos de redes se bajan una vez al entrar (antes, solo al abrir Vídeos)
-      if (_cnVidUid !== _sbUser.id) { _cnVidUid = _sbUser.id; _vidCargar(_cnRefrescar); }
+      if (on && _cnVidUid !== _sbUser.id) { _cnVidUid = _sbUser.id; _vidCargar(_cnRefrescar); }
       var caja = document.getElementById('cn-inicio');
       if (!caja.innerHTML) {
         caja.innerHTML = '<label class="cn-q">' + _CN_LUPA + '<input type="search" id="cn-buscar" aria-label="Buscar" placeholder="Bandeja, salida de pared…" autocomplete="off" oninput="cnBuscar(this.value)"><button type="button" id="cn-borrar" aria-label="Borrar búsqueda" onclick="cnBorrar()" hidden>✕</button></label><div id="cn-hoy"></div><div id="cn-cuerpo"></div>';
@@ -39562,6 +39575,8 @@
     actualizarInicio();
     _histInit();     // v0.154: base del historial (atrás no saca de la app)
     _initSupabase();
+    if (!_sb && _cnEspera) { _cnEspera = false; actualizarInicio(); }
+    setTimeout(function(){ if (_cnEspera) { _cnEspera = false; actualizarInicio(); } }, 10000);
     if (!_sb) updateBottomNav(_pantallaActivaId());   // sin nube también hay barra
     // arranca Supabase (redirige a login si hay credenciales)
     // ── v0.275 — Al abrir la app solo se salta al marcador si hay un partido
