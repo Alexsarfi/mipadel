@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =====================================================
-  TU APP DE PÁDEL — v0.461.0   (⚠ debe coincidir con APP_VERSION más abajo)
+  TU APP DE PÁDEL — v0.462.0   (⚠ debe coincidir con APP_VERSION más abajo)
   =====================================================
 
   ESTRUCTURA DE DATOS (localStorage)
@@ -38,6 +38,17 @@
   }]
 
   HISTORIAL DE VERSIONES
+
+  v0.462.0 — TÉCNICA: MAPA DEL GOLPE, FALLOS Y VÍDEOS (2027-01)
+    (sin migraciones · solo nivel 3.)
+    · Tres entradas: por golpe (un jugador con el punto de impacto de cada uno),
+      por el fallo que se ve en la bola y por vídeo, con su idea a la vista.
+    · Cada golpe tiene su pantalla: gesto por fases, fallos, qué decirle al
+      alumno, vídeos y, al pie, sus ejercicios y sesiones.
+    · Sale de las notas de «Detalles del gesto técnico» que ya sube el sync: se
+      parten por sus apartados, así que lo nuevo se coloca solo. Lo único escrito
+      aquí es «Dónde se impacta» (TEC_IMP).
+    · Contenido › Claves lleva a la técnica de ese golpe, y se vuelve a él.
 
   v0.461.0 — INICIO MÁS LIMPIO, CON LAS CLASES DE HOY ARRIBA (2027-01)
     (sin migraciones · el rediseño, solo nivel 3.)
@@ -9252,6 +9263,30 @@
     .cn-game small { font-size:15px; font-weight:600; color:var(--az); }
     .cn-reglas { padding-left:20px; margin:0; } .cn-reglas li { margin-bottom:8px; line-height:1.45; }
     @media (min-width:700px) { .cn-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } .cn-card b { font-size:25px; } .cn-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; } .cn-ses { margin-bottom:14px; } }
+    /* ══ TÉCNICA (v0.462) — mapa del golpe, fallos y vídeos — solo nivel 3 ══ */
+    .tc-tabs > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .tc-h1 { font-size:40px !important; padding-bottom:2px; }
+    #pantalla-tecnica.cn .contenido, #pantalla-golpe.cn .contenido { padding-top:18px; }
+    .tc-mapa { position:relative; width:calc(100% + 36px); max-width:560px; margin:-18px auto 0 -18px; background:#1763c7; }
+    .tc-mapa > svg { display:block; width:100%; height:auto; }
+    .tc-mapa button { position:absolute; width:27%; min-height:46px; transform:translateY(-50%); border:0; border-radius:10px; background:#fff; color:var(--t); padding:4px 4px 5px; text-align:center; } .tc-mapa button:active, .tc-dos button:active { filter:brightness(.94); }
+    .tc-mapa button b, .tc-dos b { display:block; font:700 21px/1.05 'Barlow Condensed',sans-serif; } .tc-mapa small { font-size:14px; line-height:1.15; font-weight:500; color:var(--t2); display:block; }
+    .tc-pie { font-size:15px; line-height:1.35; color:var(--t2); margin:10px 0 14px; }
+    .tc-dos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .tc-dos button { border:0; border-radius:12px; background:var(--c); color:#fff; padding:13px 14px; min-height:66px; text-align:left; } .tc-dos small { font-size:15px; font-weight:500; }
+    .tc-imp { display:flex; align-items:stretch; margin:-18px -18px 0; background:var(--c); color:#fff; } .tc-imp svg { flex:none; width:min(43%,210px); height:auto; } .tc-imp > div { flex:1; min-width:0; align-self:center; padding:14px 18px 20px 4px; }
+    .tc-imp small { font-size:16px; font-weight:500; } .tc-imp p { font:700 clamp(25px,7vw,32px)/1.06 'Barlow Condensed',sans-serif; margin:4px 0 0; text-wrap:balance; }
+    .tc-f h2 { margin:22px 0 4px; } .tc-l { list-style:none; margin:0; padding:0; } .tc-l li { border-bottom:1px solid var(--ln); padding:10px 0 11px; font-size:17px; line-height:1.35; font-weight:500; max-width:70ch; } .tc-l li:last-child { border:0; } .tc-l li > b { font-weight:700; display:block; } .tc-l li > span { color:var(--t2); } .tc-l strong { font-weight:700; }
+    .tc-mal { display:grid; gap:8px; } .tc-mal div { background:#fdece6; border-radius:12px; padding:11px 14px 12px; font-size:17px; line-height:1.3; } .tc-mal b { display:block; font-weight:700; } .tc-mal span { font-weight:500; color:#8a2a14; }
+    .tc-di { background:var(--li); border-radius:14px; padding:14px 16px; margin-bottom:8px; font-size:18px; line-height:1.35; font-weight:600; } .tc-di small { display:block; font-size:14px; font-weight:600; margin-bottom:3px; }
+    .tc-v { border-radius:14px; background:var(--bg2); padding:14px 15px 15px; margin-bottom:12px; } .tc-v > small { font-size:15px; font-weight:600; color:var(--t2); } .tc-v > h3 { font:700 24px/1.08 'Barlow Condensed',sans-serif; margin:2px 0 4px; color:var(--t); }
+    .tc-v .tc-l li { padding:7px 0 8px; font-size:16.5px; border-color:#cfd9de; } .tc-v .fi-mas { border:0; } .tc-v .fi-mas summary { min-height:46px; font-size:16px; color:var(--az); } .tc-v .fi-mas > div { padding:0; }
+    .tc-ap { background:#fff; border-radius:10px; padding:10px 13px; margin-top:8px; font-size:16.5px; line-height:1.35; font-weight:500; } .tc-ap small { display:block; font-size:14px; font-weight:600; color:var(--t2); } .tc-ap p { margin:3px 0 0; }
+    .cn a.fi-bt { text-decoration:none; } .cn .tc-v .fi-bt { background:var(--t); color:#fff; } .tc-v .fi-bt .fi-i { color:var(--li); }
+    .tc-tb { width:100%; border-collapse:collapse; font-size:16px; margin:6px 0; } .tc-tb td { border-bottom:1px solid #cfd9de; padding:8px 0; font-weight:500; } .tc-tb td:last-child { text-align:right; font-weight:700; }
+    .tc-gt { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:48px; border:0; background:none; color:var(--t); padding:0; margin-top:14px; font:700 25px/1 'Barlow Condensed',sans-serif; text-align:left; } .cn .tc-gt { font:700 25px/1 'Barlow Condensed',sans-serif; } .tc-gt em { font:600 16px 'Barlow',sans-serif; color:var(--az); }
+    .tc-n h4 { font-size:16px; font-weight:700; margin:12px 0 2px; color:var(--t2); } .tc-n p { font-size:17px; line-height:1.45; margin:0 0 6px; max-width:66ch; }
+    @media (min-width:700px) { .tc-mapa { margin:-18px auto 0; border-radius:0 0 16px 16px; overflow:hidden; } .tc-pie { text-align:center; } .tc-imp { margin:-18px 0 0; border-radius:0 0 16px 16px; } .tc-imp > div { padding-left:24px; } .tc-mal, .tc-vs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start; } .tc-v { margin:0; } .tc-f { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:34px; } }
+    .tc-nt { background:#eaf3ff; margin-bottom:8px; } .tc-mal:empty { display:none; }
     /* ══ FICHA Y «DAR LA CLASE» (v0.454) — solo nivel 3 ══ */
     .t-cal{--k:#f0a020}.t-sim{--k:#2f86ee}.t-com{--k:#0d9a86}.t-tac{--k:#7a5bd0}.t-jue{--k:#e0502f}.t-equ{--k:#10212b}.t-otr{--k:#8a9aa3}
     .fi-i { width:24px; height:24px; flex:none; display:block; }
@@ -11994,14 +12029,8 @@
   </div>
 
   <!-- ══ TÉCNICA (v0.435) — gesto técnico con la interfaz de Vídeos ═══ -->
-  <div id="pantalla-tecnica" class="pantalla avz-oscuro">
-    <div class="cabecera">
-      <button class="btn-volver" onclick="irA('pantalla-inicio')">‹ Inicio</button>
-      <div class="cab-titulo">🎯 Técnica</div>
-      <div class="cab-sub" id="tec-sub">—</div>
-    </div>
-    <div class="contenido" id="tec-contenido"></div>
-  </div>
+  <div id="pantalla-tecnica" class="pantalla cn"></div>
+  <div id="pantalla-golpe" class="pantalla cn"></div>
 
   <!-- ══ PARTIDO (Marcador + Actas) ═══════════════ -->
   <div id="pantalla-partido" class="pantalla">
@@ -13119,7 +13148,7 @@
   <script>
 
     // Versión de la app (fuente única; se muestra en Inicio y en el panel del gestor)
-    var APP_VERSION = '0.461.0';
+    var APP_VERSION = '0.462.0';
 
     // PWA: registra el service worker (solo sirve para poder "instalar" la app
     // con icono real y para una pantalla mínima si no hay conexión; no cachea
@@ -13745,6 +13774,7 @@
       'pantalla-ejercicios':     function(){ mostrarEjercicios(); },
       'pantalla-actas':          function(){ mostrarActas(); },
       'pantalla-contenido':      function(){ mostrarContenido(); },   // v0.453
+      'pantalla-golpe':          function(){ mostrarGolpe(); },
       'pantalla-equipo':         function(){ mostrarEquipo(); }
     };
     function _pantallaActivaId() {
@@ -28877,7 +28907,7 @@
 
     // ── Barra de navegación inferior (rediseño) ──
     var NAV_GROUPS = {
-      inicio:     ['pantalla-inicio','pantalla-contenido','pantalla-equipo'],
+      inicio:     ['pantalla-inicio','pantalla-contenido','pantalla-equipo','pantalla-tecnica','pantalla-golpe'],
       clase:      ['pantalla-clase','pantalla-grupo'],
       miplan:     ['pantalla-plan'],
       competicion:['pantalla-competicion'],
@@ -29480,7 +29510,7 @@
         var viva = _fpLeer();
         h = (viva ? '<button type="button" class="cn-viva" onclick="fpSeguir()">' + _fiI('play') + '<span><b>Seguir con la clase</b><small>' + _gEsc(viva.nom) + '</small></span></button>' : '') + '<div class="cn-cards">' + CN_CARDS.map(function(c){
           return '<button type="button" class="cn-card c-' + c.k + '" onclick="cnAbrir(\'' + c.c[0] + '\')"><b>' + c.l + '</b><small>' + c.d + '</small></button>';
-        }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button><h2 style="font-size:21px;margin:18px 0 6px">Ver todo</h2><div class="cl-tri"><button type="button" onclick="irA(\'pantalla-sesiones\')"><b>Sesiones</b>Por nivel</button><button type="button" onclick="irA(\'pantalla-videos\')"><b>Vídeos</b>De redes</button><button type="button" onclick="irA(\'pantalla-tecnica\')"><b>Técnica</b>Por golpe</button></div>';
+        }).join('') + '</div><button type="button" class="cn-eq" onclick="irA(\'pantalla-equipo\')"><span><b>Equipo</b><small>Juegos para grupos grandes</small></span>' + _cnPistas(3) + '</button><h2 style="font-size:21px;margin:18px 0 6px">Ver todo</h2><div class="cl-tri"><button type="button" onclick="irA(\'pantalla-sesiones\')"><b>Sesiones</b>Por nivel</button><button type="button" onclick="irA(\'pantalla-videos\')"><b>Vídeos</b>De redes</button><button type="button" onclick="irA(\'pantalla-tecnica\')"><b>Técnica</b>Golpes y fallos</button></div>';
         var sueltos = _cnItems().filter(function(x){ return !x.c.length; });
         if (sueltos.length) h += '<button type="button" class="cn-link" onclick="cnSueltos()">Sin colocar: ' + sueltos.length + '</button>';
       } else {
@@ -29519,7 +29549,7 @@
     }
 
     // ── Contenido ───────────────────────────────────────────────────────
-    function cnAbrir(k) { _cn.cont = k; _cn.card = _cnCardDe(k).k; _cn.sec = ''; _cn.jug = ''; _cn.ab = {}; _cn.mas = {}; if (_pantallaActiva() === 'pantalla-contenido') mostrarContenido(); else irA('pantalla-contenido'); }
+    function cnAbrir(k) { if (_pantallaActiva() !== 'pantalla-contenido') _cn.de = ''; _cn.cont = k; _cn.card = _cnCardDe(k).k; _cn.sec = ''; _cn.jug = ''; _cn.ab = {}; _cn.mas = {}; if (_pantallaActiva() === 'pantalla-contenido') mostrarContenido(); else irA('pantalla-contenido'); }
     function cnSec(k) { _cn.sec = k; mostrarContenido(); var t = document.querySelector('#pantalla-contenido .cn-tabs'); if (t && window.scrollY > t.offsetTop) window.scrollTo(0, t.offsetTop); }
     function cnJug(k) { _cn.jug = k; _cn.ab = {}; mostrarContenido(); }
     function cnGrupo(k, v) { _cn.ab[k] = v; mostrarContenido(); }
@@ -29553,10 +29583,10 @@
         }).join('') : vacio('ejercicios'));
       }
       if (_cn.sec === 'video') h = '<button type="button" class="fi-bt cn-add" onclick="cnVideoNuevo()">' + _fiI('mas') + 'Añadir un vídeo de ' + nombre + '</button>' + (vi.length ? _cnVids(vi) : vacio('vídeos'));
-      if (_cn.sec === 'clave') h = cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('claves');
+      if (_cn.sec === 'clave') h = (m.gt.length ? '<div class="tc-dos c-' + card.k + '" style="margin-bottom:14px">' + m.gt.map(function(g){ return '<button type="button" onclick="tecAbrir(\'' + g + '\')"><b>' + _tecNom(g) + '</b><small>Gesto, fallos y vídeos</small></button>'; }).join('') + '</div>' : '') + (cl.length ? cl.map(function(x){ return '<button type="button" class="cn-key" onclick="' + x.fn + '">' + _gEsc(x.t) + '</button>'; }).join('') : vacio('claves'));
       var tabs = [['sesion', 'Sesiones', se], ['ejercicio', 'Ejercicios', ej], ['video', 'Vídeos', vi], ['clave', 'Claves', cl]].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_cn.sec === t[0]) + '" onclick="cnSec(\'' + t[0] + '\')"><b>' + t[2].length + '</b>' + t[1] + '</button>'; }).join('');
       var herm = '<div class="cn-herm">' + card.c.map(function(c){ return c === k ? '<h1>' + m.l + '</h1>' : '<button type="button" onclick="cnAbrir(\'' + c + '\')">' + CN_CONT[c].l + '</button>'; }).join('') + '</div>';
-      document.getElementById('pantalla-contenido').innerHTML = '<div class="cn-cab cn-corta c-' + card.k + '"><div><div class="cn-sup"><button type="button" class="cn-bk" onclick="irA(\'pantalla-inicio\')">' + _CN_ATRAS + 'Inicio</button><span>' + card.l + '</span></div>' + herm + '</div></div><div class="cn-tabs c-' + card.k + '" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
+      document.getElementById('pantalla-contenido').innerHTML = '<div class="cn-cab cn-corta c-' + card.k + '"><div><div class="cn-sup"><button type="button" class="cn-bk" onclick="irA(\'' + (_cn.de || 'pantalla-inicio') + '\')">' + _CN_ATRAS + _cnNombre(_cn.de) + '</button><span>' + card.l + '</span></div>' + herm + '</div></div><div class="cn-tabs c-' + card.k + '" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
       if (_pantallaActiva() === 'pantalla-contenido') window.scrollTo(0, y);
     }
     function cnVideoNuevo() { vidNuevo(); _vidForm.golpe = CN_CONT[_cn.cont].v; _vidPintarForm(); }
@@ -29894,12 +29924,12 @@
         '<h2>Calendario</h2>' + _torBotonHTML() + '<h2>Partidos</h2>' + fila('pantalla-actas', 'Actas', n ? n + (n === 1 ? ' partido guardado' : ' partidos guardados') : 'Aún no hay partidos guardados') + fila('pantalla-normativa', 'Normativa', 'Tiempos, sorteo, cuadros') +
         '<h2>Federaciones</h2><div class="cl-tri"><a href="https://fap.es/campeonatos-torneos/" target="_blank" rel="noopener"><b>FAP</b>Torneos</a><a href="https://www.padelfederacion.es/Campeonatos" target="_blank" rel="noopener"><b>FEP</b>Campeonatos</a><a href="https://www.padelfip.com/es/" target="_blank" rel="noopener"><b>FIP</b>Internacional</a></div></div>';
     }
-    var CN_PANT = { 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo, 'pantalla-clase':mostrarClase, 'pantalla-plan':mostrarPlan, 'pantalla-grupo':mostrarGrupo, 'pantalla-competicion':mostrarCompeticion };
+    var CN_PANT = { 'pantalla-contenido':mostrarContenido, 'pantalla-equipo':mostrarEquipo, 'pantalla-clase':mostrarClase, 'pantalla-plan':mostrarPlan, 'pantalla-grupo':mostrarGrupo, 'pantalla-competicion':mostrarCompeticion, 'pantalla-tecnica':mostrarTecnica, 'pantalla-golpe':mostrarGolpe };
     function _cnEs(id) { return !!CN_PANT[id] || (id === 'pantalla-inicio' && _cnOn()); }
     function _cnPintar(id) { if (CN_PANT[id]) CN_PANT[id](); else actualizarInicio(); }
     function _cnOrigen() { var id = _pantallaActiva(); return _cnEs(id) ? id : 'planif'; }
     function _cnRefrescar() { var id = _pantallaActiva(); if (_cnEs(id)) _cnPintar(id); }
-    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : id === 'pantalla-grupo' ? 'Grupo' : id === 'pantalla-clase' ? 'Clase' : 'Inicio'; }
+    function _cnNombre(id) { return id === 'pantalla-contenido' ? CN_CONT[_cn.cont].l : id === 'pantalla-equipo' ? 'Equipo' : id === 'pantalla-grupo' ? 'Grupo' : id === 'pantalla-clase' ? 'Clase' : id === 'pantalla-golpe' ? _tecNom(_tec.g) : id === 'pantalla-tecnica' ? 'Técnica' : 'Inicio'; }
 
     // ══ LA PISTA DIBUJADA (v0.454) ══════════════════════════════════
     /* Pista de pádel dibujada a medida real (10 × 20 m). x: 0-10, y: 0-20 (abajo, nuestro lado), z: altura.
@@ -31179,7 +31209,6 @@
       if (id === 'pantalla-normativa')       mostrarNormativa();
       if (id === 'pantalla-videos')          mostrarVideos();   // v0.433
       if (CN_PANT[id])                       CN_PANT[id]();
-      if (id === 'pantalla-tecnica')         mostrarTecnica();  // v0.435
 
       if (id === 'pantalla-gestor')                 cargarDatosGestor();
       if (id === 'pantalla-gestor-detalle')         renderGestorDetalle();
@@ -33611,8 +33640,7 @@
         _gtGesto = m;
         var act = document.querySelector('.pantalla.activa');
         _cnRefrescar();
-        if (act && act.id === 'pantalla-tecnica') mostrarTecnica();   // v0.435
-        else if (act && act.id === 'pantalla-clases' && nivelClasesSel === 'tecnica') mostrarClases();
+        if (act && act.id === 'pantalla-clases' && nivelClasesSel === 'tecnica') mostrarClases();
         else if (act && act.id === 'pantalla-clases-grupo' && nivelClasesSel === 'tecnica') mostrarClasesGrupo();
       }).catch(function(){});
     }
@@ -33621,7 +33649,6 @@
     // los que tienen algo) y una línea por vídeo («▶ nombre») o nota («📝»).
     // Al tocar, el mismo visor encajado de Vídeos, con la explicación de la
     // nota GT debajo (el sync la manda en `texto`).
-    var _tecGolpe = null;
     var TEC_COLOR = { comun:'#5f5e5a', derecha:'#1c8f6a', reves:'#3b6b9e', volea:'#2f6fb5', bandeja:'#c2417a',
       remate:'#b8432a', vibora:'#7a4fc9', globo:'#0f8a8a', pared:'#d0821a', saque:'#a3751f' };
     function navTecnica() { if (_gtEsN3()) irA('pantalla-tecnica'); else irClasesNivel('tecnica'); }
@@ -33632,25 +33659,194 @@
       if (i > 0 && s.slice(0, i).toLowerCase() === pre) s = s.slice(i + 3);
       return s.charAt(0).toUpperCase() + s.slice(1);
     }
-    function tecGolpe(k) { _tecGolpe = k; mostrarTecnica(); }
-    function mostrarTecnica() {
-      var cont = document.getElementById('tec-contenido');
-      if (!cont) return;
-      if (!_gtEsN3()) { cont.innerHTML = '<div class="plan-bl-vacio">Esta sección es solo para entrenadores de nivel 3.</div>'; return; }
-      if (!Object.keys(_gtGesto).length) _cargarGestos();
-      var nTot = 0;
-      var nodos = GT_GOLPES.map(function(g){
-        var d = _gtDe(g.key), lineas = [];
-        (d.videos || []).forEach(function(v, i){ lineas.push({ g:_tecTitulo(v.titulo, g), fn:'tecVer(\'' + g.key + '\',' + i + ')' }); });
-        (d.notas || []).forEach(function(nt, i){ lineas.push({ g:_tecTitulo(nt.titulo, g), fn:'tecNota(\'' + g.key + '\',' + i + ')', ico:'📝' }); });
-        nTot += lineas.length;
-        return { key:'t:' + g.key, ico:g.icono, nom:g.label.replace(' (fundamentos)', ''), vacio:!lineas.length, dado:null,
-                 lineas:lineas, prepTxt:'Sin vídeos ni notas todavía' };
+    // ══ v0.462 — TÉCNICA: el golpe por dentro ══════════════════════════
+    // Tres entradas a lo mismo: por golpe (mapa de dónde se impacta), por el fallo que
+    // se ve en pista y por vídeo. No guarda ni mueve nada: parte en trozos las notas del
+    // apartado «Detalles del gesto técnico», así que lo nuevo de Obsidian se coloca solo.
+    // Diestro visto desde atrás. p: punto de impacto · b: botón [lado, altura] · d: resumen de sus notas · c: contenido para practicarlo
+    var TEC_IMP = {
+      remate:{ p:[180, 50], b:['i', 47], d:'Lo más alto posible y por delante. Plano a las 12 y liftado a las 11', c:'remate' },
+      bandeja:{ p:[215, 59], b:['d', 32], d:'A la 1, por delante. A la altura de la cabeza o algo por debajo', c:'bandeja' },
+      vibora:{ p:[241, 85], b:['d', 92], d:'A las 2, lateral y algo adelantado. A la altura del hombro o la cabeza', c:'vibora' },
+      volea:{ p:[238, 158], b:['d', 158], d:'Siempre delante. La pala espera a la altura del pecho', c:'volea' },
+      derecha:{ p:[240, 218], b:['d', 224], d:'Delante y al lado, a la altura de la cintura', c:'fondo' },
+      reves:{ p:[120, 212], b:['i', 212], d:'Delante del pie adelantado, algo más que en la derecha', c:'fondo' },
+      globo:{ p:[132, 272], b:['i', 284], d:'Por debajo de la bola y por delante, a la altura de la pierna izquierda', c:'globo' },
+      saque:{ p:[232, 272], b:['d', 290], d:'Por debajo de la cintura, con la bola delante y al lado', c:'saque' },
+      pared:{ p:[238, 236], d:'Delante del cuerpo, cuando la bola ya ha salido y empieza a bajar', c:'pared' },
+      comun:{}
+    };
+    // Lo que se ve desde fuera → las consecuencias que lo nombran
+    var TEC_SINT = [['larga', 'Se va larga', / larg[ao]\b/], ['corta', 'Corta o cómoda', / corta\b|comoda|bola de remate|rival|resto ataca/], ['flota', 'Flota', /flota/], ['red', 'A la red', / red\b/], ['control', 'Sin control', /control|potencia|sin querer|gira tras/]];
+    var _tec = { v:'golpes', g:'volea', gv:'gesto', sin:'', vg:'' };
+    function _tecG(k) { return GT_GOLPES.filter(function(x){ return x.key === k; })[0]; }
+    function _tecNom(k) { return _tecG(k).label.replace(/^Común.*/, 'Fundamentos comunes'); }
+    function _tecCard(k) { return TEC_IMP[k].c ? _cnCardDe(TEC_IMP[k].c).k : 'estrategia'; }
+    function _tecIn(t) { return formatInline(_gEsc(String(t).replace(/\bGT - /g, ''))); }
+    function _tecSinMd(t) { return String(t).replace(/\*/g, ''); }
+    // Nota → apartados [{ t, n:normalizado, l:[puntos], p:[párrafos], tb:[filas] }]
+    function _tecPartes(txt) {
+      var out = [], s = null, ult = '';
+      var nueva = function(t){ s = { t:t, n:_chuNorm(t), l:[], p:[], tb:[] }; out.push(s); ult = ''; };
+      nueva('');
+      String(txt || '').split('\n').forEach(function(raw){
+        var l = raw.trim(), m;
+        if (!l) { ult = ''; return; }
+        if ((m = l.match(/^#{2,}\s+(.+)/))) { nueva(m[1]); return; }
+        if (/^#\s/.test(l) || /^(-{3,}|—|-|\*Origen:.*)$/.test(l)) { ult = ''; return; }
+        if (l[0] === '|') { if (!/^[|\s:-]+$/.test(l)) s.tb.push(l.replace(/^\||\|$/g, '').split('|').map(function(x){ return x.trim(); })); return; }
+        if ((m = l.match(/^(?:[-*]|\d+\.)\s+(?:\[.\]\s*)?(.+)/))) { s.l.push(m[1]); ult = 'l'; return; }
+        if (ult) s[ult][s[ult].length - 1] += ' ' + l;
+        else if (/ \| /.test(l)) s.l = s.l.concat(l.split(' | '));
+        else { s.p.push(l); ult = 'p'; }
       });
-      var sub = document.getElementById('tec-sub');
-      if (sub) sub.textContent = nTot + (nTot === 1 ? ' vídeo o nota' : ' vídeos y notas') + ' · por golpe';
-      cont.innerHTML = (Object.keys(_gtGesto).length ? '' : '<div class="plan-bl-vacio" style="margin-bottom:8px;">Aún no hay gesto técnico sincronizado. Ejecuta sync_padel.py con la cuenta nivel3.</div>') +
-        _camHTML([{ titulo:'', nodos:nodos }]);
+      return out.filter(function(x){ return x.l.length || x.p.length || x.tb.length; });
+    }
+    // «**Bloquear, no golpear**: preparación corta…» → lo que hay que ver y su porqué
+    function _tecKV(b) {
+      var m = b.match(/^\*\*(.+?):\*\*\s*(.+)$/) || b.match(/^\*\*(.+?)\*\*\s*[:.—-]\s*(.+)$/) || b.match(/^([^:*]{4,80}):\s+(.+)$/);
+      return m ? [_tecSinMd(m[1]).replace(/[.:]$/, ''), m[2].charAt(0).toUpperCase() + m[2].slice(1)] : [b, ''];
+    }
+    function _tecLi(b) { var x = _tecKV(b); return '<li>' + (x[1] ? '<b>' + _gEsc(x[0]) + '</b> <span>' + _tecIn(x[1]) + '</span>' : _tecIn(b)) + '</li>'; }
+    function _tecUl(l) { return l.length ? '<ul class="tc-l">' + l.map(_tecLi).join('') + '</ul>' : ''; }
+    function _tecVUl(l) { return l.length ? '<ul class="tc-l">' + l.map(function(b){ return '<li>' + _tecIn(b) + '</li>'; }).join('') + '</ul>' : ''; }
+    function _tecCuerpo(s) {
+      return s.p.map(function(x){ return '<p>' + _tecIn(x) + '</p>'; }).join('') + _tecUl(s.l) +
+        (s.tb.length ? '<table class="tc-tb">' + s.tb.slice(1).map(function(f){ return '<tr>' + f.map(function(c){ return '<td>' + _tecIn(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' : '');
+    }
+    function _tecEsClave(t) { return /claves del gesto|fundamentos comunes/i.test(t); }
+    function _tecDatos(k, suyo) {
+      var d = _gtDe(k), o = { fases:[], mal:[], decir:[], mas:[], vids:[] };
+      var notas = (d.notas || []).map(function(n){ return [k, n]; });
+      // Una nota que nombra otro golpe en el título también sale en ese otro
+      GT_GOLPES.forEach(function(g){ if (!suyo && g.key !== k && k !== 'comun') (_gtDe(g.key).notas || []).forEach(function(n){ if (!_tecEsClave(n.titulo) && (' ' + _chuNorm(n.titulo) + ' ').indexOf(_chuNorm(_tecG(k).label)) >= 0) notas.push([g.key, n]); }); });
+      var saca = function(s, de){
+        if (/^errores/.test(s.n)) { s.l.forEach(function(b){ o.mal.push(_tecKV(b)); }); return true; }
+        if (/alumno|en pista/.test(s.n)) { s.p.concat(s.l).forEach(function(x){ o.decir.push([de, x]); }); return true; }
+        return false;
+      };
+      notas.forEach(function(x){
+        var n = x[1], cl = _tecEsClave(n.titulo), resto = _tecPartes(n.texto).filter(function(s){ return !(cl && !s.t) && !saca(s, cl ? '' : n.titulo); });
+        if (cl) o.fases = o.fases.concat(resto); else o.mas.push({ t:_tecTitulo(n.titulo, _tecG(x[0])), s:resto });
+      });
+      (d.videos || []).forEach(function(v, i){
+        var t = _tecTitulo(v.titulo, _tecG(k)), x = { k:k, i:i, t:t, url:v.video || '', mirar:[], ap:[], p:[], tb:[], intro:[] };
+        _tecPartes(v.texto).forEach(function(s){
+          if (saca(s, t)) return;
+          if (/aprendi/.test(s.n)) x.ap = x.ap.concat(s.p, s.l);
+          else { x.mirar = x.mirar.concat(s.l); x.tb = x.tb.concat(s.tb); if (s.t || !/^Vídeo de gesto/.test(s.p[0] || '')) x.p = x.p.concat(s.p); }
+        });
+        o.vids.push(x);
+      });
+      return o;
+    }
+    var TEC_ORDEN = ['derecha', 'reves', 'globo', 'pared', 'volea', 'bandeja', 'vibora', 'remate', 'saque', 'comun'];
+    function _tecTodos() { return TEC_ORDEN.map(function(k){ return { k:k, d:_tecDatos(k, true) }; }).filter(function(x){ var d = x.d; return d.fases.length || d.mas.length || d.vids.length; }); }
+    // ── Dibujo: la pala va al punto de impacto ──
+    function _tecFigura(k) {
+      var p = TEC_IMP[k].p, iz = p[0] < 150, hx = 180, h = [198, 143], dx = p[0] - h[0], dy = p[1] - h[1], L = Math.sqrt(dx * dx + dy * dy), u = [dx / L, dy / L];
+      var m = [p[0] - u[0] * 27, p[1] - u[1] * 27], dob = Math.max(0, 62 - L) / 2 + 5, sg = iz ? -1 : 1, e = [(h[0] + m[0]) / 2 - u[1] * dob * sg, (h[1] + m[1]) / 2 + u[0] * dob * sg], ang = Math.atan2(u[1], u[0]) * 180 / Math.PI + 90;
+      var alta = p[1] < 100, li = iz ? [150, 172, m[0] + 6, m[1] + 2] : alta ? [136, 126, 142, 88] : [142, 170, 134, 200];
+      var ln = function(d, w, c){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      return '<ellipse cx="180" cy="372" rx="62" ry="8" fill="#10212b" opacity=".25"/>' +
+        ln('M170 245 L156 302 L150 360', 17, '#fff') + ln('M190 245 L206 302 L210 360', 17, '#fff') + ln('M149 365 L143 368', 15, '#dff24a') + ln('M211 365 L217 368', 15, '#dff24a') +
+        ln('M162 143 L' + li[0] + ' ' + li[1] + ' L' + li[2] + ' ' + li[3], 13, '#fff') +
+        '<path d="M157 232 h46 l9 50 h-25 l-7 -24 l-7 24 h-25 z" fill="#10212b" stroke="#10212b" stroke-width="6" stroke-linejoin="round"/>' +
+        '<path d="M160 140 q20 -8 40 0 l4 92 h-48 z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><circle cx="' + hx + '" cy="107" r="19" fill="#fff"/><path d="M162 101 q18 -7 36 0" stroke="#10212b" stroke-width="5" fill="none"/>' +
+        ln('M' + h[0] + ' ' + h[1] + ' L' + e[0] + ' ' + e[1] + ' L' + m[0] + ' ' + m[1], 13, '#fff') +
+        '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + ang + ')"><path d="M0 30 V16" stroke="#10212b" stroke-width="6" stroke-linecap="round"/><path d="M0 20 C-8 13 -14 8 -14 -4 A14 15 0 0 1 14 -4 C14 8 8 13 0 20z" fill="#10212b" stroke="#dff24a" stroke-width="2.5"/></g>';
+    }
+    function _tecReloj(mapa) {
+      var h = '<path d="M119.4 85 A70 70 0 0 1 240.6 85" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/>';
+      return h + [[11, 145, 59], [12, 180, 50], [1, 215, 59], [2, 241, 85]].map(function(x){ var ux = (x[1] - 180) / 70, uy = (x[2] - 120) / 70, d = mapa && x[0] === 2 ? 50 : 101; return '<text x="' + (180 + ux * d) + '" y="' + (125 + uy * d) + '" fill="#fff" font-family="Barlow Condensed" font-weight="700" font-size="16" text-anchor="middle">' + x[0] + '</text>'; }).join('');
+    }
+    function _tecMapa(t) {
+      var ks = Object.keys(TEC_IMP).filter(function(k){ return TEC_IMP[k].b; });
+      var ln = '', bt = ks.map(function(k){
+        var x = TEC_IMP[k], der = x.b[0] === 'd', bx = der ? 258 : 102;
+        ln += '<path d="M' + x.p[0] + ' ' + x.p[1] + ' L' + bx + ' ' + x.b[1] + '" stroke="#fff" stroke-width="1.5"/>';
+        return '<button type="button" style="' + (der ? 'right' : 'left') + ':2.2%;top:' + (x.b[1] / 3.9) + '%" onclick="tecAbrir(\'' + k + '\')"><b>' + _tecNom(k) + '</b><small>' + _tecCuenta(t, k) + '</small></button>';
+      }).join('');
+      var ptos = ks.map(function(k){ var p = TEC_IMP[k].p; return k === 'remate' ? '' : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#dff24a" stroke="#10212b" stroke-width="2.5"/>'; }).join('');
+      return '<div class="tc-mapa"><svg viewBox="0 0 360 390" aria-hidden="true"><path d="M0 330 H360 M180 330 V390" stroke="#fff" stroke-width="3" opacity=".45"/><rect y="331.500" width="360" height="59" fill="#0f4e9f"/><path d="M180 331 V390" stroke="#fff" stroke-width="3" opacity=".45"/>' + _tecReloj(true) + ln + _tecFigura('remate') + ptos + '</svg>' + bt + '</div>';
+    }
+    function _tecCuenta(t, k) {
+      var x = t.filter(function(y){ return y.k === k; })[0]; if (!x) return 'Sin notas';
+      var v = x.d.vids.length; return v ? v + (v === 1 ? ' vídeo' : ' vídeos') : 'Claves';
+    }
+    // ── Piezas ──
+    function _tecVid(x, conGolpe) {
+      var inf = _vidInfo(x.url), red = { instagram:'Instagram', youtube:'YouTube', tiktok:'TikTok' }[inf.red] || '';
+      var largo = x.mirar.length > 4, ver = largo ? x.mirar.slice(0, 3) : x.mirar;
+      var bt = !x.url ? '' : inf.red === 'youtube' ? '<button type="button" class="fi-bt" onclick="tecVer(\'' + x.k + '\',' + x.i + ')">' + _fiI('play') + 'Ver el vídeo</button>' : '<a class="fi-bt" href="' + _gEsc(x.url) + '" target="_blank" rel="noopener">' + _fiI('play') + 'Ver en ' + (red || 'el navegador') + '</a>';
+      return '<article class="tc-v">' + (conGolpe ? '<small>' + _gEsc(_tecNom(x.k)) + '</small>' : '') + '<h3>' + _gEsc(x.t) + '</h3>' + x.p.map(function(p){ return '<p class="tc-pie" style="margin:4px 0">' + _tecIn(p) + '</p>'; }).join('') +
+        _tecCuerpo({ p:[], l:[], tb:x.tb }) + _tecVUl(ver) + (largo ? '<details class="fi-mas"><summary>Ver ' + (x.mirar.length - 3) + ' claves más</summary><div>' + _tecVUl(x.mirar.slice(3)) + '</div></details>' : '') +
+        (x.ap.length ? '<div class="tc-ap"><small>Lo que aprendiste</small>' + x.ap.map(function(a){ return '<p>' + _tecIn(a) + '</p>'; }).join('') + '</div>' : '') + bt + '</article>';
+    }
+    function _tecMal(l) { return '<div class="tc-mal">' + l.map(function(x){ return '<div>' + (x[1] ? '<b>' + _gEsc(_tecSinMd(x[0])) + '</b><span>' + _tecIn(x[1]) + '</span>' : '<b>' + _gEsc(_tecSinMd(x[0])) + '</b>') + '</div>'; }).join('') + '</div>'; }
+    function _tecChips(fn, val, o, rot) { return '<div class="cn-chips" role="group" aria-label="' + rot + '">' + o.map(function(x){ return '<button type="button" aria-pressed="' + (x[0] === val) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>'; }
+    // ── Portada ──
+    function tecVista(v) { _tec.v = v; mostrarTecnica(); window.scrollTo(0, 0); }
+    function tecSint(k) { _tec.sin = k; mostrarTecnica(); }
+    function tecVidG(k) { _tec.vg = k; mostrarTecnica(); }
+    function mostrarTecnica() {
+      if (!_gtEsN3()) return;
+      if (!Object.keys(_gtGesto).length) _cargarGestos();
+      var t = _tecTodos(), vs = [], nm = 0, h = '', y = window.scrollY;
+      t.forEach(function(x){ vs = vs.concat(x.d.vids); nm += x.d.mal.length; });
+      if (!t.length) h = '<p class="cn-vac">Aún no hay gesto técnico sincronizado. Ejecuta sync_padel.py con la cuenta de nivel 3.</p>';
+      else if (_tec.v === 'golpes') {
+        h = _tecMapa(t) + '<p class="tc-pie">Dónde se impacta cada golpe. Un diestro, visto desde atrás, con el reloj del impacto sobre la cabeza.</p><div class="tc-dos">' + ['pared', 'comun'].map(function(k){ var n = t.filter(function(x){ return x.k === k; })[0]; return '<button type="button" class="c-' + _tecCard(k) + '" onclick="tecAbrir(\'' + k + '\')"><b>' + _tecNom(k) + '</b><small>' + (k === 'comun' ? 'Empuñadura y manos' : _tecCuenta(t, k)) + '</small></button>'; }).join('') + '</div>';
+      } else if (_tec.v === 'fallos') {
+        // El fallo lo dice su consecuencia (o lo que va entre paréntesis) y también los «si pasa esto…» de las notas y los vídeos
+        var casa = function(re, t){ return re.test(' ' + _chuNorm(_tecSinMd(t))); };
+        var busca = function(x, re){
+          if (!re) return [x.k, x.d.mal, []];
+          var pt = []; x.d.fases.forEach(function(s){ pt = pt.concat(s.l); }); x.d.vids.forEach(function(v){ pt = pt.concat(v.mirar, v.ap); });
+          return [x.k, x.d.mal.filter(function(m){ return casa(re, m[1] + ' ' + (m[0].match(/\(.*\)/) || [''])[0]); }), pt.filter(function(b){ return /(^|[ :;])si |casi siempre/i.test(b) && casa(re, b); })];
+        };
+        var hay = function(x){ return x[1].length || x[2].length; };
+        var sint = TEC_SINT.filter(function(s){ return t.some(function(x){ return hay(busca(x, s[2])); }); });
+        var re = (TEC_SINT.filter(function(s){ return s[0] === _tec.sin; })[0] || [])[2];
+        var g = t.map(function(x){ return busca(x, re); }).filter(hay);
+        h = '<h2 style="margin-top:0">¿Qué le pasa a la bola?</h2>' + _tecChips('tecSint', _tec.sin, [['', 'Todo']].concat(sint), 'Qué le pasa a la bola') +
+          g.map(function(x){ return '<button type="button" class="tc-gt" onclick="tecAbrir(\'' + x[0] + '\',\'fallos\')">' + _tecNom(x[0]) + '<em>Ver el golpe</em></button>' + _tecMal(x[1]) + x[2].map(function(b){ return '<div class="tc-ap tc-nt"><small>En tus notas</small>' + _tecIn(b) + '</div>'; }).join(''); }).join('');
+      } else {
+        var con = t.filter(function(x){ return x.d.vids.length; }); if (!con.some(function(x){ return x.k === _tec.vg; })) _tec.vg = '';
+        h = _tecChips('tecVidG', _tec.vg, [['', 'Todos']].concat(con.map(function(x){ return [x.k, _tecNom(x.k).replace(' comunes', '') + ' ' + x.d.vids.length]; })), 'Golpe') + '<div class="tc-vs">' + vs.filter(function(v){ return !_tec.vg || v.k === _tec.vg; }).map(function(v){ return _tecVid(v, !_tec.vg); }).join('') + '</div>';
+      }
+      var tabs = [['golpes', 'Golpes', t.length], ['fallos', 'Fallos', nm], ['videos', 'Vídeos', vs.length]].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (_tec.v === x[0]) + '" onclick="tecVista(\'' + x[0] + '\')"><b>' + x[2] + '</b>' + x[1] + '</button>'; }).join('');
+      document.getElementById('pantalla-tecnica').innerHTML = '<div class="cn-cab cn-corta c-dominar"><div><div class="cn-sup"><button type="button" class="cn-bk" onclick="irA(\'pantalla-inicio\')">' + _CN_ATRAS + 'Inicio</button></div><h1 class="tc-h1">Técnica</h1></div></div><div class="cn-tabs tc-tabs c-dominar" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
+      if (_pantallaActiva() === 'pantalla-tecnica') window.scrollTo(0, y);
+    }
+    // ── Un golpe: el gesto, los fallos con qué decir, los vídeos y, siempre al pie, la práctica ──
+    function tecGV(v) { _tec.gv = v; mostrarGolpe(); window.scrollTo(0, 0); }
+    function tecAbrir(k, v) { _tec.g = k; if (v || _pantallaActiva() !== 'pantalla-golpe') _tec.gv = v || 'gesto'; if (_pantallaActiva() === 'pantalla-golpe') { mostrarGolpe(); window.scrollTo(0, 0); } else irA('pantalla-golpe'); }
+    function tecPracticar(c, sec) { cnAbrir(c); _cn.sec = sec; _cn.de = 'pantalla-golpe'; mostrarContenido(); }
+    function mostrarGolpe() {
+      if (!_gtEsN3()) return;
+      var k = _tec.g, x = TEC_IMP[k], d = _tecDatos(k), c = _tecCard(k), h = '', y = window.scrollY;
+      var vac = function(t){ return '<p class="cn-vac">Todavía no hay ' + t + ' de ' + _tecNom(k).toLowerCase() + '.</p>'; };
+      if (_tec.gv === 'gesto') {
+        if (x.p) h += '<div class="tc-imp c-' + c + '"><svg viewBox="94 4 184 382" aria-hidden="true">' + (x.p[1] < 100 ? _tecReloj() : '') + _tecFigura(k) + '</svg><div><small>Dónde se impacta</small><p>' + x.d + '</p></div></div>';
+        h += '<div class="tc-f">' + d.fases.map(function(s){ return '<section><h2>' + _gEsc(s.t) + '</h2>' + _tecCuerpo(s) + '</section>'; }).join('') + '</div>';
+        if (d.mas.length) h += '<h2>Para profundizar</h2>' + d.mas.map(function(n){ return '<details class="fi-mas"><summary>' + _gEsc(n.t) + '</summary><div class="tc-n">' + n.s.map(function(s){ return (s.t && s.n !== 'descripcion' ? '<h4>' + _gEsc(s.t) + '</h4>' : '') + _tecCuerpo(s); }).join('') + '</div></details>'; }).join('');
+        if (!h) h = vac('notas');
+      } else if (_tec.gv === 'fallos') {
+        if (d.mal.length) h += '<h2 style="margin-top:0">Si algo falla</h2>' + _tecMal(d.mal);
+        if (d.decir.length) h += '<h2>Para decírselo al alumno</h2>' + d.decir.map(function(s){ return '<div class="tc-di">' + (s[0] ? '<small>' + _gEsc(s[0]) + '</small>' : '') + _tecIn(s[1]).replace(/^<em>(?:&quot;|")(.*?)(?:&quot;|")<\/em>$/, '«$1»') + '</div>'; }).join('');
+        if (!h) h = vac('fallos apuntados');
+      } else h = d.vids.length ? '<div class="tc-vs">' + d.vids.map(function(v){ return _tecVid(v); }).join('') + '</div>' : vac('vídeos');
+      if (x.c) {
+        _cnCache = null;
+        var it = _cnItems().filter(function(y){ return y.c.indexOf(x.c) >= 0; }), ne = it.filter(function(y){ return y.ej; }).length, ns = it.filter(function(y){ return y.ses; }).length, de = ' de ' + CN_CONT[x.c].l.toLowerCase();
+        h += '<h2>Llévalo a pista</h2><div class="tc-dos c-' + c + '">' + (ne ? '<button type="button" onclick="tecPracticar(\'' + x.c + '\',\'ejercicio\')"><b>' + ne + (ne === 1 ? ' ejercicio' : ' ejercicios') + '</b><small>' + de.trim() + '</small></button>' : '') + (ns ? '<button type="button" onclick="tecPracticar(\'' + x.c + '\',\'sesion\')"><b>' + ns + (ns === 1 ? ' sesión' : ' sesiones') + '</b><small>' + de.trim() + '</small></button>' : '') + '</div>';
+      }
+      var np = d.fases.reduce(function(n, s){ return n + s.l.length + s.p.length; }, 0);
+      var tabs = [['gesto', 'Gesto', np], ['fallos', 'Fallos', d.mal.length], ['videos', 'Vídeos', d.vids.length]].map(function(t){ return '<button type="button" role="tab" aria-selected="' + (_tec.gv === t[0]) + '" onclick="tecGV(\'' + t[0] + '\')"><b>' + t[2] + '</b>' + t[1] + '</button>'; }).join('');
+      document.getElementById('pantalla-golpe').innerHTML = '<div class="cn-cab cn-corta c-' + c + '"><div><div class="cn-sup"><button type="button" class="cn-bk" onclick="irA(\'pantalla-tecnica\')">' + _CN_ATRAS + 'Técnica</button></div><div class="cn-herm">' + TEC_ORDEN.map(function(g){ return g === k ? '<h1>' + _tecNom(g) + '</h1>' : '<button type="button" onclick="tecAbrir(\'' + g + '\')">' + _tecNom(g) + '</button>'; }).join('') + '</div></div></div><div class="cn-tabs tc-tabs c-' + c + '" role="tablist"><div>' + tabs + '</div></div><div class="contenido">' + h + '</div>';
+      var he = document.querySelector('#pantalla-golpe .cn-herm'), h1 = he.querySelector('h1'); he.scrollLeft = h1.offsetLeft - he.offsetLeft - 18;
+      if (_pantallaActiva() === 'pantalla-golpe') window.scrollTo(0, y);
     }
     function tecVer(k, i) {
       var g = GT_GOLPES.filter(function(x){ return x.key === k; })[0] || {}, v = (_gtDe(k).videos || [])[i];
@@ -33661,6 +33857,7 @@
     function tecNota(k, i) {
       var g = GT_GOLPES.filter(function(x){ return x.key === k; })[0] || {}, nt = (_gtDe(k).notas || [])[i];
       if (!nt) return;
+      if (_tecEsClave(nt.titulo)) { tecAbrir(k); return; }   // v0.462: ya es la pantalla del golpe
       _vidOv(_vpModalHTML('📝 ' + _tecTitulo(nt.titulo, g), '', '<div class="vp-texto vp-texto-largo md-contenido">' + renderMd(nt.texto || '') + '</div>'));
     }
     function _gtGolpeCardsHTML() {
